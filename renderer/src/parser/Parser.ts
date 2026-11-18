@@ -585,7 +585,6 @@ function parseNamePlate(section: string[]) {
     name,
     baseType,
     isUnidentified: false,
-    isCorrupted: false,
     newMods: [],
     statsByType: [],
     unknownModifiers: [],
@@ -665,14 +664,14 @@ function parseInfluence(section: string[], item: ParsedItem) {
 // #region Small Sections
 function parseCorrupted(section: string[], item: ParsedItem) {
   performance.mark("parseCorrupted");
-  if (
-    section[0].trim() === _$.CORRUPTED ||
-    section[0].trim() === _$.DOUBLE_CORRUPTED
-  ) {
-    item.isCorrupted = true;
+  if (section[0].trim() === _$.CORRUPTED) {
+    item.isCorrupted = {};
+    return "SECTION_PARSED";
+  } else if (section[0].trim() === _$.DOUBLE_CORRUPTED) {
+    item.isCorrupted = { twice: true };
     return "SECTION_PARSED";
   } else if (section[0] === _$.UNMODIFIABLE) {
-    item.isCorrupted = true;
+    item.isCorrupted = {};
     item.isUnmodifiable = true;
     return "SECTION_PARSED";
   }

@@ -80,6 +80,7 @@
     "info": "Gegenstandsinformationen",
     "corrupted": "Verderbt",
     "not_corrupted": "Nicht verderbt",
+    "twice_corrupted": "Doppelt verderbt",
     "mod_tier": "Stufe: {0}",
     "mod_rank": "Rang: {0}",
     "mod_implicit": "Implizit",

@@ -41,6 +41,7 @@ export interface ItemFilters {
   itemEditorSelection?: { disabled: boolean; editing: boolean; value: string };
   corrupted?: {
     value: boolean;
+    twice: boolean;
     exact?: boolean;
   };
   fractured?: {

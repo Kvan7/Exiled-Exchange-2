@@ -315,7 +315,8 @@ export function createFilters(
       item.rarity === ItemRarity.Unique)
   ) {
     filters.corrupted = {
-      value: item.isCorrupted,
+      value: Boolean(item.isCorrupted),
+      twice: Boolean(item.isCorrupted?.twice),
       exact: forAdornedJewel,
     };
   }
@@ -507,7 +508,8 @@ function createGemFilters(
   }
 
   filters.corrupted = {
-    value: item.isCorrupted,
+    value: Boolean(item.isCorrupted),
+    twice: Boolean(item.isCorrupted?.twice),
   };
 
   if (item.info.gem!.awakened) {

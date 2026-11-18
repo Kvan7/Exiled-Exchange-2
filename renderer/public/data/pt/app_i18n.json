@@ -84,6 +84,7 @@
     "info": "Informações do item",
     "corrupted": "Corrompido",
     "not_corrupted": "Não corrompido",
+    "twice_corrupted": "Corrompido Duas Vezes",
     "mod_tier": "Nível: {0}",
     "mod_implicit": "Implícito",
     "mod_fractured": "Trincado",

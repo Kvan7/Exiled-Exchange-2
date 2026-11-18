@@ -50,7 +50,7 @@ export class TestItem implements ParsedItem {
   gemSockets?: { number: number; linked?: number; white: number } | undefined;
   stackSize?: { value: number; max: number } | undefined;
   isUnidentified: boolean = false;
-  isCorrupted: boolean = false;
+  isCorrupted?: { twice?: boolean };
   isUnmodifiable?: boolean | undefined;
   isMirrored?: boolean | undefined;
   influences: ItemInfluence[] = [];
@@ -773,7 +773,7 @@ TwoLineOneImplicitItem.implicitCount = 1;
 TwoLineOneImplicitItem.prefixCount = 2;
 TwoLineOneImplicitItem.suffixCount = 2;
 
-TwoLineOneImplicitItem.isCorrupted = true;
+TwoLineOneImplicitItem.isCorrupted = {};
 TwoLineOneImplicitItem.note = "~b/o 1 exalted";
 // #endregion TwoLineOneImplicitItem
 
@@ -1186,7 +1186,7 @@ ItemAllTheModifierTypes.augmentSockets = {
     ),
   ],
 };
-ItemAllTheModifierTypes.isCorrupted = true;
+ItemAllTheModifierTypes.isCorrupted = {};
 ItemAllTheModifierTypes.isFractured = true;
 
 // #endregion ItemAllTheModifierTypes

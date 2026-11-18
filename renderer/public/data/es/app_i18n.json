@@ -79,6 +79,7 @@
     "info": "Información del objeto",
     "corrupted": "Corrupto",
     "not_corrupted": "No corrupto",
+    "twice_corrupted": "Doblemente corrupto",
     "mod_tier": "Capa: {0}",
     "mod_rank": "Rango: {0}",
     "mod_implicit": "Implícito",

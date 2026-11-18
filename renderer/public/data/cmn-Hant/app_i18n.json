@@ -81,6 +81,7 @@
     "info": "物品信息",
     "corrupted": "已汙染",
     "not_corrupted": "未汙染",
+    "twice_corrupted": "雙重 Corrupted",
     "mod_tier": "等級：{0}",
     "mod_rank": "排名：{0}",
     "mod_pseudo": "偽屬性",

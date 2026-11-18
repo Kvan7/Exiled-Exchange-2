@@ -97,6 +97,7 @@
     "info": "Проверка предмета",
     "corrupted": "Осквернен",
     "not_corrupted": "Не осквернен",
+    "twice_corrupted": "Дважды осквернено",
     "mod_tier": "Уровень: {0}",
     "mod_rank": "Ранг: {0}",
     "mod_pseudo": "Псевдо",

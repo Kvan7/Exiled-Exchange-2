@@ -808,6 +808,18 @@ export function createTradeRequest(
       String(filters.corrupted.value),
     );
   }
+  if (
+    filters.corrupted?.value === true &&
+    filters.corrupted.twice === false &&
+    filters.corrupted &&
+    (!filters.sanctified || (filters.sanctified && filters.sanctified.disabled))
+  ) {
+    propSet(
+      query.filters,
+      "misc_filters.filters.twice_corrupted.option",
+      String(filters.corrupted.twice),
+    );
+  }
 
   if (filters.fractured?.value === false) {
     propSet(
