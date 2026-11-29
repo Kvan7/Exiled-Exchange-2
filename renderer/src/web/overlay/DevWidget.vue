@@ -145,6 +145,7 @@ export default defineComponent({
         augmentSockets: {
           empty: 2,
           current: 0,
+          available: 2,
           normal: 2,
           augments: [null, null],
         },
