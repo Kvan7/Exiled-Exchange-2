@@ -2107,4 +2107,5 @@ function buildMageBloodNotFilter(
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export const __testExports = {
   parseFetchResult,
+  getMinMax,
 };
