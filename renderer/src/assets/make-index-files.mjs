@@ -18,6 +18,7 @@ export function makeIndexFiles() {
     "es",
     "pt",
     "fr",
+    "th",
   ];
 
   for (const lang of LANGUAGES) {

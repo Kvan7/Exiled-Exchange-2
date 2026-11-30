@@ -112,6 +112,8 @@ export function poeWebApi() {
       return "br.pathofexile.com";
     case "fr":
       return "fr.pathofexile.com";
+    case "th":
+      return "th.pathofexile.com";
   }
 }
 
@@ -143,7 +145,17 @@ export interface Config {
   logKeys: boolean;
   accountName: string;
   stashScroll: boolean;
-  language: "en" | "ru" | "cmn-Hant" | "ko" | "ja" | "de" | "es" | "pt" | "fr";
+  language:
+    | "en"
+    | "ru"
+    | "cmn-Hant"
+    | "ko"
+    | "ja"
+    | "de"
+    | "es"
+    | "pt"
+    | "fr"
+    | "th";
   preferredTradeSite: "default" | "www";
   realm: "pc-ggg" | "pc-garena";
   widgets: widget.Widget[];

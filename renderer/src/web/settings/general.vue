@@ -12,6 +12,7 @@
         <option value="es">Español</option>
         <option value="pt">Português (Brasil)</option>
         <option value="fr">Français</option>
+        <option value="th">ภาษา</option>
       </select>
     </div>
     <div class="mb-4" v-if="language !== 'en'">
@@ -219,6 +220,8 @@ export default defineComponent({
             return "br.pathofexile.com";
           case "fr":
             return "fr.pathofexile.com";
+          case "th":
+            return "th.pathofexile.com";
         }
       }),
       preferredTradeSite: computed<typeof props.config.preferredTradeSite>({

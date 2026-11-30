@@ -12,6 +12,7 @@ const PROXY_HOSTS = [
   { host: "es.pathofexile.com", official: true },
   { host: "br.pathofexile.com", official: true },
   { host: "fr.pathofexile.com", official: true },
+  { host: "th.pathofexile.com", official: true },
   { host: "poe.ninja", official: false },
   { host: "www.poeprices.info", official: false },
   // me :)
