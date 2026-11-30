@@ -1245,27 +1245,27 @@ export function createTradeRequest(
 
   if (filters.veiled && !filters.veiled.disabled) {
     propSet(query.filters, "misc_filters.filters.veiled.option", String(true));
-    const veiledCount = filters.veiled.veiledCount;
-
-    // HACK: add pseudo stat for veiled count(dont want on my ui though)
-    qAnd.filters.push(
-      tradeIdToQuery("pseudo.pseudo_number_of_unrevealed_mods", {
-        tradeId: ["pseudo.pseudo_number_of_unrevealed_mods"],
-        statRef: "# Unrevealed Modifiers",
-        text: "Unrevealed Modifiers",
-        tag: FilterTag.Pseudo,
-        sources: [],
-        roll: {
-          value: veiledCount,
-          min: veiledCount,
-          max: undefined,
-          default: { min: veiledCount, max: veiledCount },
-          dp: false,
-          isNegated: false,
-        },
-        disabled: false,
-      }),
-    );
+    const veiledCount = filters.veiled.value;
+    if (veiledCount > 0) {
+      qAnd.filters.push(
+        tradeIdToQuery("pseudo.pseudo_number_of_unrevealed_mods", {
+          tradeId: ["pseudo.pseudo_number_of_unrevealed_mods"],
+          statRef: "# Unrevealed Modifiers",
+          text: "Unrevealed Modifiers",
+          tag: FilterTag.Pseudo,
+          sources: [],
+          roll: {
+            value: veiledCount,
+            min: veiledCount,
+            max: undefined,
+            default: { min: veiledCount, max: veiledCount },
+            dp: false,
+            isNegated: false,
+          },
+          disabled: false,
+        }),
+      );
+    }
   }
 
   return body;
