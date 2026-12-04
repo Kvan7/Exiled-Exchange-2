@@ -47,9 +47,7 @@ import { useAugment } from "@/web/price-check/item-editor/augment";
 import { avg, combinations } from "./utils";
 
 type SectionParseResult =
-  | "SECTION_PARSED"
-  | "SECTION_SKIPPED"
-  | "PARSER_SKIPPED";
+  "SECTION_PARSED" | "SECTION_SKIPPED" | "PARSER_SKIPPED";
 
 type ParserFn = (section: string[], item: ParserState) => SectionParseResult;
 type VirtualParserFn = (item: ParserState) => Result<never, string> | void;
@@ -231,6 +229,8 @@ export function parseClipboard(clipboard: string): Result<ParsedItem, string> {
 
 function itemTextToSections(text: string) {
   performance.mark("itemTextToSections");
+  const ZWSP = "\u200b"; // gem icons representation in copied text
+  text = text.replaceAll(ZWSP, "");
   const lines = text.split(/\r?\n/);
   if (lines[lines.length - 1] === "") {
     lines.pop();
@@ -1335,7 +1335,7 @@ function applyAugmentSockets(item: ParsedItem) {
       .filter((f) => f.length)
       .toSorted((a, b) => b.length - a.length);
     const augs: BaseType[][] = [];
-    for (let i = 0; i < statCombinations.length; ) {
+    for (let i = 0; i < statCombinations.length;) {
       const foundAugs = determineAugments(augmentMods[0], statCombinations[i]);
       if (foundAugs.length) {
         augs.push(foundAugs);

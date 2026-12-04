@@ -103,18 +103,6 @@
         </ui-radio>
       </div>
     </div>
-    <ui-checkbox class="mb-4" v-model="rememberCurrency">{{
-      t(":remember_currency")
-    }}</ui-checkbox>
-
-    <div class="mb-2">
-      <ui-checkbox class="mb-1" v-model="rememberListingType">{{
-        t(":remember_listing")
-      }}</ui-checkbox>
-      <div class="mb-4 italic text-gray-500">
-        {{ t(":remember_listing_note") }}
-      </div>
-    </div>
 
     <ui-checkbox class="mb-4" v-model="activateStockFilter">{{
       t(":select_stock")
@@ -167,6 +155,16 @@
     <ui-checkbox class="mb-4" v-model="alwaysShowTier">{{
       t(":always_show_tier")
     }}</ui-checkbox>
+
+    <div class="border-2 rounded border-gray-700 mb-4">
+      <div class="bg-gray-700 p-2">{{ t(":default_settings") }}</div>
+      <online-filter-core
+        class="p-2"
+        api="trade"
+        context="settings"
+        :filters="onlineFilter"
+      />
+    </div>
 
     <div class="mb-4" :class="{ 'p-2 bg-orange-600 rounded': builtinBrowser }">
       <ui-checkbox v-model="builtinBrowser">{{
@@ -249,14 +247,23 @@ import { useLeagues } from "../background/Leagues";
 import { getAugmentNameByRef } from "./filters/fill-augments.js";
 import { usePoeninja } from "../background/Prices.js";
 import UiItemImg from "../ui/UiItemImg.vue";
+import OnlineFilterCore from "./trade/OnlineFilterCore.vue";
+import { ItemFilters } from "./filters/interfaces.js";
 
 export default defineComponent({
   name: "price_check.name",
-  components: { UiRadio, UiCheckbox, UiToggle, UiErrorBox, UiItemImg },
+  components: {
+    UiRadio,
+    UiCheckbox,
+    UiToggle,
+    UiErrorBox,
+    UiItemImg,
+    OnlineFilterCore,
+  },
   props: configProp(),
   setup(props) {
-    const configWidget = computed(
-      () => findWidget<PriceCheckWidget>("price-check", props.config)!,
+    const configWidget = computed(() =>
+      findWidget<PriceCheckWidget>("price-check", props.config)!,
     );
 
     const leagues = useLeagues();
@@ -309,14 +316,6 @@ export default defineComponent({
       lockedInitialSearch: configModelValue(
         () => configWidget.value,
         "lockedInitialSearch",
-      ),
-      rememberCurrency: configModelValue(
-        () => configWidget.value,
-        "rememberCurrency",
-      ),
-      rememberListingType: configModelValue(
-        () => configWidget.value,
-        "rememberListingType",
       ),
       coreCurrency: configModelValue(() => configWidget.value, "coreCurrency"),
       currencyVolume: configModelValue(
@@ -373,6 +372,33 @@ export default defineComponent({
         },
       }),
       getAugmentNameByRef,
+      onlineFilter: {
+        get league() {
+          return props.config.leagueId!;
+        },
+        get offline() {
+          return false;
+        },
+        get listed() {
+          return null;
+        },
+        get onlineInLeague() {
+          return false;
+        },
+        get currency() {
+          return configWidget.value.defaultCurrency;
+        },
+        set currency(value) {
+          configWidget.value.defaultCurrency = value;
+        },
+        get listingType() {
+          return configWidget.value.listingType;
+        },
+        set listingType(value) {
+          configWidget.value.listingType = value;
+        },
+        collapseListings: "api",
+      } satisfies ItemFilters["trade"],
     };
   },
 });

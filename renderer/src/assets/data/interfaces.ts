@@ -92,6 +92,7 @@ export interface BaseType {
   w?: number;
   h?: number;
   tradeTag?: string;
+  exchangeable?: true;
   tradeDisc?: string;
   disc?: {
     propAR?: true;

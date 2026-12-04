@@ -28,8 +28,7 @@
         left: 0;
         right: 0;
       "
-      >{{ logs }}</pre
-    >
+      >{{ logs }}</pre>
     <loading-animation />
     <div
       v-if="showEditingNotification"

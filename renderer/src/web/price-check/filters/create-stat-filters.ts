@@ -737,9 +737,8 @@ export function finalFilterTweaks(ctx: FiltersCreationContext) {
       }
     }
     if (filter.sources.some((s) => s.stat.fromAddedAugment)) {
-      filter.editorAdded = filter.sources.find(
-        (s) => s.stat.fromAddedAugment,
-      )?.stat.fromAddedAugment;
+      filter.editorAdded = filter.sources.find((s) => s.stat.fromAddedAugment)
+        ?.stat.fromAddedAugment;
     }
     if (
       filter.sources.some((s) => s.modifier.info.addedIncr) &&

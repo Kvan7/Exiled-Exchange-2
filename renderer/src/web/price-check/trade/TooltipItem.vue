@@ -213,7 +213,8 @@ export default defineComponent({
 
 .Normal-title {
   @apply text-normal;
-  background-image: url("/images/item-display/normal-left.png"),
+  background-image:
+    url("/images/item-display/normal-left.png"),
     url("/images/item-display/normal-right.png"),
     url("/images/item-display/normal-middle.png");
   background-position:
@@ -228,7 +229,8 @@ export default defineComponent({
 }
 .Magic-title {
   @apply text-magic;
-  background-image: url("/images/item-display/magic-left.png"),
+  background-image:
+    url("/images/item-display/magic-left.png"),
     url("/images/item-display/magic-right.png"),
     url("/images/item-display/magic-middle.png");
   background-position:
@@ -243,7 +245,8 @@ export default defineComponent({
 }
 .Rare-title {
   @apply text-rare;
-  background-image: url("/images/item-display/rare-double-left.png"),
+  background-image:
+    url("/images/item-display/rare-double-left.png"),
     url("/images/item-display/rare-double-right.png"),
     url("/images/item-display/rare-double-middle.png");
   background-position:
@@ -258,7 +261,8 @@ export default defineComponent({
 }
 .Unique-title {
   @apply text-unique;
-  background-image: url("/images/item-display/unique-double-left.png"),
+  background-image:
+    url("/images/item-display/unique-double-left.png"),
     url("/images/item-display/unique-double-right.png"),
     url("/images/item-display/unique-double-middle.png");
   background-position:
@@ -274,7 +278,8 @@ export default defineComponent({
 
 .Magic-runic {
   @apply text-magic;
-  background-image: url("/images/item-display/runic-magic-left.png"),
+  background-image:
+    url("/images/item-display/runic-magic-left.png"),
     url("/images/item-display/runic-magic-right.png"),
     url("/images/item-display/runic-magic-middle.png");
   background-position:
@@ -289,7 +294,8 @@ export default defineComponent({
 }
 .Rare-runic {
   @apply text-rare;
-  background-image: url("/images/item-display/runic-rare-double-left.png"),
+  background-image:
+    url("/images/item-display/runic-rare-double-left.png"),
     url("/images/item-display/runic-rare-double-right.png"),
     url("/images/item-display/runic-rare-double-middle.png");
   background-position:
@@ -304,7 +310,8 @@ export default defineComponent({
 }
 .Unique-runic {
   @apply text-unique;
-  background-image: url("/images/item-display/runic-unique-double-left.png"),
+  background-image:
+    url("/images/item-display/runic-unique-double-left.png"),
     url("/images/item-display/runic-unique-double-right.png"),
     url("/images/item-display/runic-unique-double-middle.png");
   background-position:

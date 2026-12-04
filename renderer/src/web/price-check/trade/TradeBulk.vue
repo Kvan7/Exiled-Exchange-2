@@ -67,8 +67,7 @@
                     : selectedCurr === "xchgChaos"
                       ? "chaos"
                       : "div"
-                }}</span
-                ><span>{{ "\u2009" }}/{{ "\u2009" }}</span
+                }}</span><span>{{ "\u2009" }}/{{ "\u2009" }}</span
                 ><span class="w-8 inline-block">{{ t(":bulk") }}</span>
               </div>
             </th>
@@ -104,8 +103,7 @@
               <td class="pl-1 whitespace-nowrap">
                 <span class="w-8 inline-block text-right">{{
                   result.exchangeAmount
-                }}</span
-                ><span>{{ "\u2009" }}/{{ "\u2009" }}</span
+                }}</span><span>{{ "\u2009" }}/{{ "\u2009" }}</span
                 ><span class="w-8 inline-block">{{ result.itemAmount }}</span>
               </td>
               <td class="px-1 text-right">{{ result.stock }}</td>

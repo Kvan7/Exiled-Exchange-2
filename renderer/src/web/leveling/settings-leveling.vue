@@ -57,8 +57,8 @@ export default defineComponent({
   components: { UiCheckbox },
   props: configProp(),
   setup(props) {
-    const configXpWidget = computed(
-      () => findWidget<XpWidget>("experience-tracker", props.config)!,
+    const configXpWidget = computed(() =>
+      findWidget<XpWidget>("experience-tracker", props.config)!,
     );
 
     const { t } = useI18nNs("leveling");

@@ -104,8 +104,8 @@ import SettingsMatcherEntry from "./SettingsMatcherEntry.vue";
 
 const props = defineProps(configProp());
 
-const widget = computed(
-  () => findWidget<ItemCheckWidget>("item-check", props.config)!,
+const widget = computed(() =>
+  findWidget<ItemCheckWidget>("item-check", props.config)!,
 );
 
 const selectedProfileMatchers = computed(() => {

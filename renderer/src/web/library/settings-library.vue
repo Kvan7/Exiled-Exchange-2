@@ -29,8 +29,8 @@ export default defineComponent({
   components: { HotkeyInput, ProfileSettings },
   props: configProp(),
   setup(props) {
-    const configLibraryWidget = computed(
-      () => findWidget<LibraryWidget>("library", props.config)!,
+    const configLibraryWidget = computed(() =>
+      findWidget<LibraryWidget>("library", props.config)!,
     );
 
     const { t } = useI18nNs("library");

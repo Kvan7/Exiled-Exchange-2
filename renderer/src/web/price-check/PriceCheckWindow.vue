@@ -197,15 +197,15 @@ export default defineComponent({
         searchStatRange: 10,
         showCursor: true,
         requestPricePrediction: false,
-        rememberCurrency: false,
         // New Settings EE2
         defaultAllSelected: false,
         itemHoverTooltip: "keybind",
         alwaysShowTier: false,
         coreCurrency: "exalted",
         currencyVolume: "both",
-        rememberListingType: false,
         initialDelay: 48,
+        defaultCurrency: null,
+        listingType: "securable",
         savedAugments: {},
       };
     },
