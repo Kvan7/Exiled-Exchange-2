@@ -6,7 +6,7 @@
   >
     <template #target>
       <button
-        class="rounded mr-1 px-2 truncate"
+        class="mr-1 truncate rounded px-2"
         :class="showWarning() ? 'text-orange-500' : 'text-gray-500'"
       >
         <span
@@ -26,7 +26,7 @@
     </template>
     <template #content>
       <online-filter-core
-        class="p-2 bg-gray-800 text-gray-400"
+        class="bg-gray-800 p-2 text-gray-400"
         :filters="filters.trade"
         :api="api"
       />

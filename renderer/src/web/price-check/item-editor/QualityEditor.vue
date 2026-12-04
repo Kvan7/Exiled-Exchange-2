@@ -1,13 +1,13 @@
 <template>
   <div v-if="active" class="p-2">
-    <div class="flex flex-row justify-between content-center">
+    <div class="flex flex-row content-center justify-between">
       <div class="flex flex-row gap-x-2">
-        <div class="flex gap-px items-center mx-2">
+        <div class="mx-2 flex items-center gap-px">
           <button
             v-for="(value, index) in amountOptions"
             :key="value"
             @click="selectedAmount = value"
-            class="px-2 py-1 text-gray-400 leading-none h-6"
+            class="h-6 px-2 py-1 leading-none text-gray-400"
             :class="{
               'bg-gray-900': selectedAmount === value,
               'bg-gray-700': selectedAmount !== value,
@@ -30,7 +30,7 @@
     </div>
     <hr class="my-2 border-gray-700" />
     <div>
-      <div class="overflow-y-auto max-h-96">
+      <div class="max-h-96 overflow-y-auto">
         <item-editor-item
           v-for="item in result"
           :key="item.displayString"

@@ -1,21 +1,21 @@
 <template>
   <div
-    class="hover:bg-gray-700 rounded flex items-center overflow-hidden px-1 cursor-pointer"
-    :class="[selected ? ' bg-gray-900 border' : '']"
+    class="flex cursor-pointer items-center overflow-hidden rounded px-1 hover:bg-gray-700"
+    :class="[selected ? 'border bg-gray-900' : '']"
   >
-    <div class="flex items-center justify-center shrink-0 w-8 h-8">
+    <div class="flex h-8 w-8 shrink-0 items-center justify-center">
       <slot>
         <img
           :src="item.icon === '%NOT_FOUND%' ? '/images/404.png' : item.icon"
-          class="max-w-full max-h-full"
+          class="max-h-full max-w-full"
         />
       </slot>
     </div>
     <div class="mb-1 pl-1">
-      <div class="text-left text-gray-500 whitespace-nowrap">
+      <div class="whitespace-nowrap text-left text-gray-500">
         {{ item.name }}
       </div>
-      <div class="text-left whitespace-pre-line text-wrap break-words">
+      <div class="whitespace-pre-line text-wrap break-words text-left">
         {{ item.displayString }}
       </div>
     </div>

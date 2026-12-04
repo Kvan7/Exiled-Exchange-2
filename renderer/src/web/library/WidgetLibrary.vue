@@ -6,18 +6,18 @@
     move-handles="top-bottom"
   >
     <div
-      class="widget-default-style p-1 flex flex-col overflow-y-auto min-h-0 min-w-48"
+      class="widget-default-style flex min-h-0 min-w-48 flex-col overflow-y-auto p-1"
     >
-      <div class="text-gray-100 p-1 flex items-center justify-between gap-4">
+      <div class="flex items-center justify-between gap-4 p-1 text-gray-100">
         <div
           v-if="inSession"
-          class="text-gray-100 m-1 leading-4 w-full text-center p-1"
+          class="m-1 w-full p-1 text-center leading-4 text-gray-100"
         >
           {{ sessionName }}
         </div>
         <input
           v-else
-          class="leading-4 rounded text-gray-100 p-1 bg-gray-700 w-full mb-1"
+          class="mb-1 w-full rounded bg-gray-700 p-1 leading-4 text-gray-100"
           v-model="sessionName"
         />
         <button v-if="!inSession" @click="startSession" :class="$style.button">
@@ -30,13 +30,13 @@
       <single-item-session :in-session="inSession" :lib-enabled="libEnabled" />
       <div
         v-if="errMessage && errMessage !== ''"
-        class="flex-row bg-orange-700 mt-1"
+        class="mt-1 flex-row bg-orange-700"
         :class="[$style.dataField, $style.dataFieldColumn]"
       >
         <div>{{ errMessage }}</div>
         <button
           @click="errMessage = null"
-          class="w-6 h-6 min-w-6 min-h-6 max-w-6 max-h-6"
+          class="h-6 max-h-6 min-h-6 w-6 min-w-6 max-w-6"
           :class="$style.button"
         >
           <i class="fas fa-times"></i>
@@ -217,9 +217,9 @@ export default defineComponent({
   @apply bg-gray-800;
   @apply rounded;
   line-height: 1;
-  @apply w-8 h-8;
-  @apply max-w-8 max-h-8;
-  @apply min-w-8 min-h-8;
+  @apply h-8 w-8;
+  @apply max-h-8 max-w-8;
+  @apply min-h-8 min-w-8;
 
   &:hover {
     @apply bg-gray-700;
@@ -231,7 +231,7 @@ export default defineComponent({
   @apply rounded;
   @apply max-w-sm;
   @apply p-2 leading-4;
-  @apply text-gray-100 bg-gray-800;
+  @apply bg-gray-800 text-gray-100;
   @apply content-center items-center justify-between;
   text-align: left;
   overflow: hidden;
@@ -247,7 +247,7 @@ export default defineComponent({
 }
 
 .numericField {
-  @apply text-center p-1;
+  @apply p-1 text-center;
   @apply bg-transparent text-gray-300;
   @apply rounded border-2 border-gray-900;
   @apply min-w-8;

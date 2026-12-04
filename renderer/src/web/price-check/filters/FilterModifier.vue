@@ -1,14 +1,14 @@
 <template>
   <div :class="$style['filter']">
     <div v-if="showSourceInfo" :class="$style['mods']">
-      <div class="pl-5 py-1" v-for="(source, idx) of filter.sources" :key="idx">
+      <div class="py-1 pl-5" v-for="(source, idx) of filter.sources" :key="idx">
         <source-info :source="source" :filter="filter" />
       </div>
     </div>
-    <div class="flex flex-col min-w-0 flex-1">
-      <div class="pb-px flex items-baseline justify-between">
+    <div class="flex min-w-0 flex-1 flex-col">
+      <div class="flex items-baseline justify-between pb-px">
         <button
-          class="flex items-baseline text-left min-w-0"
+          class="flex min-w-0 items-baseline text-left"
           @click="toggleFilter"
           type="button"
         >
@@ -20,7 +20,7 @@
             }"
           ></i>
           <div
-            class="search-text flex-1 mr-1 relative flex min-w-0"
+            class="search-text relative mr-1 flex min-w-0 flex-1"
             style="line-height: 1rem"
           >
             <span class="truncate"
@@ -45,7 +45,7 @@
                   ? '/images/404.png'
                   : showAugmentNotice
               "
-              class="min-w-5 min-h-5 w-5 h-5"
+              class="h-5 min-h-5 w-5 min-w-5"
             />
           </div>
           <div v-if="showQ20Notice" :class="$style['qualityLabel']">
@@ -84,7 +84,7 @@
         </div>
       </div>
       <div class="flex">
-        <div class="w-5 flex items-start">
+        <div class="flex w-5 items-start">
           <ui-popover
             v-if="isHidden"
             tag-name="div"
@@ -93,7 +93,7 @@
             boundary="#price-window"
           >
             <template #target>
-              <span class="text-xs leading-none text-gray-600 cursor-pointer">
+              <span class="cursor-pointer text-xs leading-none text-gray-600">
                 <i
                   class="fas fa-eye-slash"
                   :class="{ 'faa-ring': !isDisabled }"
@@ -106,8 +106,8 @@
           </ui-popover>
         </div>
 
-        <div class="flex-1 flex flex-col gap-1">
-          <div class="flex-1 flex items-start gap-x-2">
+        <div class="flex flex-1 flex-col gap-1">
+          <div class="flex flex-1 items-start gap-x-2">
             <span v-if="showTag" :class="[$style['tag'], $style[`tag-${tag}`]]"
               >{{ t(`filters.tag_${tag.replace("-", "_")}`)
               }}{{
@@ -489,12 +489,12 @@ export default defineComponent({
 .tag-explicit-incursion {
   display: flex;
   align-items: center;
-  @apply -mx-1 pl-0.5 gap-x-0.5 text-gray-600;
+  @apply -mx-1 gap-x-0.5 pl-0.5 text-gray-600;
   text-shadow: 0 0 4px theme("colors.gray.900");
 
   &::before {
     background-size: contain;
-    @apply w-5 h-5 -my-5;
+    @apply -my-5 h-5 w-5;
     content: "";
   }
 }
@@ -554,7 +554,7 @@ export default defineComponent({
 }
 
 .tag-added-rune {
-  @apply text-blue-100 relative overflow-hidden;
+  @apply relative overflow-hidden text-blue-100;
 
   background: repeating-linear-gradient(
     45deg,

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gap-x-8 p-2 bg-gray-800 text-gray-400">
+  <div class="flex gap-x-8 bg-gray-800 p-2 text-gray-400">
     <div class="flex flex-col gap-y-1">
       <template v-if="api === 'trade'">
         <ui-radio v-model="filters.listingType" value="available">{{

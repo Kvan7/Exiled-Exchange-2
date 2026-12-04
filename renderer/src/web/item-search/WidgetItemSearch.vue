@@ -6,14 +6,14 @@
     :inline-edit="false"
   >
     <div
-      class="widget-default-style flex flex-col p-1 gap-1"
+      class="widget-default-style flex flex-col gap-1 p-1"
       style="min-width: 24rem"
     >
       <transition-group
         v-if="starred.length"
         tag="div"
         :enter-active-class="$style.starredItemEnter"
-        class="flex gap-x-1 bg-gray-800 rounded"
+        class="flex gap-x-1 rounded bg-gray-800"
       >
         <button
           v-for="item in starred"
@@ -45,38 +45,38 @@
         class="self-center"
         :ms="4000"
       />
-      <div v-else class="bg-gray-800 rounded">
+      <div v-else class="rounded bg-gray-800">
         <div class="flex gap-x-1 p-1">
           <input
             type="text"
             :placeholder="t(':input')"
-            class="rounded bg-gray-900 px-1 flex-1"
+            class="flex-1 rounded bg-gray-900 px-1"
             v-model="searchValue"
           />
           <button @click="clearSelectedItems" class="btn">
             <i class="fas fa-times" /> {{ t(":reset") }}
           </button>
         </div>
-        <div class="flex gap-x-2 px-2 mb-px1 py-1">
+        <div class="mb-px1 flex gap-x-2 px-2 py-1">
           <span>{{ t(":heist_target") }}</span>
           <div class="flex gap-x-1">
             <button
               :class="{ border: typeFilter === 'gem' }"
-              class="rounded px-2 bg-gray-900"
+              class="rounded bg-gray-900 px-2"
               @click="typeFilter = 'gem'"
             >
               {{ t(":target_gem") }}
             </button>
             <button
               :class="{ border: typeFilter === 'unique' }"
-              class="rounded px-2 bg-gray-900"
+              class="rounded bg-gray-900 px-2"
               @click="typeFilter = 'unique'"
             >
               {{ t(":target_unique") }}
             </button>
             <button
               :class="{ border: typeFilter === 'base_item' }"
-              class="rounded px-2 bg-gray-900"
+              class="rounded bg-gray-900 px-2"
               @click="typeFilter = 'base_item'"
             >
               {{ t(":target_base_item") }}
@@ -86,18 +86,18 @@
         <div class="flex flex-col">
           <div v-for="item in results || []" :key="item.name">
             <div class="flex" :class="$style.itemWrapper">
-              <div class="w-8 h-8 flex items-center justify-center">
+              <div class="flex h-8 w-8 items-center justify-center">
                 <img
                   :src="
                     item.icon === '%NOT_FOUND%' || item.icon === ''
                       ? '/images/404.png'
                       : item.icon
                   "
-                  class="max-w-full max-h-full overflow-hidden"
+                  class="max-h-full max-w-full overflow-hidden"
                 />
               </div>
               <div>
-                <div class="h-8 flex items-center px-1">
+                <div class="flex h-8 items-center px-1">
                   {{ item.name }}{{ item.unique ? ` ${item.unique.base}` : "" }}
                 </div>
                 <div v-if="item.unique" class="flex gap-x-1">
@@ -113,10 +113,10 @@
               </div>
             </div>
           </div>
-          <div v-if="results === false" class="text-center p-8 max-w-xs">
+          <div v-if="results === false" class="max-w-xs p-8 text-center">
             <i class="fas fa-search" /> {{ t(":too_many_") }}
           </div>
-          <div v-else-if="!results.length" class="text-center p-8 max-w-xs">
+          <div v-else-if="!results.length" class="max-w-xs p-8 text-center">
             <i class="fas fa-exclamation-triangle" /> {{ t(":not_found") }}
           </div>
         </div>

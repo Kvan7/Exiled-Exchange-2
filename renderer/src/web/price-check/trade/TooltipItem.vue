@@ -10,7 +10,7 @@
     </div>
     <div class="flex flex-col bg-black text-center">
       <div
-        class="flex flex-col items-center justify-center text-base px-8"
+        class="flex flex-col items-center justify-center px-8 text-base"
         :class="
           result.displayItem.frameType === 12 ||
           result.displayItem.frameType === 13 ||
@@ -71,7 +71,7 @@
             />
             <hr
               v-else
-              class="block h-[2px] bg-gradient-to-r from-transparent via-gray-400 to-transparent my-1 border-0 border-none"
+              class="my-1 block h-[2px] border-0 border-none bg-gradient-to-r from-transparent via-gray-400 to-transparent"
             />
           </template>
         </template>
@@ -185,7 +185,7 @@ export default defineComponent({
 .Rare-separator,
 .Magic-separator,
 .Unique-separator {
-  @apply bg-center bg-no-repeat h-1;
+  @apply h-1 bg-center bg-no-repeat;
 }
 
 .Magic-separator {

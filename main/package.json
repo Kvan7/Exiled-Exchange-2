@@ -20,7 +20,7 @@
   },
   "main": "dist/main.js",
   "dependencies": {
-    "electron-overlay-window": "4.0.2",
+    "electron-overlay-window": "5.0.1",
     "uiohook-napi": "1.5.x"
   },
   "devDependencies": {
@@ -29,8 +29,8 @@
     "@types/ws": "^8.5.3",
     "@wokwi/bmp-ts": "^3.0.0",
     "comlink": "^4.3.1",
-    "electron": "^40.9.1",
-    "electron-builder": "^26.8.1",
+    "electron": "^40.10.6",
+    "electron-builder": "^26.9.0",
     "electron-devtools-installer": "^4.0.0",
     "electron-updater": "^6.8.3",
     "esbuild": "^0.28.0",
@@ -53,10 +53,10 @@
     "yauzl": "^3.3.1"
   },
   "allowScripts": {
-    "electron@40.10.2": true,
-    "electron-overlay-window@4.0.2": true,
     "electron-winstaller@5.4.0": true,
     "esbuild@0.28.0": true,
-    "uiohook-napi@1.5.4": true
+    "uiohook-napi@1.5.4": true,
+    "electron-overlay-window@5.0.1": true,
+    "electron@40.10.6": true
   }
 }

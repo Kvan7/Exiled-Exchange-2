@@ -1,5 +1,5 @@
 <template>
-  <div v-if="noUniqueSelection" class="p-4 layout-column min-h-0">
+  <div v-if="noUniqueSelection" class="layout-column min-h-0 p-4">
     <filter-name :filters="itemFilters" :item="item" />
     <!-- <price-prediction v-if="showPredictedPrice" class="mb-4" :item="item" /> -->
     <!-- <price-trend v-else :item="item" :filters="itemFilters" /> -->
@@ -26,7 +26,7 @@
       :filters="itemFilters"
       :item="item"
     />
-    <div v-if="!doSearch" class="flex justify-between items-center">
+    <div v-if="!doSearch" class="flex items-center justify-between">
       <div class="flex w-40" @mouseenter="handleSearchMouseenter">
         <button class="btn" @click="doSearch = true" style="min-width: 5rem">
           {{ t("Search") }}
@@ -51,7 +51,7 @@
         <a
           href="https://poe.ninja/support"
           target="_blank"
-          class="bg-gray-900 px-1 rounded"
+          class="rounded bg-gray-900 px-1"
           >poe.ninja</a
         >
       </i18n-t>

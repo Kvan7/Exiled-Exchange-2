@@ -3,7 +3,7 @@
     <div v-if="'error' in result" class="p-2">
       {{ result.error }}
     </div>
-    <div v-if="'related' in result" class="flex-1 p-2 w-1/2">
+    <div v-if="'related' in result" class="w-1/2 flex-1 p-2">
       <div
         v-for="item in result.related"
         :key="item.name"
@@ -18,7 +18,7 @@
           :item-img="item.icon"
         />
         <div
-          class="text-left text-gray-600 mb-1 whitespace-nowrap overflow-hidden"
+          class="mb-1 overflow-hidden whitespace-nowrap text-left text-gray-600"
         >
           {{ item.name }}
         </div>
@@ -26,7 +26,7 @@
     </div>
     <div
       v-if="'items' in result && result.items.length"
-      class="flex-1 p-2 w-1/2"
+      class="w-1/2 flex-1 p-2"
     >
       <div v-for="item in result.items" :key="item.name">
         <item-quick-price
@@ -37,7 +37,7 @@
           :item-img="item.icon"
         />
         <div
-          class="text-left text-gray-600 mb-1 whitespace-nowrap overflow-hidden"
+          class="mb-1 overflow-hidden whitespace-nowrap text-left text-gray-600"
         >
           {{ item.name }}
         </div>
@@ -149,7 +149,7 @@ export default defineComponent({
 <style lang="postcss" module>
 .wrapper {
   display: flex;
-  @apply bg-gray-800 text-gray-400 mt-6;
+  @apply mt-6 bg-gray-800 text-gray-400;
   @apply border border-gray-900;
   border-width: 0.25rem;
   max-width: min(100%, 24rem);

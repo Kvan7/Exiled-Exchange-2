@@ -1,10 +1,10 @@
 <template>
   <div
     v-if="extractionProfits"
-    class="p-2 border-2 rounded mt-2 flex items-center gap-1"
+    class="mt-2 flex items-center gap-1 rounded border-2 p-2"
     :class="{
-      'border-red-500 border': extractionProfits,
-      'border-gray-600 border-dashed': !extractionProfits,
+      'border border-red-500': extractionProfits,
+      'border-dashed border-gray-600': !extractionProfits,
     }"
   >
     <div class="text-2xl">Σ</div>
