@@ -1866,11 +1866,11 @@ export function parseStatsFromMod(
   const statIterator = linesToStatStrings(lines);
   let stat = statIterator.next();
   while (!stat.done) {
-    const parsedStat = tryParseTranslation(
-      stat.value,
-      modifier.info.type,
-      item.category,
-    );
+    const parsedStat = tryParseTranslation(stat.value, modifier.info.type, {
+      itemCategory: item.category,
+      itemRarity: item.rarity,
+      refName: item.info.refName,
+    });
 
     // fully skip builtin skills
     if (
