@@ -81,7 +81,7 @@ export function applyCatalyst(
 export enum AugmentSaveType {
   Class = "class",
   CasterWeapon = "casterWeapon",
-  MaritalWeapon = "maritalWeapon",
+  MartialWeapon = "martialWeapon",
   Sceptre = "spectre",
   Armour = "armour",
   All = "all",
