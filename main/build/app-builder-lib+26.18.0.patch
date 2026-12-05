@@ -8,8 +8,8 @@ index 401e5f8..0b35d79 100644
  # http://stackoverflow.com/questions/3190818/
 -args=("$@")
 -NUMBER_OF_ARGS="$#"
-++args=("$@" "--ozone-platform=x11")
-++NUMBER_OF_ARGS="\${#args[@]}"
++args=("$@" "--ozone-platform=x11")
++NUMBER_OF_ARGS="\${#args[@]}"
 
  if [ -z "$APPDIR" ] ; then
    # Find the AppDir. It is the directory that contains AppRun.
