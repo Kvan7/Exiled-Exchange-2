@@ -7,7 +7,7 @@ import {
   sumStatsByModType,
 } from "@/parser/modifiers";
 import { EditorItem } from "@/parser/ParsedItem";
-import { parseStatsFromMod } from "@/parser/Parser";
+import { applySavedAugments, parseStatsFromMod } from "@/parser/Parser";
 import { recalculateItemProperties } from "@/parser/calc-base";
 
 export function getCategoryGroups(
@@ -34,7 +34,7 @@ export function getCategoryGroups(
 
 export function useAugment(
   item: ParsedItem,
-  augment: EditorItem,
+  augment: EditorItem | null,
   index: number,
 ) {
   if (!item.augmentSockets || item.augmentSockets.augments.length < index) {
@@ -80,4 +80,11 @@ export function useAugment(
   // need to fix the filters now
 
   recalculateItemProperties(item, oldItem);
+}
+
+export function reapplySavedAugments(item: ParsedItem) {
+  item.augmentSockets?.augments.forEach((augment, index) => {
+    if (augment && !augment.existing) useAugment(item, null, index);
+  });
+  applySavedAugments(item);
 }
