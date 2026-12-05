@@ -3,6 +3,10 @@ import { ItemCategory } from "@/parser";
 import { ParsedModifier } from "@/parser/advanced-mod-desc";
 import { ModifierType, StatCalculated } from "@/parser/modifiers";
 import { __testExports } from "@/parser/Parser";
+import { getSavedAugments } from "@/parser/augment-builder";
+import { AppConfig } from "@/web/Config";
+import { PriceCheckWidget } from "@/web/overlay/widgets";
+import { AugmentSaveType } from "@/web/price-check/item-editor/item-editor";
 import { createTestItem, makeCalcStat } from "@specs/helper";
 import { setupTests } from "@specs/vitest.setup";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -518,5 +522,35 @@ describe("applyAugmentSockets", () => {
     expect(item.augmentSockets.augments).toHaveLength(2);
     expect(item.augmentSockets.augments[0]?.refName).toBe("Fox Idol");
     expect(item.augmentSockets.augments[1]).toBeNull();
+  });
+});
+
+describe("getSavedAugments", () => {
+  beforeEach(async () => {
+    setupTests();
+    await init("en");
+  });
+
+  it("applies augments saved for martial weapons to a bow", () => {
+    AppConfig<PriceCheckWidget>("price-check")!.savedAugments[
+      AugmentSaveType.MartialWeapon
+    ] = ["Greater Iron Rune", null];
+
+    const bow = {
+      ...createTestItem(),
+      category: ItemCategory.Bow,
+      augmentSockets: {
+        empty: 2,
+        current: 0,
+        available: 2,
+        normal: 2,
+        augments: [null, null],
+      },
+    };
+
+    expect(getSavedAugments(bow).map((base) => base?.refName ?? null)).toEqual([
+      "Greater Iron Rune",
+      null,
+    ]);
   });
 });

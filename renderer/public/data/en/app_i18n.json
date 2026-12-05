@@ -420,6 +420,7 @@
     "select_stock": "Always select \"Stock\" filter",
     "show_prediction": "Show price prediction",
     "remember_currency": "Remember the Buyout Currency filter",
+    "default_settings": "Search by default with the following settings:",
     "show_suggest_warning": "Price check wrong warning",
     "show_suggest_warning_none": "Disable",
     "show_suggest_warning_warn": "Show alert",
@@ -509,7 +510,7 @@
   "item_editor": {
     "save_type": "Save for: ",
     "caster_weapon": "Caster Weapons",
-    "marital_weapon": "Marital Weapons",
+    "martial_weapon": "Martial Weapons",
     "sceptre": "Sceptres",
     "armour": "Armours",
     "all": "Default",

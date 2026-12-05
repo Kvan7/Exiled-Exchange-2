@@ -146,16 +146,7 @@ export interface Config {
   accountName: string;
   stashScroll: boolean;
   language:
-    | "en"
-    | "ru"
-    | "cmn-Hant"
-    | "ko"
-    | "ja"
-    | "de"
-    | "es"
-    | "pt"
-    | "fr"
-    | "th";
+    "en" | "ru" | "cmn-Hant" | "ko" | "ja" | "de" | "es" | "pt" | "fr" | "th";
   preferredTradeSite: "default" | "www";
   realm: "pc-ggg" | "pc-garena";
   widgets: widget.Widget[];
@@ -511,8 +502,11 @@ function upgradeConfig(_config: Config): Config {
   const priceCheck = config.widgets.find(
     (w) => w.wmType === "price-check",
   ) as widget.PriceCheckWidget;
-  if (priceCheck.rememberCurrency === undefined) {
-    priceCheck.rememberCurrency = false;
+  if (priceCheck.listingType === undefined) {
+    priceCheck.listingType = "securable";
+  }
+  if (priceCheck.defaultCurrency === undefined) {
+    priceCheck.defaultCurrency = null;
   }
 
   for (const widget of config.widgets) {
@@ -655,10 +649,11 @@ function upgradeConfig(_config: Config): Config {
 
   if (config.configVersion < 31) {
     // NOTE: v0.15.0 || poe0.4.0k
-    const priceCheck = config.widgets.find(
-      (w) => w.wmType === "price-check",
-    ) as widget.PriceCheckWidget;
-    priceCheck.rememberListingType = false;
+    // removed
+    // const priceCheck = config.widgets.find(
+    //   (w) => w.wmType === "price-check",
+    // ) as widget.PriceCheckWidget;
+    // priceCheck.rememberListingType = false;
 
     config.configVersion = 31;
   }

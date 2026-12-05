@@ -2,7 +2,7 @@
   <div v-if="!error" class="layout-column min-h-0" style="height: auto">
     <!-- @TODO: fix "Matched" text jumping (min-height: 22px) -->
     <div
-      class="mb-2 flex pl-2 justify-between items-baseline"
+      class="mb-2 flex items-baseline justify-between pl-2"
       style="min-height: 1.375rem"
     >
       <div class="flex items-center text-gray-500">
@@ -10,7 +10,7 @@
         <span v-if="!result" class="text-gray-600">...</span>
         <div v-else class="flex items-center">
           <button
-            class="btn flex items-center mr-1"
+            class="btn mr-1 flex items-center"
             :style="{
               background:
                 selectedCurr !== 'xchgExalted' ? 'transparent' : undefined,
@@ -21,7 +21,7 @@
             <span>{{ result.xchgExalted.listed.value?.total ?? "?" }}</span>
           </button>
           <button
-            class="btn flex items-center mr-1"
+            class="btn mr-1 flex items-center"
             :style="{
               background:
                 selectedCurr !== 'xchgChaos' ? 'transparent' : undefined,
@@ -32,7 +32,7 @@
             <span>{{ result.xchgChaos.listed.value?.total ?? "?" }}</span>
           </button>
           <button
-            class="btn flex items-center mr-1"
+            class="btn mr-1 flex items-center"
             :style="{
               background:
                 selectedCurr !== 'xchgStable' ? 'transparent' : undefined,
@@ -58,18 +58,17 @@
             </th>
             <th class="trade-table-heading">
               <div
-                class="pl-1 pr-2 flex text-xs"
+                class="flex pl-1 pr-2 text-xs"
                 style="line-height: 1.3125rem"
               >
-                <span class="w-8 inline-block text-right -ml-px mr-px">{{
+                <span class="-ml-px mr-px inline-block w-8 text-right">{{
                   selectedCurr === "xchgExalted"
                     ? "exalt"
                     : selectedCurr === "xchgChaos"
                       ? "chaos"
                       : "div"
-                }}</span
-                ><span>{{ "\u2009" }}/{{ "\u2009" }}</span
-                ><span class="w-8 inline-block">{{ t(":bulk") }}</span>
+                }}</span><span>{{ "\u2009" }}/{{ "\u2009" }}</span
+                ><span class="inline-block w-8">{{ t(":bulk") }}</span>
               </div>
             </th>
             <th class="trade-table-heading">
@@ -79,7 +78,7 @@
               <div class="px-1">{{ t(":fulfill") }}</div>
             </th>
             <th class="trade-table-heading" :class="{ 'w-full': !showSeller }">
-              <div class="pr-2 pl-4">
+              <div class="pl-4 pr-2">
                 <span class="ml-1" style="padding-left: 0.375rem">{{
                   t(":listed")
                 }}</span>
@@ -101,12 +100,11 @@
                   Number((result.exchangeAmount / result.itemAmount).toFixed(4))
                 }}
               </td>
-              <td class="pl-1 whitespace-nowrap">
-                <span class="w-8 inline-block text-right">{{
+              <td class="whitespace-nowrap pl-1">
+                <span class="inline-block w-8 text-right">{{
                   result.exchangeAmount
-                }}</span
-                ><span>{{ "\u2009" }}/{{ "\u2009" }}</span
-                ><span class="w-8 inline-block">{{ result.itemAmount }}</span>
+                }}</span><span>{{ "\u2009" }}/{{ "\u2009" }}</span
+                ><span class="inline-block w-8">{{ result.itemAmount }}</span>
               </td>
               <td class="px-1 text-right">{{ result.stock }}</td>
               <td class="px-1 text-right">
@@ -116,7 +114,7 @@
                 ></i
                 >{{ Math.floor(result.stock / result.itemAmount) }}
               </td>
-              <td class="pr-2 pl-4 whitespace-nowrap">
+              <td class="whitespace-nowrap pl-4 pr-2">
                 <div class="inline-flex items-center">
                   <div
                     class="account-status"
@@ -128,14 +126,14 @@
                 </div>
                 <span
                   v-if="!showSeller && result.isMine"
-                  class="rounded px-1 text-gray-800 bg-gray-400 ml-1"
+                  class="ml-1 rounded bg-gray-400 px-1 text-gray-800"
                   >{{ t("You") }}</span
                 >
               </td>
-              <td v-if="showSeller" class="px-2 whitespace-nowrap">
+              <td v-if="showSeller" class="whitespace-nowrap px-2">
                 <span
                   v-if="result.isMine"
-                  class="rounded px-1 text-gray-800 bg-gray-400"
+                  class="rounded bg-gray-400 px-1 text-gray-800"
                   >{{ t("You") }}</span
                 >
                 <span v-else class="font-sans text-xs">{{

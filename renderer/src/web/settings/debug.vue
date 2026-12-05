@@ -5,7 +5,7 @@
         t("settings.debug_hotkeys")
       }}</ui-checkbox>
     </div>
-    <pre class="p-2 overflow-y-scroll flex-1">{{ logs }}</pre>
+    <pre class="flex-1 overflow-y-scroll p-2">{{ logs }}</pre>
   </div>
 </template>
 

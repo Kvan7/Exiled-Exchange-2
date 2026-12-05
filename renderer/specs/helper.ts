@@ -20,7 +20,7 @@ export function createTestStatFilter(): StatFilter {
 
 export function createTestCreateOptions(): {
   league: string;
-  currency: string | undefined;
+  currency: string | null;
   listingType: "securable" | undefined;
   collapseListings: "app" | "api";
   activateStockFilter: boolean;
@@ -31,7 +31,7 @@ export function createTestCreateOptions(): {
 } {
   return {
     league: "Standard",
-    currency: undefined,
+    currency: null,
     listingType: undefined,
     collapseListings: "app",
     activateStockFilter: false,

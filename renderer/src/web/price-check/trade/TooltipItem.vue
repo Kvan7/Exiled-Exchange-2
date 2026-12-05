@@ -10,7 +10,7 @@
     </div>
     <div class="flex flex-col bg-black text-center">
       <div
-        class="flex flex-col items-center justify-center text-base px-8"
+        class="flex flex-col items-center justify-center px-8 text-base"
         :class="
           result.displayItem.frameType === 12 ||
           result.displayItem.frameType === 13 ||
@@ -71,7 +71,7 @@
             />
             <hr
               v-else
-              class="block h-[2px] bg-gradient-to-r from-transparent via-gray-400 to-transparent my-1 border-0 border-none"
+              class="my-1 block h-[2px] border-0 border-none bg-gradient-to-r from-transparent via-gray-400 to-transparent"
             />
           </template>
         </template>
@@ -185,7 +185,7 @@ export default defineComponent({
 .Rare-separator,
 .Magic-separator,
 .Unique-separator {
-  @apply bg-center bg-no-repeat h-1;
+  @apply h-1 bg-center bg-no-repeat;
 }
 
 .Magic-separator {
@@ -213,7 +213,8 @@ export default defineComponent({
 
 .Normal-title {
   @apply text-normal;
-  background-image: url("/images/item-display/normal-left.png"),
+  background-image:
+    url("/images/item-display/normal-left.png"),
     url("/images/item-display/normal-right.png"),
     url("/images/item-display/normal-middle.png");
   background-position:
@@ -228,7 +229,8 @@ export default defineComponent({
 }
 .Magic-title {
   @apply text-magic;
-  background-image: url("/images/item-display/magic-left.png"),
+  background-image:
+    url("/images/item-display/magic-left.png"),
     url("/images/item-display/magic-right.png"),
     url("/images/item-display/magic-middle.png");
   background-position:
@@ -243,7 +245,8 @@ export default defineComponent({
 }
 .Rare-title {
   @apply text-rare;
-  background-image: url("/images/item-display/rare-double-left.png"),
+  background-image:
+    url("/images/item-display/rare-double-left.png"),
     url("/images/item-display/rare-double-right.png"),
     url("/images/item-display/rare-double-middle.png");
   background-position:
@@ -258,7 +261,8 @@ export default defineComponent({
 }
 .Unique-title {
   @apply text-unique;
-  background-image: url("/images/item-display/unique-double-left.png"),
+  background-image:
+    url("/images/item-display/unique-double-left.png"),
     url("/images/item-display/unique-double-right.png"),
     url("/images/item-display/unique-double-middle.png");
   background-position:
@@ -274,7 +278,8 @@ export default defineComponent({
 
 .Magic-runic {
   @apply text-magic;
-  background-image: url("/images/item-display/runic-magic-left.png"),
+  background-image:
+    url("/images/item-display/runic-magic-left.png"),
     url("/images/item-display/runic-magic-right.png"),
     url("/images/item-display/runic-magic-middle.png");
   background-position:
@@ -289,7 +294,8 @@ export default defineComponent({
 }
 .Rare-runic {
   @apply text-rare;
-  background-image: url("/images/item-display/runic-rare-double-left.png"),
+  background-image:
+    url("/images/item-display/runic-rare-double-left.png"),
     url("/images/item-display/runic-rare-double-right.png"),
     url("/images/item-display/runic-rare-double-middle.png");
   background-position:
@@ -304,7 +310,8 @@ export default defineComponent({
 }
 .Unique-runic {
   @apply text-unique;
-  background-image: url("/images/item-display/runic-unique-double-left.png"),
+  background-image:
+    url("/images/item-display/runic-unique-double-left.png"),
     url("/images/item-display/runic-unique-double-right.png"),
     url("/images/item-display/runic-unique-double-middle.png");
   background-position:

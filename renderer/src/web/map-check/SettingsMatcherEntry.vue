@@ -1,7 +1,7 @@
 <template>
   <div :class="$style['row']">
     <div
-      class="flex-1 flex items-center px-2 overflow-hidden gap-x-1 whitespace-nowrap"
+      class="flex flex-1 items-center gap-x-1 overflow-hidden whitespace-nowrap px-2"
     >
       <span
         v-if="matcher.tag === StatTag.Outdated"
@@ -30,7 +30,7 @@
       <button
         v-if="removable()"
         @click="remove"
-        class="flex items-center mx-1 py-1"
+        class="mx-1 flex items-center py-1"
         :class="{ 'text-red-400': matcher.tag === StatTag.Outdated }"
       >
         <i

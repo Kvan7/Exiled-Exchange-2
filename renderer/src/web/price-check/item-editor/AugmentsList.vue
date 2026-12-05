@@ -1,6 +1,6 @@
 <template>
   <hr class="my-1 border-gray-700" />
-  <div class="overflow-y-auto max-h-96">
+  <div class="max-h-96 overflow-y-auto">
     <item-editor-item
       v-for="augment in augments"
       :key="augment.displayString"

@@ -1,9 +1,9 @@
 <template>
   <div
-    class="bg-gray-800 text-gray-200 border-gray-900 border-4"
+    class="border-4 border-gray-900 bg-gray-800 text-gray-200"
     style="min-width: 20rem; max-width: min(100vw - var(--game-panel), 30rem)"
   >
-    <div class="bg-gray-900 py-1 px-8 flex items-baseline gap-2">
+    <div class="flex items-baseline gap-2 bg-gray-900 px-8 py-1">
       <div class="flex-1 text-center">{{ mapName }}</div>
       <div class="ml-8 text-gray-400">{{ t("map_check.profile") }}</div>
       <div class="flex gap-0.5">
@@ -22,7 +22,7 @@
     <div v-if="!mapStats.length" class="px-8 py-2">
       {{ t("map_check.no_mods") }}
     </div>
-    <div v-else class="py-2 flex flex-col">
+    <div v-else class="flex flex-col py-2">
       <MapStatButton
         v-for="stat in mapStats"
         :key="stat.matcher + stat.type"
@@ -32,7 +32,7 @@
       <div
         v-for="stat of item.unknownModifiers"
         :key="stat.type + '/' + stat.text"
-        class="py-1 px-8"
+        class="px-8 py-1"
       >
         <span class="text-orange-400"
           >{{ t("Not recognized modifier") }} &mdash;</span
@@ -40,7 +40,7 @@
         {{ stat.text }}
       </div>
     </div>
-    <div v-if="hasOutdatedTranslation" class="py-2 px-8 bg-gray-700">
+    <div v-if="hasOutdatedTranslation" class="bg-gray-700 px-8 py-2">
       {{ t("map_check.has_outdated") }}
     </div>
   </div>

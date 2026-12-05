@@ -1,7 +1,7 @@
 <template>
   <div class="filter-name">
     <button
-      class="px-2 rounded border overflow-hidden text-ellipsis"
+      class="overflow-hidden text-ellipsis rounded border px-2"
       :class="{
         'border-gray-500': showAsActive,
         'border-gray-900': !showAsActive,
@@ -99,7 +99,7 @@ export default defineComponent({
 
 <style lang="postcss">
 .filter-name {
-  @apply bg-gray-900 mb-2 rounded;
+  @apply mb-2 rounded bg-gray-900;
   line-height: 1.25rem;
   display: flex;
   justify-content: space-between;

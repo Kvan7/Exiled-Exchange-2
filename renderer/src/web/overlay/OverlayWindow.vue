@@ -1,7 +1,7 @@
 <template>
   <div
     id="overlay-window"
-    class="overflow-hidden relative w-full h-full"
+    class="relative h-full w-full overflow-hidden"
     :style="{ '--game-panel': poePanelWidth.toFixed(4) + 'px' }"
   >
     <!-- <div style="border: 4px solid red; top: 0; left: 0; height: 100%; width: 100%; position: absolute;"></div> -->
@@ -20,7 +20,7 @@
     </template>
     <pre
       v-if="showLogs"
-      class="widget-default-style p-4 mx-auto mt-6 overflow-hidden"
+      class="widget-default-style mx-auto mt-6 overflow-hidden p-4"
       style="
         max-width: 38rem;
         z-index: 999;
@@ -28,12 +28,11 @@
         left: 0;
         right: 0;
       "
-      >{{ logs }}</pre
-    >
+      >{{ logs }}</pre>
     <loading-animation />
     <div
       v-if="showEditingNotification"
-      class="widget-default-style p-6 bg-blue-600 mx-auto text-center text-base mt-6"
+      class="widget-default-style mx-auto mt-6 bg-blue-600 p-6 text-center text-base"
       style="
         min-width: 30rem;
         z-index: 998;
@@ -44,7 +43,7 @@
       "
     >
       <i18n-t keypath="reopen_settings">
-        <span class="bg-blue-800 rounded px-1">{{ overlayKey }}</span>
+        <span class="rounded bg-blue-800 px-1">{{ overlayKey }}</span>
       </i18n-t>
     </div>
     <!-- <template v-if="isDev">

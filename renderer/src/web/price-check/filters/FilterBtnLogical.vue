@@ -6,7 +6,7 @@
     ]"
     @click="toggle"
   >
-    <img v-if="img" :src="img" class="w-5 h-5" />
+    <img v-if="img" :src="img" class="h-5 w-5" />
     <span class="pl-1">{{ t(text) }}</span>
     <i
       v-if="collapse"
@@ -44,7 +44,7 @@ function toggle() {
 
 <style lang="postcss" module>
 .btn {
-  @apply bg-gray-900 rounded;
+  @apply rounded bg-gray-900;
   @apply border border-transparent;
   @apply pl-1 pr-2;
   line-height: 1.25rem;

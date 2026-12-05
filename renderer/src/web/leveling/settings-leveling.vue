@@ -2,28 +2,28 @@
   <div class="max-w-md p-2">
     <div class="mb-4">{{ t(":enable_read_client_logs") }}</div>
     <div class="mb-2">
-      <div class="flex-1 mb-1">{{ t("settings.poe_log_file") }}</div>
+      <div class="mb-1 flex-1">{{ t("settings.poe_log_file") }}</div>
       <input
         v-model.trim="clientLog"
-        class="rounded bg-gray-900 px-1 block w-full font-sans"
+        class="block w-full rounded bg-gray-900 px-1 font-sans"
         placeholder="...?/Grinding Gear Games/Path of Exile 2/logs/Client.txt"
       />
     </div>
     <ui-checkbox class="mb-1" v-model="readClientLog">{{
       t("settings.read_client_log")
     }}</ui-checkbox>
-    <div class="italic text-gray-500 mb-4">
+    <div class="mb-4 italic text-gray-500">
       {{ t("settings.client_log_explain") }}
     </div>
-    <div class="mb-4 border-b min-w-full" />
+    <div class="mb-4 min-w-full border-b" />
 
     <div class="text-lg">{{ t(":exp_tracking") }}</div>
     {{ t(":exp_tracking_help_tldr") }}
-    <div class="italic text-gray-500 mb-4">
+    <div class="mb-4 italic text-gray-500">
       {{ t(":exp_tracking_help") }}
     </div>
 
-    <div class="italic text-gray-500 mb-4">
+    <div class="mb-4 italic text-gray-500">
       {{ t(":exp_inspire") }}
       <a
         class="text-blue-400 underline"
@@ -36,7 +36,7 @@
     <ui-checkbox class="mb-2" v-model="showExp">{{
       t(":show_exp")
     }}</ui-checkbox>
-    <div class="italic text-gray-500 mb-4">
+    <div class="mb-4 italic text-gray-500">
       {{ t(":exp_astrict") }}
     </div>
     <!-- <button class="btn" @click="triggerReparseLog" style="min-width: 5rem">
@@ -57,8 +57,8 @@ export default defineComponent({
   components: { UiCheckbox },
   props: configProp(),
   setup(props) {
-    const configXpWidget = computed(
-      () => findWidget<XpWidget>("experience-tracker", props.config)!,
+    const configXpWidget = computed(() =>
+      findWidget<XpWidget>("experience-tracker", props.config)!,
     );
 
     const { t } = useI18nNs("leveling");

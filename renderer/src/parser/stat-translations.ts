@@ -8,6 +8,7 @@ import {
 import type { StatMatcher, Stat, BaseType, StatGroup } from "@/assets/data";
 import { ModifierType } from "./modifiers";
 import { ARMOUR, ItemCategory, WEAPON } from "./meta";
+import { ItemRarity } from "./ParsedItem";
 
 // This file is a little messy and scary,
 // but that's how stats translations are parsed :-D
@@ -172,7 +173,11 @@ function* _statPlaceholderGenerator(stat: string) {
 export function tryParseTranslation(
   stat: StatString,
   modType: ModifierType,
-  itemCategory: ItemCategory | undefined,
+  resolveHelpers: {
+    itemCategory?: ItemCategory;
+    itemRarity?: ItemRarity;
+    refName?: string;
+  } = {},
 ): ParsedStat | undefined {
   let backupParsedStat: ParsedStat | undefined;
   let backupParsedCombination;
@@ -181,7 +186,7 @@ export function tryParseTranslation(
     const found = findAndResolveTranslation({
       matchStr: combination.stat,
       modType: modType,
-      itemCategory: itemCategory,
+      ...resolveHelpers,
       roll:
         combination.values.length === 1
           ? combination.values[0].roll
@@ -362,7 +367,9 @@ function trySecondaryParseTranslation(stat: string): ParsedStat | undefined {
 interface FindResolveParams {
   matchStr: string;
   modType: ModifierType;
-  itemCategory: ItemCategory | undefined;
+  itemCategory?: ItemCategory;
+  itemRarity?: ItemRarity;
+  refName?: string;
   roll: number | undefined;
 }
 
@@ -395,35 +402,51 @@ export function _resolveTranslation(
   params: FindResolveParams,
 ): Stat | undefined {
   const { resolve, stats } = statGroup;
-  const { matchStr, modType, itemCategory } = params;
+  const { matchStr, modType, itemCategory, itemRarity, refName } = params;
+
+  // see if some exist
+  const mapping = stats.map((stat) => modType in stat.trade.ids);
+  const onTradeStats = stats.filter((_, index) => mapping[index]);
+  if (onTradeStats.length === 1) {
+    return onTradeStats[0];
+  }
+
   if (resolve.strat === "select") {
+    const test = resolve.test.filter((_, index) => mapping[index]);
     // give priority to exact match
-    let idx = resolve.test.findIndex(
+    let idx = test.findIndex(
       (expected) =>
         expected !== null && testItemCategory(itemCategory ?? null, expected),
     );
+    // fallback to rarity
+    if (idx === -1) {
+      idx = test.findIndex(
+        (expected) => expected !== null && itemRarity === expected,
+      );
+    }
     // fallback to any match (if it exists at all)
     if (idx === -1) {
-      idx = resolve.test.indexOf(null);
+      idx = test.indexOf(null);
     }
-    return idx !== -1 ? stats[idx] : undefined;
+    return idx !== -1 ? onTradeStats[idx] : undefined;
   }
 
   if (resolve.strat === "filter") {
+    const test = resolve.test.filter((_, index) => mapping[index]);
     // give priority to exact match
-    let list = resolve.test.map(
+    let list = test.map(
       (expected) =>
         expected !== null && testItemCategory(itemCategory ?? null, expected),
     );
     // fallback to any match (if it exists at all)
     if (list.length === 0) {
-      list = resolve.test.map((expected) => expected === null);
+      list = test.map((expected) => expected === null);
     }
 
     // for each index where true, test matchStr, return if found
     for (let i = 0; i < list.length; i++) {
       if (list[i]) {
-        const stat = stats[i];
+        const stat = onTradeStats[i];
         if (
           stat.matchers.some(
             (m) => m.string === matchStr || m.advanced === matchStr,
@@ -435,9 +458,33 @@ export function _resolveTranslation(
     }
   }
 
-  const onTradeStats = stats.filter((stat) => modType in stat.trade.ids);
-  if (onTradeStats.length === 1) {
-    return onTradeStats[0];
+  if (resolve.strat === "only-type") {
+    const test = resolve.test.filter((_, index) => mapping[index]);
+    // give priority to exact match
+    let idx = test.findIndex(
+      (expected) =>
+        expected !== null &&
+        modType in expected &&
+        testItemCategory(itemCategory ?? null, expected[modType]),
+    );
+    // fallback to any match (if it exists at all)
+    if (idx === -1) {
+      idx = test.indexOf(null);
+    }
+    return idx !== -1 ? onTradeStats[idx] : undefined;
+  }
+
+  if (resolve.strat === "with-ref") {
+    const test = resolve.test.filter((_, index) => mapping[index]);
+    // give priority to exact match
+    let idx = test.findIndex(
+      (expected) => expected !== null && refName === expected,
+    );
+    // fallback to any match (if it exists at all)
+    if (idx === -1) {
+      idx = test.indexOf(null);
+    }
+    return idx !== -1 ? onTradeStats[idx] : undefined;
   }
 
   if (resolve.strat === "trivial-merge") {

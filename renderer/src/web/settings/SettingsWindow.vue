@@ -22,25 +22,24 @@
       :onMouseenter="showPodium"
     >
       <div
-        class="bg-gray-800 rounded p-1 justify-center text-center w-44 shrink-0 flex items-center"
+        class="flex w-44 shrink-0 items-center justify-center rounded bg-gray-800 p-1 text-center"
       >
         {{ t("settings.thank_you") }}
       </div>
       <div class="overflow-x-hidden whitespace-nowrap p-1 text-base">
-        <span :class="$style.patronsLine">{{ patronsString[0] }}</span
-        ><br />
+        <span :class="$style.patronsLine">{{ patronsString[0] }}</span><br />
         <span :class="$style.patronsLine">{{ patronsString[1] }}</span>
       </div>
     </div>
     <div
       :class="$style.window"
-      class="grow layout-column"
+      class="layout-column grow"
       :onMouseenter="hidePodium"
     >
       <AppTitleBar @close="cancel" :title="t('settings.title')" />
-      <div class="flex grow min-h-0">
+      <div class="flex min-h-0 grow">
         <div
-          class="pl-2 pt-2 bg-gray-900 flex flex-col gap-1"
+          class="flex flex-col gap-1 bg-gray-900 pl-2 pt-2"
           style="min-width: 10rem"
         >
           <template v-for="item of menuItems">
@@ -54,7 +53,7 @@
             >
               {{ item.name }}
             </button>
-            <div v-else class="border-b mx-2 border-gray-800" />
+            <div v-else class="mx-2 border-b border-gray-800" />
           </template>
           <button
             v-if="menuItems.length >= 4"
@@ -77,8 +76,8 @@
             /></a>
           </div> -->
         </div>
-        <div class="text-gray-100 grow layout-column bg-gray-900">
-          <div class="grow overflow-y-auto bg-gray-800 rounded-tl">
+        <div class="layout-column grow bg-gray-900 text-gray-100">
+          <div class="grow overflow-y-auto rounded-tl bg-gray-800">
             <component
               v-if="configClone"
               :is="selectedComponent"
@@ -87,9 +86,9 @@
             />
           </div>
           <div
-            class="border-t bg-gray-900 border-gray-600 p-2 flex justify-end gap-x-2"
+            class="flex justify-end gap-x-2 border-t border-gray-600 bg-gray-900 p-2"
           >
-            <button @click="save" class="px-3 bg-gray-800 rounded">
+            <button @click="save" class="rounded bg-gray-800 px-3">
               {{ t("Save") }}
             </button>
             <button @click="cancel" class="px-3">{{ t("Cancel") }}</button>
@@ -410,7 +409,7 @@ function flatJoin<T, J>(arr: T[][], joinEl: () => J) {
 .quit-btn {
   @apply text-gray-600;
   @apply border border-gray-800;
-  @apply p-1 mt-2 mr-2 rounded;
+  @apply mr-2 mt-2 rounded p-1;
 
   &:hover {
     @apply text-red-400;
@@ -419,7 +418,7 @@ function flatJoin<T, J>(arr: T[][], joinEl: () => J) {
 }
 
 .patronsHorizontal {
-  @apply bg-gray-900 p-1 rounded gap-1;
+  @apply gap-1 rounded bg-gray-900 p-1;
   position: absolute;
   top: 40rem;
   left: 0;
@@ -501,7 +500,7 @@ function flatJoin<T, J>(arr: T[][], joinEl: () => J) {
   min-width: 3rem;
   text-align: center;
   white-space: nowrap;
-  @apply px-1 border;
+  @apply border px-1;
 }
 
 .rating-1 {

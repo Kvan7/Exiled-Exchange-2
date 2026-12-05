@@ -21,16 +21,11 @@ const CATEGORIES_WITH_USEFUL_QUALITY = new Set([
   ...ARMOUR,
 ]);
 
-interface CreateOptions {
+export interface CreateOptions {
   league: string;
-  currency: string | undefined;
+  currency: string | null;
   listingType:
-    | "securable"
-    | "any"
-    | "online"
-    | "available"
-    | "onlineleague"
-    | undefined;
+    "securable" | "any" | "online" | "available" | "onlineleague" | undefined;
   collapseListings: "app" | "api";
   activateStockFilter: boolean;
   exact: boolean;
@@ -48,7 +43,7 @@ export function createFilters(
       offline: false,
       onlineInLeague: false,
       listingType: opts.listingType ?? "securable",
-      listed: undefined,
+      listed: null,
       currency: opts.currency,
       league: opts.league,
       collapseListings: opts.collapseListings,

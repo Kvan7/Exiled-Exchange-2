@@ -1,10 +1,10 @@
 <template>
-  <div class="flex flex-col overflow-hidden h-full">
+  <div class="flex h-full flex-col overflow-hidden">
     <div class="flex p-1">
       <input
         :placeholder="t('Search') + '...'"
         v-model="search"
-        class="bg-gray-900 rounded px-1"
+        class="rounded bg-gray-900 px-1"
       />
       <UiToggle v-model="onlySelected" class="mx-2">{{
         t(":search_selected")
@@ -18,12 +18,12 @@
         {{ t(":search_stat_col", [filteredStats.length]) }}
       </div>
       <div
-        class="flex gap-x-1 text-center items-center"
+        class="flex items-center gap-x-1 text-center"
         style="padding-right: calc(0.875rem + 2.35rem)"
       >
-        <i class="w-8 py-1 bg-orange-600 fas fa-exclamation-triangle"></i>
-        <i class="w-8 py-1 bg-red-700 fas fa-skull-crossbones"></i>
-        <i class="w-8 py-1 bg-green-700 fas fa-check"></i>
+        <i class="fas fa-exclamation-triangle w-8 bg-orange-600 py-1"></i>
+        <i class="fas fa-skull-crossbones w-8 bg-red-700 py-1"></i>
+        <i class="fas fa-check w-8 bg-green-700 py-1"></i>
       </div>
     </div>
     <VirtualScroll
@@ -104,8 +104,8 @@ import SettingsMatcherEntry from "./SettingsMatcherEntry.vue";
 
 const props = defineProps(configProp());
 
-const widget = computed(
-  () => findWidget<ItemCheckWidget>("item-check", props.config)!,
+const widget = computed(() =>
+  findWidget<ItemCheckWidget>("item-check", props.config)!,
 );
 
 const selectedProfileMatchers = computed(() => {

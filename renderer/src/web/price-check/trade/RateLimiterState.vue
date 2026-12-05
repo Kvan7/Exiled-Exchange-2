@@ -8,7 +8,7 @@
   </button>
   <div
     v-if="showRateLimitState"
-    class="font-sans p-4 bg-gray-800 text-gray-400 mb-8 border border-gray-900 absolute bottom-0"
+    class="absolute bottom-0 mb-8 border border-gray-900 bg-gray-800 p-4 font-sans text-gray-400"
     style="border-width: 0.25rem"
     v-bind="$attrs"
   >

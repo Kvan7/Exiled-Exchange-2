@@ -92,7 +92,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "180% increased Physical Damage", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeUndefined();
@@ -107,7 +107,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "180(170-190)% increased Physical Damage", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -124,7 +124,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "180(170-190)% increased Physical Damage", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -142,7 +142,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "180(170-190)% increased Physical Damage", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -164,7 +164,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "180(170-190)% increased Physical Damage", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -187,7 +187,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "220(170-190)% increased Physical Damage", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -209,7 +209,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "Players are Cursed with Enfeeble", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -230,7 +230,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "Players are Cursed with Enfeeble", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -249,7 +249,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "Upgrades Radius to Large", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -270,7 +270,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "Upgrades Radius to Large", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();
@@ -292,7 +292,7 @@ describe("tryParseTranslation", () => {
     const result = __testExports.tryParseTranslation(
       { string: "+4.95(4.41-5)% to Critical Hit Chance", unscalable: false },
       ModifierType.Explicit,
-      undefined,
+      {},
     );
 
     expect(result).toBeDefined();

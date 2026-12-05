@@ -1,7 +1,7 @@
 <template>
   <div
     style="top: 0; left: 0; height: 100%; width: 100%; position: absolute"
-    class="flex grow h-full pointer-events-none"
+    class="pointer-events-none flex h-full grow"
     :class="{
       'flex-row': clickPosition === 'stash',
       'flex-row-reverse': clickPosition === 'inventory',
@@ -14,7 +14,7 @@
     ></div>
     <div
       id="price-window"
-      class="layout-column shrink-0 text-gray-200 pointer-events-auto"
+      class="layout-column pointer-events-auto shrink-0 text-gray-200"
       style="width: 28.75rem"
     >
       <AppTitleBar
@@ -53,7 +53,7 @@
         <i v-else-if="xchgRateLoading()" class="fas fa-dna fa-spin px-2" />
         <div v-else class="w-8" />
       </AppTitleBar>
-      <div class="grow layout-column min-h-0 bg-gray-800">
+      <div class="layout-column min-h-0 grow bg-gray-800">
         <background-info />
         <check-position-circle
           v-if="showCheckPos"
@@ -76,7 +76,7 @@
               }}
             </p>
           </ui-error-box>
-          <pre class="bg-gray-900 rounded m-4 overflow-x-hidden p-2">{{
+          <pre class="m-4 overflow-x-hidden rounded bg-gray-900 p-2">{{
             item.error.rawText
           }}</pre>
         </template>
@@ -91,9 +91,9 @@
             :advanced-check="advancedCheck"
           />
         </template>
-        <div v-if="isBrowserShown" class="bg-gray-900 px-6 py-2 truncate">
+        <div v-if="isBrowserShown" class="truncate bg-gray-900 px-6 py-2">
           <i18n-t keypath="app.toggle_browser_hint" tag="div">
-            <span class="bg-gray-400 text-gray-900 rounded px-1">{{
+            <span class="rounded bg-gray-400 px-1 text-gray-900">{{
               overlayKey
             }}</span>
           </i18n-t>
@@ -107,7 +107,7 @@
       width="100%"
       height="100%"
     />
-    <div v-else class="layout-column flex-1 min-w-0">
+    <div v-else class="layout-column min-w-0 flex-1">
       <div
         class="flex"
         :class="{
@@ -197,15 +197,15 @@ export default defineComponent({
         searchStatRange: 10,
         showCursor: true,
         requestPricePrediction: false,
-        rememberCurrency: false,
         // New Settings EE2
         defaultAllSelected: false,
         itemHoverTooltip: "keybind",
         alwaysShowTier: false,
         coreCurrency: "exalted",
         currencyVolume: "both",
-        rememberListingType: false,
         initialDelay: 48,
+        defaultCurrency: null,
+        listingType: "securable",
         savedAugments: {},
       };
     },
