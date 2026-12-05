@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-row justify-between border-b border-gray-700">
-    <div class="flex flex-col py-2">
+    <div class="flex min-w-0 flex-1 flex-col py-2">
       <div class="flex items-baseline pb-1">
         <i class="fas fa-exclamation-triangle w-5 shrink-0 text-orange-400"></i>
         <div
@@ -18,7 +18,7 @@
         <span class="text-orange-400">{{ t("Not recognized modifier") }}</span>
       </div>
     </div>
-    <div class="m-1 max-w-48 text-xs">
+    <div class="m-1 max-w-48 shrink-0 text-xs">
       <reload-trade-data button-margin :item-text="itemText" />
     </div>
   </div>
