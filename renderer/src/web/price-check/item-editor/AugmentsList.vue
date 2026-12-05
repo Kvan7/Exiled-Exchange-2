@@ -27,7 +27,7 @@ export default defineComponent({
       required: true,
     },
     selectedAugment: {
-      type: Object as PropType<EditorItem>,
+      type: Object as PropType<EditorItem | null>,
     },
   },
 });
