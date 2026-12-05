@@ -1,6 +1,6 @@
 <template>
   <div :style="{ 'min-height': loading || error ? '4.5rem' : undefined }">
-    <div v-if="loading" class="py-2 flex justify-center pr-4">
+    <div v-if="loading" class="flex justify-center py-2 pr-4">
       <div>
         <i class="fas fa-dna fa-spin text-gray-600"></i>
       </div>
@@ -12,7 +12,7 @@
     <div v-else-if="price">
       <div class="flex items-center pb-4">
         <item-quick-price
-          class="flex-1 text-base justify-center"
+          class="flex-1 justify-center text-base"
           :price="price"
           :item-img="item.info.icon"
           :item-base="item.info"
@@ -26,10 +26,10 @@
             ></i>
             <span>{{ price.confidence }}{{ "\u2009" }}%</span>
           </div>
-          <div class="text-xs text-gray-500 leading-none">Confidence</div>
+          <div class="text-xs leading-none text-gray-500">Confidence</div>
         </div>
       </div>
-      <div v-if="!showContrib" class="flex justify-between items-center">
+      <div v-if="!showContrib" class="flex items-center justify-between">
         <button @click="showContrib = true" class="btn">
           Contribution to predicted price<i
             class="fas fa-chevron-down btn-icon ml-2"
@@ -37,7 +37,7 @@
         </button>
         <div class="flex" v-if="!feedbackSent && price.confidence < 83">
           <button
-            class="btn opacity-50 mr-1 flex items-center"
+            class="btn mr-1 flex items-center opacity-50"
             @click="openWebsite"
           >
             <i class="fas fa-external-link-alt"></i>
@@ -68,7 +68,7 @@
       <table v-else>
         <thead>
           <th></th>
-          <th class="text-gray-500 text-left font-normal pl-2">
+          <th class="pl-2 text-left font-normal text-gray-500">
             <button @click="showContrib = false">
               Contribution to predicted price<i
                 class="fas fa-chevron-up btn-icon ml-2"
@@ -78,10 +78,10 @@
         </thead>
         <tbody class="align-top">
           <tr v-for="expl in price.explanation" :key="expl.name">
-            <td class="text-right text-gray-500 whitespace-nowrap">
+            <td class="whitespace-nowrap text-right text-gray-500">
               {{ expl.contrib }}&nbsp;%
             </td>
-            <td class="pl-2 truncate w-full" style="max-width: 0">
+            <td class="w-full truncate pl-2" style="max-width: 0">
               {{ expl.name }}
             </td>
           </tr>

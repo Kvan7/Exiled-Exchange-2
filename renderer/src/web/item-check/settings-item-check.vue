@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col gap-4 p-2 max-w-md">
+  <div class="flex max-w-md flex-col gap-4 p-2">
     <div class="flex">
       <label class="flex-1">{{ t("item.open_on_wiki") }}</label>
       <hotkey-input v-model="wikiKey" class="w-48" />
@@ -18,7 +18,7 @@
     </div>
     <div class="flex">
       <label class="flex-1">{{ t("item.find_same_price") }}</label>
-      <select v-model="samePricedType" class="p-1 rounded bg-gray-700 w-32">
+      <select v-model="samePricedType" class="w-32 rounded bg-gray-700 p-1">
         <option value="price">{{ t("item.price") }}</option>
         <option value="both">{{ t("item.price_and_item") }}</option>
       </select>

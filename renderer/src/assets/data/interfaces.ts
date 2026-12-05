@@ -68,6 +68,14 @@ export type StatGroupResolver =
       test: Array<string | null>;
     }
   | {
+      strat: "with-ref";
+      test: Array<string | null>;
+    }
+  | {
+      strat: "only-type";
+      test: Array<{ [type: string]: string } | null>;
+    }
+  | {
       strat: "trivial-merge";
     }
   | {
@@ -92,6 +100,7 @@ export interface BaseType {
   w?: number;
   h?: number;
   tradeTag?: string;
+  exchangeable?: true;
   tradeDisc?: string;
   disc?: {
     propAR?: true;

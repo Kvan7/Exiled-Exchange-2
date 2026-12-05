@@ -1,7 +1,7 @@
 <template>
   <div class="max-w-md p-2">
     <input
-      class="bg-gray-900 rounded px-1 w-48 mb-2"
+      class="mb-2 w-48 rounded bg-gray-900 px-1"
       :placeholder="t('widget.title')"
       v-model="title"
     />
@@ -20,7 +20,7 @@
           style="grid-template-columns: auto 1fr auto auto"
         >
           <button
-            class="leading-none cursor-move bg-gray-700 rounded-l w-6 h-6"
+            class="h-6 w-6 cursor-move rounded-l bg-gray-700 leading-none"
             data-qa="drag-handle"
           >
             <i class="fas fa-grip-vertical text-gray-400" />
@@ -28,11 +28,11 @@
           <input
             v-model="entry.text"
             :placeholder="t('stash_search.search_text')"
-            class="px-1 col-span-2 leading-6"
+            class="col-span-2 px-1 leading-6"
             :class="entry.text.length > 250 ? 'bg-red-800' : 'bg-gray-900'"
           />
           <button
-            class="leading-none rounded-r bg-gray-700 w-6 h-6"
+            class="h-6 w-6 rounded-r bg-gray-700 leading-none"
             @click="removeEntry(entry.id)"
           >
             <i class="fas fa-times text-gray-400" />
@@ -40,7 +40,7 @@
           <input
             v-model="entry.name"
             :placeholder="t('stash_search.friendly_name')"
-            class="bg-gray-900 px-1 col-start-2 leading-6 rounded"
+            class="col-start-2 rounded bg-gray-900 px-1 leading-6"
           />
           <hotkey-input v-model="entry.hotkey" />
         </div>

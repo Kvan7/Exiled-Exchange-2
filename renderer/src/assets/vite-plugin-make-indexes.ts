@@ -12,7 +12,7 @@ export function makeIndexFilesPlugin(): Plugin {
     },
     configureServer(server) {
       server.watcher.add(
-        path.resolve(__dirname, "../../public/data/**/*.ndjson"),
+        path.resolve(import.meta.dirname, "../../public/data/**/*.ndjson"),
       );
       server.watcher.on("change", (file) => {
         if (file.endsWith(".ndjson")) {

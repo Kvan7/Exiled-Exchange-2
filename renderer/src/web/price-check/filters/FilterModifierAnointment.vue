@@ -4,7 +4,7 @@
       <div class="flex">
         <img
           v-for="oil in result.oils"
-          class="w-8 h-8"
+          class="h-8 w-8"
           :title="oil.name"
           :src="
             oil.icon === '%NOT_FOUND%' || oil.icon === ''

@@ -8,11 +8,11 @@
           :key="`${index}+${augment?.refName}`"
         >
           <div
-            class="rounded-full bg-opacity-50 border-2 border-transparent"
+            class="rounded-full border-2 border-transparent bg-opacity-50"
             :class="{
-              'hover:bg-gray-700 hover:border-gray-500 cursor-pointer':
+              'cursor-pointer hover:border-gray-500 hover:bg-gray-700':
                 selectedAugment && (augment === null || !augment.socketBound),
-              'border-red-900 cursor-not-allowed': augment?.socketBound,
+              'cursor-not-allowed border-red-900': augment?.socketBound,
             }"
           >
             <img
@@ -20,7 +20,7 @@
                 augment ? augment.icon : '/images/augments/empty-socket.png'
               "
               :title="augment?.name"
-              class="w-8 h-8"
+              class="h-8 w-8"
               :onclick="() => replaceAugment(index)"
             />
           </div>
@@ -28,7 +28,7 @@
       </div>
       <div class="flex items-center gap-x-1">
         <!-- price of augments -->
-        <i class="fas fa-arrow-right text-gray-600 px-1 text-sm" />
+        <i class="fas fa-arrow-right px-1 text-sm text-gray-600" />
         <item-sum-price
           :items="
             item.augmentSockets.augments.map((augment) =>
@@ -120,7 +120,7 @@
     <div class="flex flex-row justify-between">
       <div class="flex flex-row gap-1">
         <div>{{ t(":save_type") }}</div>
-        <select v-model="saveType" class="p-1 rounded bg-gray-700 w-28">
+        <select v-model="saveType" class="w-28 rounded bg-gray-700 p-1">
           <option value="class">
             {{ item.category ?? "Unknown" }}
           </option>
@@ -130,8 +130,8 @@
           >
             {{ t(":caster_weapon") }}
           </option>
-          <option v-if="isMaritalWeapon" value="maritalWeapon">
-            {{ t(":marital_weapon") }}
+          <option v-if="isMartialWeapon" value="martialWeapon">
+            {{ t(":martial_weapon") }}
           </option>
           <option v-if="isArmour" value="armour">{{ t(":armour") }}</option>
           <option value="all">{{ t(":all") }}</option>
@@ -161,7 +161,7 @@
       </div>
     </div>
   </div>
-  <div v-else class="bg-purple-700 text-green-600 border border-green-600">
+  <div v-else class="border border-green-600 bg-purple-700 text-green-600">
     no augments available for item
   </div>
 </template>
@@ -265,8 +265,8 @@ export default defineComponent({
           return props.item?.category ?? "Unknown";
         case AugmentSaveType.CasterWeapon:
           return "casterWeapon";
-        case AugmentSaveType.MaritalWeapon:
-          return "maritalWeapon";
+        case AugmentSaveType.MartialWeapon:
+          return "martialWeapon";
         case AugmentSaveType.Armour:
           return "armour";
         case AugmentSaveType.All:
@@ -314,7 +314,7 @@ export default defineComponent({
       },
       handleSave,
       handleClear,
-      isMaritalWeapon: computed(
+      isMartialWeapon: computed(
         () =>
           props.item &&
           props.item.category &&

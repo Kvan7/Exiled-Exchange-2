@@ -203,7 +203,7 @@ export default defineComponent({
   top: 0;
   right: 0;
   line-height: 1;
-  @apply px-2 rounded shadow;
+  @apply rounded px-2 shadow;
   @apply bg-orange-700 text-white;
 }
 </style>

@@ -1,17 +1,12 @@
 <template>
   <div v-if="!error" class="layout-column min-h-0" style="height: auto">
     <div class="mb-2 flex pl-2">
-      <div class="flex items-baseline text-gray-500 mr-2">
+      <div class="mr-2 flex items-baseline text-gray-500">
         <span class="mr-1">{{ t(":matched") }}</span>
         <span v-if="!list" class="text-gray-600">...</span>
         <span v-else>{{ list.total }}{{ list.inexact ? "+" : "" }}</span>
       </div>
-      <online-filter
-        v-if="list"
-        :by-time="true"
-        :filters="filters"
-        api="trade"
-      />
+      <online-filter v-if="list" :filters="filters" api="trade" />
       <div class="flex-1"></div>
       <trade-links v-if="list" :get-link="makeTradeLink" />
     </div>
@@ -45,7 +40,7 @@
               <div class="px-2">{{ t(":quality") }}</div>
             </th>
             <th class="trade-table-heading" :class="{ 'w-full': !showSeller }">
-              <div class="pr-2 pl-4">
+              <div class="pl-4 pr-2">
                 <span class="ml-1" style="padding-left: 0.375rem">{{
                   t(":listed")
                 }}</span>
@@ -76,9 +71,9 @@
       <!-- LIKELY PRICE FIXED -->
       <div
         v-if="isLikelyPriceFixed"
-        class="p-2 border-2 border-gray-600 rounded mt-2"
+        class="mt-2 rounded border-2 border-gray-600 p-2"
       >
-        <div class="flex text-gray-400 leading-none">
+        <div class="flex leading-none text-gray-400">
           <div class="mt-1">
             {{ t(":likely_price_fixed") }}
           </div>
@@ -116,7 +111,7 @@
   <ui-error-box v-else>
     <template #name>{{ t(":error") }}</template>
     <p>Error: {{ error }}</p>
-    <div v-if="error && errorFix" class="border p-1 rounded">
+    <div v-if="error && errorFix" class="rounded border p-1">
       {{ errorFix }}
     </div>
     <template #actions>
@@ -313,7 +308,7 @@ export default defineComponent({
 .trade-table-heading {
   @apply sticky top-0;
   @apply bg-gray-800;
-  @apply p-0 m-0;
+  @apply m-0 p-0;
   @apply whitespace-nowrap;
 
   & > div {
