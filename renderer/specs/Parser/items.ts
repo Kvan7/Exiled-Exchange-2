@@ -1459,3 +1459,45 @@ HighCritWeapon.prefixCount = 1;
 HighCritWeapon.suffixCount = 1;
 
 // #endregion HighCritWeapon
+
+// #region BloodMagicHelmet
+export const BloodMagicHelmet = new TestItem(`Item Class: Helmets
+Rarity: Unique
+Mask of the Sanguimancer
+Face Mask
+--------
+Evasion Rating: 63 (augmented)
+Energy Shield: 32 (augmented)
+--------
+Requires: Level 30, 10 Dex, 10 Int
+--------
+Sockets: S 
+--------
+Item Level: 82
+--------
+18% increased Armour, Evasion and Energy Shield (rune)
+--------
+{ Unique Modifier — Attribute }
++13(10-20) to Strength
+{ Unique Modifier — Attribute }
++17(10-20) to Intelligence
+{ Unique Modifier — Caster, Critical }
+21(20-40)% increased Critical Hit Chance for Spells
+{ Unique Modifier — Life, Mana }
+Blood Magic — Unscalable Value
+{ Unique Modifier — Evasion, Energy Shield }
++21(20-25) to Evasion Rating
++11(10-15) to maximum Energy Shield
+--------
+A terror of ancient times, his identity
+remains lost... but his power does not.
+--------
+`);
+
+BloodMagicHelmet.category = ItemCategory.Helmet;
+BloodMagicHelmet.rarity = ItemRarity.Unique;
+BloodMagicHelmet.itemLevel = 82;
+
+BloodMagicHelmet.info.refName = "Mask of the Sanguimancer";
+
+// #endregion BloodMagicHelmet
