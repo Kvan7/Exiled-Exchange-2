@@ -95,7 +95,7 @@ describe("Parse Stat Groups", () => {
     await init("en");
   });
 
-  it("parses keystone on non jewel item", () => {
+  it("parses filter resolve strat", () => {
     const item = parseClipboard(BloodMagicHelmet.rawText);
 
     expect(item.isOk()).toBe(true);

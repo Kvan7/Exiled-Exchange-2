@@ -3,6 +3,7 @@ import { __testExports } from "@/parser/stat-translations";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as data from "@/assets/data";
+import { ItemCategory } from "@/parser";
 
 vi.mock("@/assets/data", async (importOriginal) => {
   const actual = (await importOriginal()) as object;
@@ -76,6 +77,42 @@ const CRIT_STAT = {
   },
   id: "local_critical_strike_chance",
 } as data.Stat;
+const V2_FILTER_STAT = {
+  resolve: {
+    strat: "filter",
+    test: ["Jewel", null, null],
+  },
+  stats: [
+    {
+      ref: "Jewel Stat #",
+      better: 1,
+      matchers: [
+        {
+          string: "Jewel Str #",
+          advanced: "Jewel Str #(Ancestral Bond-Zealot's Oath)",
+        },
+        { string: "Sword Str #" },
+        { string: "Divine Str #" },
+      ],
+      trade: { ids: { explicit: ["explicit.stat_111111"] } },
+      id: "jewel",
+    } as data.Stat,
+    {
+      ref: "Sword Stat #",
+      better: 1,
+      matchers: [{ string: "Sword Str #" }],
+      trade: { ids: { explicit: ["explicit.stat_555555"] } },
+      id: "sword",
+    } as data.Stat,
+    {
+      ref: "Divine Stat #",
+      better: 1,
+      matchers: [{ string: "Divine Str #" }],
+      trade: { ids: { explicit: ["explicit.stat_888888"] } },
+      id: "divine",
+    } as data.Stat,
+  ],
+} as data.StatOrGroup;
 
 describe("tryParseTranslation", () => {
   beforeEach(async () => {
@@ -303,5 +340,29 @@ describe("tryParseTranslation", () => {
     expect(result?.roll?.legacy).toBeFalsy();
 
     expect(data.STAT_BY_MATCH_STR_V2).toHaveBeenCalled();
+  });
+
+  it("should handle v2 filter type", () => {
+    vi.mocked(data.STAT_BY_MATCH_STR_V2).mockImplementation((name) => {
+      if (!name.endsWith("#")) return;
+      return V2_FILTER_STAT;
+    });
+    vi.mocked(data.TRADE_STAT_BY_MATCH_STR).mockReturnValue(undefined);
+
+    const result = __testExports.tryParseTranslation(
+      { string: "Divine Str 333", unscalable: false },
+      ModifierType.Explicit,
+      {
+        itemCategory: ItemCategory.Amulet,
+      },
+    );
+
+    expect(result).toBeDefined();
+    expect(result?.stat.trade.ids).toHaveProperty("explicit");
+    expect(result?.stat.trade.ids.explicit).toHaveLength(1);
+    expect(result?.stat.trade.ids.explicit[0]).toContain("888888");
+
+    expect(data.STAT_BY_MATCH_STR_V2).toHaveBeenCalled();
+    expect(data.TRADE_STAT_BY_MATCH_STR).toHaveBeenCalledOnce();
   });
 });

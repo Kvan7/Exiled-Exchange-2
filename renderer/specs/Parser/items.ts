@@ -1491,13 +1491,34 @@ Blood Magic — Unscalable Value
 --------
 A terror of ancient times, his identity
 remains lost... but his power does not.
---------
 `);
 
 BloodMagicHelmet.category = ItemCategory.Helmet;
 BloodMagicHelmet.rarity = ItemRarity.Unique;
+BloodMagicHelmet.armourES = 44;
 BloodMagicHelmet.itemLevel = 82;
+BloodMagicHelmet.requires = {
+  level: 30,
+  str: 0,
+  dex: 10,
+  int: 10,
+};
 
 BloodMagicHelmet.info.refName = "Mask of the Sanguimancer";
-
+BloodMagicHelmet.sectionCount = 8;
+BloodMagicHelmet.uniqueAffixCount = 5;
+BloodMagicHelmet.rollingUniqueAffixCount = 5;
+BloodMagicHelmet.augmentSockets = {
+  empty: 0,
+  current: 1,
+  available: 1,
+  normal: 1,
+  augments: [
+    createEditorItem(
+      "Greater Iron Rune",
+      "18% increased Armour, Evasion and Energy Shield",
+      18,
+    ),
+  ],
+};
 // #endregion BloodMagicHelmet
