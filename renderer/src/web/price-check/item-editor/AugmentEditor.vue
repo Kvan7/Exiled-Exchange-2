@@ -130,8 +130,8 @@
           >
             {{ t(":caster_weapon") }}
           </option>
-          <option v-if="isMaritalWeapon" value="maritalWeapon">
-            {{ t(":marital_weapon") }}
+          <option v-if="isMartialWeapon" value="martialWeapon">
+            {{ t(":martial_weapon") }}
           </option>
           <option v-if="isArmour" value="armour">{{ t(":armour") }}</option>
           <option value="all">{{ t(":all") }}</option>
@@ -265,8 +265,8 @@ export default defineComponent({
           return props.item?.category ?? "Unknown";
         case AugmentSaveType.CasterWeapon:
           return "casterWeapon";
-        case AugmentSaveType.MaritalWeapon:
-          return "maritalWeapon";
+        case AugmentSaveType.MartialWeapon:
+          return "martialWeapon";
         case AugmentSaveType.Armour:
           return "armour";
         case AugmentSaveType.All:
@@ -314,7 +314,7 @@ export default defineComponent({
       },
       handleSave,
       handleClear,
-      isMaritalWeapon: computed(
+      isMartialWeapon: computed(
         () =>
           props.item &&
           props.item.category &&
