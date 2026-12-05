@@ -1471,7 +1471,7 @@ Energy Shield: 32 (augmented)
 --------
 Requires: Level 30, 10 Dex, 10 Int
 --------
-Sockets: S 
+Sockets: S
 --------
 Item Level: 82
 --------
