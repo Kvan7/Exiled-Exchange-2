@@ -439,7 +439,7 @@ export function _resolveTranslation(
         expected !== null && testItemCategory(itemCategory ?? null, expected),
     );
     // fallback to any match (if it exists at all)
-    if (list.length === 0) {
+    if (!list.some(Boolean)) {
       list = test.map((expected) => expected === null);
     }
 

@@ -3,7 +3,13 @@
  */
 
 import { parseClipboard } from "@/parser";
-import { CharmQuality, NormalItem, RareItem, SpectreIncSpirit } from "./items";
+import {
+  BloodMagicHelmet,
+  CharmQuality,
+  NormalItem,
+  RareItem,
+  SpectreIncSpirit,
+} from "./items";
 import { beforeEach, describe, expect, it } from "vitest";
 import { setupTests } from "@specs/vitest.setup";
 import { init } from "@/assets/data";
@@ -80,5 +86,27 @@ describe("Parse Charm Properties", () => {
     const parsedItem = item._unsafeUnwrap();
 
     expect(parsedItem.quality).toBe(CharmQuality.quality);
+  });
+});
+
+describe("Parse Stat Groups", () => {
+  beforeEach(async () => {
+    setupTests();
+    await init("en");
+  });
+
+  it("parses filter resolve strat", () => {
+    const item = parseClipboard(BloodMagicHelmet.rawText);
+
+    expect(item.isOk()).toBe(true);
+
+    const parsedItem = item._unsafeUnwrap();
+    const stat = parsedItem.statsByType.find(
+      (calc) => calc.stat.ref === "Blood Magic",
+    );
+
+    expect(stat?.stat.trade.ids).toEqual({
+      explicit: ["explicit.stat_2801937280"],
+    });
   });
 });
