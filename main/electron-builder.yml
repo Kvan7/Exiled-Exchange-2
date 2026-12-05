@@ -3,7 +3,7 @@ publish:
 productName: "Exiled Exchange 2"
 npmRebuild: false
 toolsets:
-  appimage: 1.0.2
+  appimage: 1.0.3
 artifactBuildCompleted: "build/apprun-patch.test.mjs"
 files:
   - "package.json"
