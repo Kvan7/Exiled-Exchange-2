@@ -1,6 +1,7 @@
 export interface HostConfig {
   shortcuts: ShortcutAction[];
   restoreClipboard: boolean;
+  itemCopyMode: ItemCopyMode;
   clientLog: string | null;
   gameConfig: string | null;
   stashScroll: boolean;
@@ -14,6 +15,8 @@ export interface HostConfig {
   initialDelay: number;
   hideOverlayOnBlur: boolean;
 }
+
+export type ItemCopyMode = "advanced" | "plain";
 
 export interface ShortcutAction {
   shortcut: string;

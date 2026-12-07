@@ -115,6 +115,7 @@ let tray: AppTray;
               cfg.logKeys,
               cfg.restoreClipboard,
               cfg.language,
+              cfg.itemCopyMode,
             );
             shortcuts.updateDelay(cfg.initialDelay);
             gameLogWatcher.restart(cfg.clientLog ?? "", cfg.readClientLog);

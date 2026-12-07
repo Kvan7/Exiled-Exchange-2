@@ -1,7 +1,7 @@
 import { reactive as deepReactive, shallowRef, toRaw } from "vue";
 import isDeepEqual from "fast-deep-equal";
 import { Host } from "@/web/background/IPC";
-import { HostConfig, ShortcutAction } from "@ipc/types";
+import { HostConfig, ItemCopyMode, ShortcutAction } from "@ipc/types";
 import type * as widget from "./overlay/widgets";
 import type { StashSearchWidget } from "./stash-search/widget";
 import type { ItemCheckWidget } from "./item-check/widget";
@@ -132,6 +132,7 @@ export interface Config {
   overlayBackgroundClose: boolean;
   hideOverlayOnBlur: boolean;
   restoreClipboard: boolean;
+  itemCopyMode: ItemCopyMode;
   commands: Array<{
     text: string;
     hotkey: string | null;
@@ -157,13 +158,14 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 35,
+  configVersion: 36,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
   overlayAlwaysClose: false,
   hideOverlayOnBlur: false,
   restoreClipboard: false,
+  itemCopyMode: "advanced",
   showAttachNotification: true,
   commands: [
     {
@@ -684,6 +686,11 @@ function upgradeConfig(_config: Config): Config {
 
     config.configVersion = 35;
   }
+
+  if (config.configVersion < 36) {
+    config.itemCopyMode = "advanced";
+    config.configVersion = 36;
+  }
   /* eslint-enable */
 
   return config as unknown as Config;
@@ -827,6 +834,7 @@ function getConfigForHost(): HostConfig {
   return {
     shortcuts: actions,
     restoreClipboard: config.restoreClipboard,
+    itemCopyMode: config.itemCopyMode,
     clientLog: config.clientLog,
     gameConfig: config.gameConfig,
     stashScroll: config.stashScroll,

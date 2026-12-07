@@ -45,6 +45,16 @@
     <ui-checkbox class="mb-4" v-model="restoreClipboard">{{
       t(":restore_clipboard")
     }}</ui-checkbox>
+    <div class="mb-1">
+      <div class="flex-1 mb-1">{{ t(":item_copy_mode") }}</div>
+      <select v-model="itemCopyMode" class="p-1 rounded bg-gray-700">
+        <option value="advanced">{{ t(":item_copy_mode_advanced") }}</option>
+        <option value="plain">{{ t(":item_copy_mode_compatibility") }}</option>
+      </select>
+    </div>
+    <div class="italic text-gray-500 mb-4">
+      {{ t(":item_copy_mode_hint") }}
+    </div>
     <div class="mb-2">
       <div class="flex-1 mb-1">{{ t(":poe_log_file") }}</div>
       <input
@@ -216,6 +226,7 @@ export default defineComponent({
         () => props.config,
         "restoreClipboard",
       ),
+      itemCopyMode: configModelValue(() => props.config, "itemCopyMode"),
       showAttachNotification: configModelValue(
         () => props.config,
         "showAttachNotification",

@@ -5,11 +5,12 @@ import {
   KeyToElectron,
   mergeTwoHotkeys,
 } from "../../../ipc/KeyToCode";
+import { getItemCopyModifiers } from "../../../ipc/CopyChord";
 import { typeInChat, stashSearch } from "./text-box";
 import { WidgetAreaTracker } from "../windowing/WidgetAreaTracker";
 import { HostClipboard } from "./HostClipboard";
 import { OcrWorker } from "../vision/link-main";
-import type { ShortcutAction } from "../../../ipc/types";
+import type { ItemCopyMode, ShortcutAction } from "../../../ipc/types";
 import type { Logger } from "../RemoteLogger";
 import type { OverlayWindow } from "../windowing/OverlayWindow";
 import type { GameWindow } from "../windowing/GameWindow";
@@ -25,6 +26,7 @@ export class Shortcuts {
   private actions: ShortcutAction[] = [];
   private stashScroll = false;
   private logKeys = false;
+  private itemCopyMode: ItemCopyMode = "advanced";
   private areaTracker: WidgetAreaTracker;
   private clipboard: HostClipboard;
 
@@ -113,10 +115,12 @@ export class Shortcuts {
     logKeys: boolean,
     restoreClipboard: boolean,
     language: string,
+    itemCopyMode: ItemCopyMode,
   ) {
     this.stashScroll = stashScroll;
     this.logKeys = logKeys;
-    this.clipboard.updateOptions(restoreClipboard);
+    this.itemCopyMode = itemCopyMode;
+    this.clipboard.updateOptions(restoreClipboard, logKeys);
     this.ocrWorker.updateOptions(language);
 
     const copyItemShortcut = mergeTwoHotkeys(
@@ -217,6 +221,19 @@ export class Shortcuts {
 
             const pressPosition = screen.getCursorScreenPoint();
 
+            if (this.logKeys) {
+              const modifiers = getItemCopyModifiers(
+                this.itemCopyMode,
+                this.gameConfig.showModsKey,
+              );
+              const copyChord = `${modifiers.join(" + ")} + C${
+                this.itemCopyMode === "plain" ? " (plain copy)" : ""
+              }`;
+              this.logger.write(
+                `debug [Shortcuts] Item copy chord: ${copyChord}`,
+              );
+            }
+
             this.clipboard
               .readItemText()
               .then((clipboard) => {
@@ -241,6 +258,7 @@ export class Shortcuts {
                 ? entry.shortcut.split(" + ").filter((key) => isModKey(key))
                 : undefined,
               this.gameConfig.showModsKey,
+              this.itemCopyMode,
             );
           } else if (
             entry.action.type === "ocr-text" &&
@@ -293,9 +311,9 @@ export class Shortcuts {
 function pressKeysToCopyItemText(
   pressedModKeys: string[] = [],
   showModsKey: string,
+  itemCopyMode: ItemCopyMode = "advanced",
 ) {
-  let keys = mergeTwoHotkeys("Ctrl + C", showModsKey).split(" + ");
-  keys = keys.filter((key) => key !== "C");
+  let keys = getItemCopyModifiers(itemCopyMode, showModsKey);
   if (process.platform !== "darwin") {
     // On non-Mac platforms, don't toggle keys that are already being pressed.
     //

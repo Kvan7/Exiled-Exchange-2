@@ -14,6 +14,7 @@ export class HostClipboard {
   private pollPromise?: Promise<string>;
   private elapsed = 0;
   private shouldRestore = false;
+  private logPollResults = false;
   private initialDelay = POLL_DELAY;
 
   private isRestored = true;
@@ -24,8 +25,9 @@ export class HostClipboard {
 
   constructor(private logger: Logger) {}
 
-  updateOptions(restoreClipboard: boolean) {
+  updateOptions(restoreClipboard: boolean, logPollResults: boolean) {
     this.shouldRestore = restoreClipboard;
+    this.logPollResults = logPollResults;
   }
 
   async readItemText(): Promise<string> {
@@ -54,6 +56,11 @@ export class HostClipboard {
         const textAfter = clipboard.readText();
 
         if (isPoeItem(textAfter)) {
+          if (this.logPollResults) {
+            this.logger.write(
+              `debug [ClipboardPoller] Received item text after ${this.elapsed}ms (${textAfter.length} characters).`,
+            );
+          }
           if (this.shouldRestore) {
             clipboard.writeText(textBefore);
           }
@@ -70,7 +77,9 @@ export class HostClipboard {
             this.pollPromise = undefined;
 
             if (!isPoeItem(textAfter)) {
-              this.logger.write("warn [ClipboardPoller] No item text found.");
+              this.logger.write(
+                `warn [ClipboardPoller] No item text found after ${this.elapsed}ms (clipboard length: ${textAfter.length}).`,
+              );
             }
             reject(new Error("Reading clipboard timed out"));
           }
