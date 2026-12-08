@@ -215,9 +215,7 @@
       </div>
     </div>
 
-    <div class="mb-2 rounded border-2 border-gray-700">
-      <div class="mb-2 bg-gray-700 p-2">{{ t(":warn_advanced") }}</div>
-
+    <ui-collapsable :title="t(':warn_advanced')" :start-open="false">
       <div class="mx-2 mb-2">
         <div class="mb-1 flex-1">{{ t(":initial_delay") }}</div>
         <div class="flex">
@@ -230,7 +228,32 @@
           </div>
         </div>
       </div>
-    </div>
+
+      <!-- keep this at bottom -->
+      <div class="mx-2 mb-2">
+        <div class="mb-1 flex-1 border-b">{{ t(":saved_augments") }}</div>
+
+        <div
+          v-for="group in savedAugments"
+          class="grid grid-cols-10 items-center odd:bg-gray-800 even:bg-gray-700"
+          :key="group[0]"
+        >
+          <template v-if="group[1].length">
+            <i
+              class="far fa-times-circle mr-1 cursor-pointer text-right text-red-300"
+              @click="removeAugmentByName(group[0])"
+            />
+            <div class="col-span-3 w-32">{{ group[0] }}</div>
+            <ui-item-img
+              v-for="aug in group[1]"
+              :icon="aug ? aug.icon : '/images/augments/empty-socket.png'"
+              :title="aug ? aug.augment : 'empty'"
+              class="h-8 w-8"
+            />
+          </template>
+        </div>
+      </div>
+    </ui-collapsable>
   </div>
 </template>
 
@@ -249,6 +272,8 @@ import { usePoeninja } from "../background/Prices.js";
 import UiItemImg from "../ui/UiItemImg.vue";
 import OnlineFilterCore from "./trade/OnlineFilterCore.vue";
 import { ItemFilters } from "./filters/interfaces.js";
+import UiCollapsable from "../ui/UiCollapsable.vue";
+import { AUGMENT_DATA_BY_AUGMENT } from "@/assets/data/index.js";
 
 export default defineComponent({
   name: "price_check.name",
@@ -259,6 +284,7 @@ export default defineComponent({
     UiErrorBox,
     UiItemImg,
     OnlineFilterCore,
+    UiCollapsable,
   },
   props: configProp(),
   setup(props) {
@@ -399,6 +425,20 @@ export default defineComponent({
         },
         collapseListings: "api",
       } satisfies ItemFilters["trade"],
+      savedAugments: computed(() =>
+        Object.entries(configWidget.value.savedAugments).map(
+          ([keys, arr]) =>
+            [
+              keys,
+              arr.map((aug) =>
+                aug ? AUGMENT_DATA_BY_AUGMENT[aug]?.at(0) : null,
+              ),
+            ] as const,
+        ),
+      ),
+      removeAugmentByName(name: string) {
+        configWidget.value.savedAugments[name] = [];
+      },
     };
   },
 });
