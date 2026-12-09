@@ -150,3 +150,16 @@ export enum ItemEditorType {
   Catalyst = "catalyst",
   None = "none",
 }
+
+export const MAGIC_ONLY_OR_UNIQUE_ITEM = new Set([
+  ItemCategory.Flask,
+  ItemCategory.Tincture,
+  ItemCategory.Voidstone,
+  ItemCategory.SanctumRelic,
+  ItemCategory.Charm,
+]);
+
+export const CONSUMABLE_CRAFTABLE_ITEM = new Set([
+  ItemCategory.Map,
+  ItemCategory.Tablet,
+]);

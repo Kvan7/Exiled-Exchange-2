@@ -652,7 +652,7 @@ export function createTradeRequest(
     propSet(
       query.filters,
       "type_filters.filters.rarity.option",
-      filters.rarity.value,
+      filters.rarity.disabled ? "nonunique" : filters.rarity.value,
     );
   }
 

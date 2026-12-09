@@ -33,6 +33,7 @@ export interface ItemFilters {
   };
   rarity?: {
     value: string;
+    disabled: boolean;
   };
   socketNumber?: FilterNumeric;
   linkedSockets?: FilterNumeric;

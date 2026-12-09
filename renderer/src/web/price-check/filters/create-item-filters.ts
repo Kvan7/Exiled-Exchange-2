@@ -4,7 +4,13 @@ import { tradeTag } from "../trade/common";
 import { ModifierType } from "@/parser/modifiers";
 import { BaseType, ITEM_BY_REF } from "@/assets/data";
 import { CATEGORY_TO_TRADE_ID } from "../trade/pathofexile-trade";
-import { ARMOUR, GEM, WEAPON } from "@/parser/meta";
+import {
+  ARMOUR,
+  CONSUMABLE_CRAFTABLE_ITEM,
+  GEM,
+  MAGIC_ONLY_OR_UNIQUE_ITEM,
+  WEAPON,
+} from "@/parser/meta";
 import { maxUsefulItemLevel } from "./common";
 
 export const SPECIAL_SUPPORT_GEM = [
@@ -319,6 +325,17 @@ export function createFilters(
   if (forAdornedJewel) {
     filters.rarity = {
       value: "magic",
+      disabled: false,
+    };
+  } else if (
+    opts.exact &&
+    item.rarity === ItemRarity.Magic &&
+    !CONSUMABLE_CRAFTABLE_ITEM.has(item.category!) &&
+    !MAGIC_ONLY_OR_UNIQUE_ITEM.has(item.category!)
+  ) {
+    filters.rarity = {
+      value: "magic",
+      disabled: true,
     };
   } else if (
     item.rarity === ItemRarity.Normal &&
@@ -328,15 +345,7 @@ export function createFilters(
     // Since chance orbs only work on normal items
     filters.rarity = {
       value: "normal",
-    };
-  } else if (
-    item.rarity === ItemRarity.Magic &&
-    opts.exact &&
-    // Ignore tablet since they should be compared to rare ones
-    item.category !== ItemCategory.Tablet
-  ) {
-    filters.rarity = {
-      value: "magic",
+      disabled: false,
     };
   } else if (
     item.rarity === ItemRarity.Normal ||
@@ -345,6 +354,7 @@ export function createFilters(
   ) {
     filters.rarity = {
       value: "nonunique",
+      disabled: false,
     };
   }
 
