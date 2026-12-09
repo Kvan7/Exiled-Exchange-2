@@ -17,7 +17,8 @@
           "UNIQUE::Sine Aequo // Grand Manchettes",
           "UNIQUE::Solus Ipse // Grand Visage",
           "UNIQUE::Morior Invictus // Grand Regalia"
-        ]
+        ],
+        "name": "Arbiter of Ash"
       },
       {
         "query": [
@@ -34,7 +35,8 @@
           "UNIQUE::Sine Aequo // Grand Manchettes",
           "UNIQUE::Solus Ipse // Grand Visage",
           "UNIQUE::Morior Invictus // Grand Regalia"
-        ]
+        ],
+        "name": "Arbiter of Ash (2)"
       },
       {
         "query": [
@@ -50,7 +52,8 @@
           "UNIQUE::Mahuxotl's Machination // Omen Crest Shield",
           "UNIQUE::Zerphi's Genesis // Heavy Belt",
           "UNIQUE::Glimpse of Chaos // Tribal Mask"
-        ]
+        ],
+        "name": "Trailmaster"
       },
       {
         "query": [
@@ -61,7 +64,8 @@
           "UNIQUE::Undying Hate // Timeless Jewel",
           "UNIQUE::Darkness Enthroned // Fine Belt",
           "UNIQUE::The Unborn Lich // Ravenous Staff"
-        ]
+        ],
+        "name": "Abyss kulemak"
       },
       {
         "query": [
@@ -77,11 +81,13 @@
           "UNIQUE::Svalinn // Crucible Tower Shield",
           "UNIQUE::Heroic Tragedy // Timeless Jewel",
           "UNIQUE::Olroth's Resolve // Ultimate Life Flask"
-        ]
+        ],
+        "description": "Think this is not used anymore?",
+        "name": "Expedition"
       },
       {
         "query": [
-          "ITEM::Breach Splinter"
+          "ITEM::Breachlord Sac"
         ],
         "items": [
           "GEM::Xoph's Pyre",
@@ -96,11 +102,12 @@
           "UNIQUE::Hand of Wisdom and Action // Spiral Wraps",
           "UNIQUE::Skin of the Loyal // Garment",
           "UNIQUE::Controlled Metamorphosis // Diamond"
-        ]
+        ],
+        "name": "Breach"
       },
       {
         "query": [
-          "ITEM::Petition Splinter"
+          "ITEM::An Audience with the King"
         ],
         "items": [
           "ITEM::Ritualistic Reliquary Key",
@@ -109,10 +116,12 @@
           "UNIQUE::Ingenuity // Utility Belt",
           "UNIQUE::From Nothing // Diamond",
           "UNIQUE::Beetlebite // Velour Shoes"
-        ]
+        ],
+        "name": "Ritual - King in the Mists"
       },
       {
         "query": [
+          "ITEM::Simulacrum",
           "ITEM::Simulacrum Splinter"
         ],
         "items": [
@@ -122,8 +131,37 @@
           "UNIQUE::Melting Maelstrom // Ultimate Mana Flask",
           "UNIQUE::Collapsing Horizon // Wyrm Quarterstaff",
           "UNIQUE::Perfidy // Knight Armour",
-          "UNIQUE::Assailum // Closed Helm"
-        ]
+          "UNIQUE::Assailum // Closed Helm",
+          "ITEM::Raven's Reflection"
+        ],
+        "name": "Delirium - Simu"
+      },
+      {
+        "query": [
+          "ITEM::Origin Core",
+          "ITEM::Origin Cradle",
+          "ITEM::Origin Spark"
+        ],
+        "items": [
+          "UNIQUE::The Ordained // Grand Spear",
+          "UNIQUE::Decree of Acuity // Ancient Visor",
+          "UNIQUE::Decree of Flight // Ancient Leggings",
+          "UNIQUE::Decree of Loyalty // Ancient Mail",
+          "UNIQUE::Immaculate Adherence // Solar Amulet",
+          "UNIQUE::Opportunity // Ultimate Life Flask",
+          "GEM::Seraph's Heart",
+          "GEM::Her Declaration",
+          "GEM::Arbiter's Reach",
+          "GEM::Prototype Seventeen"
+        ],
+        "name": "Arbiter of Divinity"
+      },
+      {
+        "query": [
+          "ITEM::Raven's Reflection"
+        ],
+        "items": [],
+        "name": "Delirium"
       }
     ]
   },
