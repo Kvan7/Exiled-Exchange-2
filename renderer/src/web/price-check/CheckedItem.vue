@@ -69,6 +69,7 @@ import {
   nextTick,
   computed,
   ComponentPublicInstance,
+  provide,
 } from "vue";
 import { useI18n } from "vue-i18n";
 import { ItemRarity, ItemCategory, ParsedItem } from "@/parser";
@@ -88,7 +89,7 @@ import {
   createTradeRequest,
 } from "./trade/pathofexile-trade";
 import { AppConfig, TipsFrequency } from "@/web/Config";
-import { FilterPreset } from "./filters/interfaces";
+import { FilterPreset, ItemFiltersKey } from "./filters/interfaces";
 import { PriceCheckWidget } from "../overlay/interfaces";
 import { useLeagues } from "@/web/background/Leagues";
 import { randomTip, TIP_FREQUENCY_MAP } from "../help/tips";
@@ -131,6 +132,8 @@ export default defineComponent({
           (preset) => preset.id === presets.value.active,
         )!.filters,
     );
+    // Probably better than drilling props all around
+    provide(ItemFiltersKey, itemFilters);
     const itemStats = computed(
       () =>
         presets.value.presets.find(

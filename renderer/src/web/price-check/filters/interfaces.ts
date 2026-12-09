@@ -2,6 +2,7 @@ import { BaseType } from "@/assets/data";
 import type { ItemInfluence, ItemCategory } from "@/parser";
 import type { StatCalculated } from "@/parser/modifiers";
 import type { ParsedItem } from "@/parser/ParsedItem";
+import { ComputedRef, InjectionKey } from "vue";
 
 export interface FilterPreset {
   id: string;
@@ -23,6 +24,10 @@ export interface Suggestion {
   text2?: string;
   confidenceLevel?: "Low" | "Medium" | "High";
 }
+
+export const ItemFiltersKey = Symbol("item filters?") as InjectionKey<
+  ComputedRef<ItemFilters>
+>;
 
 export interface ItemFilters {
   searchExact: SearchFilter;
@@ -126,6 +131,7 @@ export interface StatFilterRoll {
   max: number | "" | undefined; // NOTE: mutable in UI
   default: { min: number; max: number };
   bounds?: { min: number; max: number };
+  extremeBounds?: { min: number; max: number };
   tradeInvert?: boolean;
   dp: boolean;
   isNegated: boolean;

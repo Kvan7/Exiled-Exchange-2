@@ -134,6 +134,7 @@
           :roll="roll.value"
           :dp="roll.dp"
           :bounds="roll.bounds"
+          :extreme-bounds="roll.extremeBounds"
         />
         <div style="width: calc(2 * 3rem + 1px)" />
       </div>

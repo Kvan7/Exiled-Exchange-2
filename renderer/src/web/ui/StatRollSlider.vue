@@ -39,8 +39,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, PropType, shallowRef } from "vue";
+import { defineComponent, computed, PropType, shallowRef, inject } from "vue";
 import { percentRoll } from "../price-check/filters/util";
+import { ItemFiltersKey } from "../price-check/filters/interfaces";
 
 export default defineComponent({
   props: {
@@ -53,6 +54,9 @@ export default defineComponent({
     bounds: {
       type: Object as PropType<{ min: number; max: number }>,
       required: true,
+    },
+    extremeBounds: {
+      type: Object as PropType<{ min: number; max: number }>,
     },
   },
   setup(props, ctx) {
@@ -110,6 +114,9 @@ export default defineComponent({
       dirty.value = null;
     }
 
+    const itemFilters = inject(ItemFiltersKey);
+    const showExtraBounds = computed(() => itemFilters?.value.corrupted?.value);
+
     return {
       rootEl,
       percentRoll: computed(() => {
@@ -127,6 +134,7 @@ export default defineComponent({
         window.addEventListener("blur", removeMousemove);
       },
       state,
+      showExtraBounds,
     };
   },
 });
