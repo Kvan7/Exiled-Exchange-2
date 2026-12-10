@@ -7,6 +7,7 @@
     <div class="flex items-center gap-1 bg-gray-900 py-1">
       <button class="btn flex-1" @click="openWiki">wiki</button>
       <button class="btn flex-1" @click="openPoedb">poedb</button>
+      <button class="btn flex-1" @click="openFilterBlade">filter</button>
       <button v-if="showCoE" class="btn flex-1" @click="openCoE">CoE</button>
       <i class="fa-solid fa-ellipsis-vertical text-gray-600"></i>
       <button class="btn flex-1 whitespace-nowrap" @click="stashSearch">
@@ -60,6 +61,10 @@ function openPoedb() {
 function openCoE() {
   actions.openCoE(props.item);
 }
+function openFilterBlade() {
+  actions.openFilterBlade(props.item);
+}
+
 function findByPrice() {
   actions.findSamePricedItems(props.item);
 }

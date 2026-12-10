@@ -160,7 +160,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 35,
+  configVersion: 36,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -691,6 +691,16 @@ function upgradeConfig(_config: Config): Config {
 
     config.configVersion = 35;
   }
+
+  if (config.configVersion < 36) {
+    // NOTE: v0.16.8? || poe1.0.0 (pre-release)
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "item-check",
+    ) as ItemCheckWidget;
+    itemCheck.filterBladeKey = null;
+
+    config.configVersion = 36;
+  }
   /* eslint-enable */
 
   return config as unknown as Config;
@@ -729,6 +739,12 @@ function getConfigForHost(): HostConfig {
     actions.push({
       shortcut: itemCheck.craftOfExileKey,
       action: { type: "copy-item", target: "open-craft-of-exile" },
+    });
+  }
+  if (itemCheck.filterBladeKey) {
+    actions.push({
+      shortcut: itemCheck.filterBladeKey,
+      action: { type: "copy-item", target: "open-filterblade" },
     });
   }
   if (itemCheck.poedbKey) {

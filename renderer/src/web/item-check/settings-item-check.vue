@@ -12,6 +12,7 @@
       <label class="flex-1">Open base item on Craft of Exile</label>
       <hotkey-input v-model="craftOfExileKey" class="w-48" />
     </div>
+
     <div class="flex">
       <label class="flex-1">{{ t("item.find_in_stash") }}</label>
       <hotkey-input v-model="stashSearchKey" class="w-48" />
@@ -23,6 +24,13 @@
         <option value="both">{{ t("item.price_and_item") }}</option>
       </select>
       <hotkey-input v-model="samePricedKey" class="w-48" />
+    </div>
+    <div>
+      <div v-if="isEnglish" class="flex">
+        <label class="flex-1">Open item in FilterBlade.xyz</label>
+        <hotkey-input v-model="filterBladeKey" class="w-48" />
+      </div>
+      <div>Note: will open your selected startup filter in FilterBlade</div>
     </div>
   </div>
 </template>
@@ -55,6 +63,10 @@ const poedbKey = configModelValue(
 const craftOfExileKey = configModelValue(
   () => findWidget<ItemCheckWidget>("item-check", props.config)!,
   "craftOfExileKey",
+);
+const filterBladeKey = configModelValue(
+  () => findWidget<ItemCheckWidget>("item-check", props.config)!,
+  "filterBladeKey",
 );
 const stashSearchKey = configModelValue(
   () => findWidget<ItemCheckWidget>("item-check", props.config)!,

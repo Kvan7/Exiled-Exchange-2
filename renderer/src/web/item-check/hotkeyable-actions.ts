@@ -92,6 +92,7 @@ export function registerActions() {
         "open-poedb",
         "search-similar",
         "search-same-priced",
+        "open-filterblade",
       ].includes(e.target)
     ) {
       return;
@@ -109,6 +110,8 @@ export function registerActions() {
       findSimilarItems(parsed.value);
     } else if (e.target === "search-same-priced") {
       findSamePricedItems(parsed.value);
+    } else if (e.target === "open-filterblade") {
+      openFilterBlade(parsed.value);
     }
   });
 }
@@ -126,6 +129,13 @@ export function openCoE(item: ParsedItem) {
     AppConfig().enableAlphas && AppConfig().alphas.includes("beta-coe");
   window.open(
     `https://${useBeta ? "beta." : ""}craftofexile.com/?game=poe2&eimport=${encodedClipboard}`,
+  );
+}
+
+export function openFilterBlade(item: ParsedItem) {
+  const encodedClipboard = encodeURIComponent(item.rawText);
+  window.open(
+    `https://filterblade.xyz/?game=Poe2&importItem=${encodedClipboard}`,
   );
 }
 
