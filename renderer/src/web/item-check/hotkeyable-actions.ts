@@ -28,6 +28,7 @@ const POE2DB_CONVERSIONS = new Map([
   [ItemCategory.Sceptre, "Sceptres"],
   [ItemCategory.Spear, "Spears"],
   [ItemCategory.Flail, "Flails"],
+  [ItemCategory.Trap, "Traps"],
   // Two handed
   [ItemCategory.Bow, "Bows"],
   [ItemCategory.Staff, "Staves"],

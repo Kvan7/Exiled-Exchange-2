@@ -60,6 +60,7 @@ export const CATEGORY_TO_TRADE_ID = new Map([
   [ItemCategory.Sceptre, "weapon.sceptre"],
   [ItemCategory.Shield, "armour.shield"],
   [ItemCategory.Staff, "weapon.staff"],
+  [ItemCategory.Trap, "weapon.trap"],
   [ItemCategory.TwoHandedAxe, "weapon.twoaxe"],
   [ItemCategory.TwoHandedMace, "weapon.twomace"],
   [ItemCategory.TwoHandedSword, "weapon.twosword"],

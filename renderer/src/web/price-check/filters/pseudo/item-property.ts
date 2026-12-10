@@ -661,6 +661,7 @@ function isPdpsImportant(item: ParsedItem) {
     case ItemCategory.Crossbow:
     case ItemCategory.Spear:
     case ItemCategory.Flail:
+    case ItemCategory.Trap:
       return true;
     default:
       return false;

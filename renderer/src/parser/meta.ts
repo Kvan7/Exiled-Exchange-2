@@ -65,6 +65,7 @@ export enum ItemCategory {
   Talisman = "Talisman",
   Augment = "Augment",
   Wombgift = "BrequelFruit",
+  Trap = "Trap",
 }
 
 export const WEAPON_ONE_HANDED_MELEE = new Set([
@@ -81,6 +82,7 @@ export const WEAPON_ONE_HANDED_MELEE = new Set([
 export const WEAPON_ONE_HANDED = new Set([
   ItemCategory.Sceptre,
   ItemCategory.Wand,
+  ItemCategory.Trap, // check this
   ...WEAPON_ONE_HANDED_MELEE,
 ]);
 

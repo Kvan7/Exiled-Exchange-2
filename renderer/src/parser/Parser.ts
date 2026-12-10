@@ -2068,6 +2068,7 @@ export function getMaxSockets(item: ParsedItem) {
     case ItemCategory.Wand:
     case ItemCategory.Buckler:
     case ItemCategory.Sceptre:
+    case ItemCategory.Trap:
       return 1;
     default:
       return 0;
@@ -2102,6 +2103,7 @@ export function isArmourOrWeaponOrCaster(
     case ItemCategory.Spear:
     case ItemCategory.Flail:
     case ItemCategory.Talisman:
+    case ItemCategory.Trap:
       return "weapon";
     case ItemCategory.Wand:
     case ItemCategory.Staff:
