@@ -85,7 +85,7 @@ export default {
   TIMELESS_SMALL_PASSIVES: 'Les Talents Mineurs dans le Rayon octroient également {0}',
   TIMELESS_NOTABLE_PASSIVES: 'Les Talents éminents dans le Rayon octroient également {0}',
   GRANTS_SKILL: 'Octroie l\'Aptitude: ',
-  RELOAD_SPEED: 'Temps de rechargement: ',
+  RELOAD_SPEED: 'Temps de Rechargement: ',
   FRACTURED_ITEM: 'Objet fissuré',
   SANCTIFIED: 'Sanctifié',
   HYPHEN: '-',

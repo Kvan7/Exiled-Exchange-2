@@ -59,7 +59,7 @@ export const CATEGORY_TO_TRADE_ID = new Map([
   [ItemCategory.RuneDagger, "weapon.runedagger"],
   [ItemCategory.Sceptre, "weapon.sceptre"],
   [ItemCategory.Shield, "armour.shield"],
-  // FIXME: when i wake up
+  // FIXME: Check later, seems same rn
   [ItemCategory.TowerShield, "armour.shield"],
   [ItemCategory.Targe, "armour.shield"],
   [ItemCategory.CrestShield, "armour.shield"],

@@ -85,7 +85,7 @@ export default {
   TIMELESS_SMALL_PASSIVES: 'Habilidades passivas pequenas ao alcance também concedem {0}',
   TIMELESS_NOTABLE_PASSIVES: 'Habilidades passivas notáveis ao alcance também concedem {0}',
   GRANTS_SKILL: 'Concede Habilidade: ',
-  RELOAD_SPEED: 'Tempo de Recarregamento: ',
+  RELOAD_SPEED: 'Tempo de Recarga: ',
   FRACTURED_ITEM: 'Item Rompido',
   SANCTIFIED: 'Santificado',
   HYPHEN: '-',
@@ -96,7 +96,7 @@ export default {
   WAYSTONE_DROP_CHANCE: 'Chance de obtenção de Pedra-guia: ',
   WAYSTONE_RARITY: 'Raridade de Itens: ',
   WAYSTONE_MONSTER_RARITY: 'Raridade de Monstros: ',
-  WAYSTONE_EFFECTIVENESS: 'Efetividade do Monstro: ',
+  WAYSTONE_EFFECTIVENESS: 'Efetividade dos Monstros: ',
   DOUBLE_CORRUPTED: 'Corrompido Duas Vezes',
   UNIQUE_MODIFIER: 'Modificador Único',
   VAAL_UNIQUE_MODIFIER: 'Modificador Único Vaal',
@@ -142,7 +142,7 @@ export default {
   MAP_BLIGHTED: /^(.*) Infestado$/,
   MAP_BLIGHT_RAVAGED: /^(.*) Devastado pela Infestação$/,
   ITEM_SYNTHESISED: /^(.*) com Sintetização$/,
-  FLASK_CHARGES: /^\d+ Cargas no Momento$/,
+  FLASK_CHARGES: /^\d+ Carga\(s\) no Momento$/,
   // [Manual]
   METAMORPH_BRAIN: /^.* Brain$/,
   // [Manual]
