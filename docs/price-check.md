@@ -5,7 +5,7 @@ title: Price Check
 <!-- omit in toc -->
 ## Price Check
 
-Generally the main feature people use EE2 for, this allows you to search the [Trade Site](www.pathofexile.com/trade2) for items similar to yours.
+Generally the main feature people use EE2 for, this allows you to search the [Trade Site](https://www.pathofexile.com/trade2) for items similar to yours.
 
 This page itself is not describing **how** to price check, and is instead attempting to describe what all the various elements of the price check UI do & how to use them.
 
@@ -66,7 +66,7 @@ For a shorter description, see [Quick Start](/quick-start)
 
 ![Window Header Image](/reference-images/windowHeader.png)
 
-Basically just shows the current exchange rate of your selected core currency & divines using [poe.ninja](poe.ninja), the currently selected trade league, and a close button nobody has ever clicked.
+Basically just shows the current exchange rate of your selected core currency & divines using [poe.ninja](https://poe.ninja), the currently selected trade league, and a close button nobody has ever clicked.
 
 NOTE: You can change the core currency between exalts & chaos in settings
 
