@@ -26,7 +26,7 @@ const RULES: FilterRule[] = [
 ];
 
 export function applyRules(filters: StatFilter[]) {
-  for (let i = 0; i < filters.length; ) {
+  for (let i = 0; i < filters.length;) {
     const filter = filters[i];
     const rule = RULES.find((rule) => rule.ref === filter.statRef);
     if (!rule) {

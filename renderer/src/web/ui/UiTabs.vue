@@ -1,11 +1,11 @@
 <template>
   <div>
-    <div class="flex mb-1 gap-px">
+    <div class="mb-1 flex gap-px">
       <button
         v-for="(tab, index) in tabs"
         :key="tab"
         @click="updateTab(tab)"
-        class="px-2 py-1 text-gray-400 leading-none"
+        class="px-2 py-1 leading-none text-gray-400"
         :class="{
           'bg-gray-900': modelValue === tab,
           'bg-gray-700': modelValue !== tab,

@@ -1,12 +1,13 @@
 <template>
   <div
-    class="bg-gray-800 text-gray-200 border-gray-900 border-4 flex flex-col"
+    class="flex flex-col border-4 border-gray-900 bg-gray-800 text-gray-200"
     style="min-width: 20rem; max-width: min(100vw - var(--game-panel), 30rem)"
   >
-    <div class="bg-gray-900 py-1 px-4 text-center">{{ itemName }}</div>
-    <div class="flex gap-1 py-1 bg-gray-900 items-center">
+    <div class="bg-gray-900 px-4 py-1 text-center">{{ itemName }}</div>
+    <div class="flex items-center gap-1 bg-gray-900 py-1">
       <button class="btn flex-1" @click="openWiki">wiki</button>
       <button class="btn flex-1" @click="openPoedb">poedb</button>
+      <button class="btn flex-1" @click="openFilterBlade">filter</button>
       <button v-if="showCoE" class="btn flex-1" @click="openCoE">CoE</button>
       <i class="fa-solid fa-ellipsis-vertical text-gray-600"></i>
       <button class="btn flex-1 whitespace-nowrap" @click="stashSearch">
@@ -22,7 +23,7 @@
     </div>
     <div
       v-if="weaponDPS"
-      class="grid mx-auto gap-x-4 my-2"
+      class="mx-auto my-2 grid gap-x-4"
       style="grid-template-columns: auto auto"
     >
       <div>{{ t("item.physical_dps") }}</div>
@@ -60,6 +61,10 @@ function openPoedb() {
 function openCoE() {
   actions.openCoE(props.item);
 }
+function openFilterBlade() {
+  actions.openFilterBlade(props.item);
+}
+
 function findByPrice() {
   actions.findSamePricedItems(props.item);
 }

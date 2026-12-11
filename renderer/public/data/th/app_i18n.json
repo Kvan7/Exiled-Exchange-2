@@ -67,6 +67,7 @@
     "info": "ข้อมูลไอเทม",
     "corrupted": "มลทิน",
     "not_corrupted": "ไม่ติดมลทิน",
+"twice_corrupted": "Twice Corrupted",
     "mod_tier": "เทียร์: {0}",
     "mod_rank": "อันดับ: {0}",
     "mod_grade": "เกรด: {0}",

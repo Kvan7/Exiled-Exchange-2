@@ -1,4 +1,7 @@
-import { createFilters } from "./create-item-filters";
+import {
+  createFilters,
+  CreateOptions as CreateFiltersOptions,
+} from "./create-item-filters";
 import {
   createExactStatFilters,
   initUiModFilters,
@@ -6,29 +9,19 @@ import {
 import { sumStatsByModType } from "@/parser/modifiers";
 import { ItemCategory, ItemRarity, ParsedItem } from "@/parser";
 import type { FilterPreset } from "./interfaces";
-import { hasCraftingValue, likelyFinishedItem } from "./common";
 import { createUniquePresets, PRESET_UNIQUES } from "./create-unique-filters";
+import { hasCraftingValue, likelyFinishedItem } from "./common";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V"];
 
+type CreatePresetsOptions = Omit<CreateFiltersOptions, "exact"> & {
+  searchStatRange: number;
+  defaultAllSelected: boolean;
+};
+
 export function createPresets(
   item: ParsedItem,
-  opts: {
-    league: string;
-    currency: string | undefined;
-    listingType:
-      | "securable"
-      | "any"
-      | "online"
-      | "available"
-      | "onlineleague"
-      | undefined;
-    collapseListings: "app" | "api";
-    activateStockFilter: boolean;
-    searchStatRange: number;
-    useEn: boolean;
-    defaultAllSelected: boolean;
-  },
+  opts: CreatePresetsOptions,
 ): { presets: FilterPreset[]; active: string } {
   // logbooks aren't real anymore
   if (item.info.refName === "logbook here") {
@@ -48,6 +41,7 @@ export function createPresets(
     (!item.info.craftable && item.rarity !== ItemRarity.Unique) ||
     ((item.category === ItemCategory.Flask ||
       item.category === ItemCategory.Relic ||
+      item.category === ItemCategory.SanctumRelic ||
       item.category === ItemCategory.Tincture ||
       item.category === ItemCategory.MemoryLine ||
       item.category === ItemCategory.Invitation ||

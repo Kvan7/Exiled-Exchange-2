@@ -33,12 +33,13 @@ export enum StatBetter {
 
 export interface Stat {
   ref: string;
-  dp?: true;
+  dp?: true; // rarely also number
   matchers: StatMatcher[];
   better: StatBetter;
   fromAreaMods?: true;
   fromUberAreaMods?: true;
   fromHeistAreaMods?: true;
+  isSocketBound?: true;
   anointments?: Array<{ roll: number; oils: string }>; // Ring anointments
   trade: {
     inverted?: true;
@@ -49,6 +50,42 @@ export interface Stat {
     };
   };
 }
+
+export interface StatGroup {
+  resolve: StatGroupResolver;
+  stats: Stat[];
+}
+
+export type StatOrGroup = Stat | StatGroup;
+
+export type StatGroupResolver =
+  | {
+      strat: "select";
+      test: Array<string | null>;
+    }
+  | {
+      strat: "filter";
+      test: Array<string | null>;
+    }
+  | {
+      strat: "with-ref";
+      test: Array<string | null>;
+    }
+  | {
+      strat: "only-type";
+      test: Array<{ [type: string]: string } | null>;
+    }
+  | {
+      strat: "trivial-merge";
+    }
+  | {
+      strat: "percent-merge";
+      kind: Array<"percent" | "value">;
+    }
+  | {
+      strat: "flag-merge";
+      kind: Array<"flag" | "value">;
+    };
 
 export interface DropEntry {
   query: string[];
@@ -63,6 +100,7 @@ export interface BaseType {
   w?: number;
   h?: number;
   tradeTag?: string;
+  exchangeable?: true;
   tradeDisc?: string;
   disc?: {
     propAR?: true;
@@ -107,6 +145,7 @@ export interface AugmentLineData {
   string: string;
   values: number[];
   tradeId?: string[];
+  socketBound: boolean;
 }
 
 export interface TranslationDict {

@@ -1,7 +1,7 @@
 <template>
   <div class="filter-name">
     <button
-      class="px-2 rounded border overflow-hidden text-ellipsis"
+      class="overflow-hidden text-ellipsis rounded border px-2"
       :class="{
         'border-gray-500': showAsActive,
         'border-gray-900': !showAsActive,
@@ -10,15 +10,14 @@
     >
       {{ label }}
     </button>
-    <button
-      v-if="filters.corrupted"
-      class="px-2"
-      @click="corrupted = !corrupted"
-    >
-      <span v-if="corrupted" class="text-red-500">{{
-        t("item.corrupted")
+    <button v-if="filters.corrupted" class="px-2" @click="toggleCorrupted">
+      <span v-if="!filters.corrupted.value" class="text-gray-600">{{
+        t("item.not_corrupted")
       }}</span>
-      <span v-else class="text-gray-600">{{ t("item.not_corrupted") }}</span>
+      <span v-else-if="filters.corrupted.twice" class="text-red-500">{{
+        t("item.twice_corrupted")
+      }}</span>
+      <span v-else class="text-red-500">{{ t("item.corrupted") }}</span>
     </button>
   </div>
 </template>
@@ -80,21 +79,19 @@ export default defineComponent({
       }
     }
 
-    const corrupted = computed<boolean>({
-      get() {
-        return props.filters.corrupted!.value;
-      },
-      set(value) {
-        props.filters.corrupted!.value = value;
-      },
-    });
+    function toggleCorrupted() {
+      const { filters } = props;
+      if (filters.corrupted) {
+        filters.corrupted.value = !filters.corrupted.value;
+      }
+    }
 
     return {
       t,
       label,
       showAsActive,
       toggleAccuracy,
-      corrupted,
+      toggleCorrupted,
     };
   },
 });
@@ -102,7 +99,7 @@ export default defineComponent({
 
 <style lang="postcss">
 .filter-name {
-  @apply bg-gray-900 mb-2 rounded;
+  @apply mb-2 rounded bg-gray-900;
   line-height: 1.25rem;
   display: flex;
   justify-content: space-between;

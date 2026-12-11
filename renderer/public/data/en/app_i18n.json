@@ -86,6 +86,7 @@
     "info": "Item info",
     "corrupted": "Corrupted",
     "not_corrupted": "Not Corrupted",
+    "twice_corrupted": "Twice Corrupted",
     "mod_tier": "Tier: {0}",
     "mod_rank": "Rank: {0}",
     "mod_pseudo": "Pseudo",
@@ -333,7 +334,7 @@
     "item_level": "iLvl",
     "rank": "Rank",
     "gem_level": "Level",
-    "gem_sockets": "Sockets",
+    "gem_sockets": "Gem Sockets",
     "quality": "Quality",
     "base_item": "Base item",
     "graph_7d": "Last 7 days",
@@ -397,7 +398,8 @@
     "read_client_log": "Allow reading of Client.txt file",
     "client_log_explain": "Client.txt log file contains debugging info and chat logs. This is used to detect zone changes and player level ups.",
     "hide_overlay_on_blur": "Fully hide overlay when it loses focus instead of making it transparent.",
-    "hide_overlay_on_blur_hint": "This may gain performance improvements on some systems, but may induce flickering."
+    "hide_overlay_on_blur_hint": "This may gain performance improvements on some systems, but may induce flickering.",
+    "alpha_beta_coe": "Use beta.craftofexile.com"
   },
   "price_check": {
     "name": "Price check",
@@ -418,6 +420,7 @@
     "select_stock": "Always select \"Stock\" filter",
     "show_prediction": "Show price prediction",
     "remember_currency": "Remember the Buyout Currency filter",
+    "default_settings": "Search by default with the following settings:",
     "show_suggest_warning": "Price check wrong warning",
     "show_suggest_warning_none": "Disable",
     "show_suggest_warning_warn": "Show alert",
@@ -438,8 +441,9 @@
     "open_editor_above": "Open rune socket selector upwards",
     "core_currency": "Primary base currency:",
     "show_volume": "Show Currency Exchange volume per hour:",
-    "warn_advanced": "Advanced settings, don't change unless you are experiencing issues",
-    "initial_delay": "Initial clipboard check delay(after copy-item keybind is pressed)"
+    "warn_advanced": "Advanced settings",
+    "initial_delay": "Initial clipboard check delay",
+    "saved_augments": "Saved Augments, X to remove"
   },
   "poe2_new": {
     "beta_warning": "This is in BETA for POE2, things will not work always as expected.",
@@ -507,7 +511,7 @@
   "item_editor": {
     "save_type": "Save for: ",
     "caster_weapon": "Caster Weapons",
-    "marital_weapon": "Marital Weapons",
+    "martial_weapon": "Martial Weapons",
     "sceptre": "Sceptres",
     "armour": "Armours",
     "all": "Default",

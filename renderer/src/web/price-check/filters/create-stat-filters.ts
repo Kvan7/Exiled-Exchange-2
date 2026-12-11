@@ -42,7 +42,10 @@ export function createExactStatFilters(
 ): StatFilter[] {
   performance.mark("create-exact-filters-start");
   let searchInRange = Math.min(2, opts.searchStatRange);
-  if (item.category === ItemCategory.Tablet) {
+  if (
+    item.category === ItemCategory.Tablet ||
+    item.category === ItemCategory.Relic
+  ) {
     searchInRange = 0;
   }
 
@@ -85,7 +88,9 @@ export function createExactStatFilters(
   if (
     (item.rarity === ItemRarity.Magic ||
       (item.rarity === ItemRarity.Rare &&
-        explicitModifierCount(item).total < 5)) &&
+        (explicitModifierCount(item).total < 5 ||
+          item.category === ItemCategory.Tablet ||
+          item.category === ItemCategory.Jewel))) &&
     item.category !== ItemCategory.ClusterJewel &&
     item.category !== ItemCategory.Map &&
     item.category !== ItemCategory.HeistContract &&
@@ -508,7 +513,8 @@ export function calculatedStatToFilter(
     const filterDefault =
       calc.stat.better === StatBetter.NotComparable
         ? { min: roll.value, max: roll.value }
-        : item.rarity === ItemRarity.Unique
+        : // @ts-expect-error dp is hijacked for the crit change pseudo, so when it is 2 then use deltas
+          item.rarity === ItemRarity.Unique || dp === 2
           ? {
               min: percentRollDelta(
                 roll.value,
@@ -731,9 +737,8 @@ export function finalFilterTweaks(ctx: FiltersCreationContext) {
       }
     }
     if (filter.sources.some((s) => s.stat.fromAddedAugment)) {
-      filter.editorAdded = filter.sources.find(
-        (s) => s.stat.fromAddedAugment,
-      )?.stat.fromAddedAugment;
+      filter.editorAdded = filter.sources.find((s) => s.stat.fromAddedAugment)
+        ?.stat.fromAddedAugment;
     }
     if (
       filter.sources.some((s) => s.modifier.info.addedIncr) &&

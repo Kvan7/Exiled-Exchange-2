@@ -3,7 +3,7 @@
     <slot name="item">
       <div
         v-if="showImg"
-        class="flex items-center justify-center shrink-0"
+        class="flex shrink-0 items-center justify-center"
         :class="imgSize"
       >
         <ui-item-img :icon="itemImg" overflow-hidden />
@@ -11,14 +11,14 @@
     </slot>
     <i
       v-if="showArrow"
-      class="fas fa-arrow-right text-gray-600 px-1 text-sm"
+      class="fas fa-arrow-right px-1 text-sm text-gray-600"
     ></i>
-    <div class="whitespace-nowrap overflow-hidden">
-      <span v-if="approx && !isRange" class="text-gray-600 font-sans">~ </span>
+    <div class="overflow-hidden whitespace-nowrap">
+      <span v-if="approx && !isRange" class="font-sans text-gray-600">~ </span>
       <span :class="{ [$style.golden]: isValuable, 'px-1': minText === '?' }">{{
         minText
       }}</span>
-      <span v-if="isRange" class="text-gray-600 font-sans"> ~ </span>
+      <span v-if="isRange" class="font-sans text-gray-600"> ~ </span>
       <span v-if="isRange" :class="{ [$style.golden]: isValuable }">{{
         maxText
       }}</span>
@@ -34,25 +34,25 @@
       >
     </div>
     <div
-      class="w-8 h-8 flex items-center justify-center shrink-0"
+      class="flex h-8 w-8 shrink-0 items-center justify-center"
       v-if="!currencyText"
     >
       <img
         v-if="price?.currency === 'div'"
         src="/images/divine.png"
-        class="max-w-full max-h-full"
+        class="max-h-full max-w-full"
       />
       <img
         v-else-if="price?.currency === 'chaos'"
         src="/images/chaos.png"
-        class="max-w-full max-h-full"
+        class="max-h-full max-w-full"
       />
       <img
         v-else-if="price?.currency === 'annul'"
         src="/images/annul.png"
-        class="max-w-full max-h-full"
+        class="max-h-full max-w-full"
       />
-      <img v-else src="/images/exa.png" class="max-w-full max-h-full" />
+      <img v-else src="/images/exa.png" class="max-h-full max-w-full" />
     </div>
   </div>
 </template>

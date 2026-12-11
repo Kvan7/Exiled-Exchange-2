@@ -1,7 +1,7 @@
 <template>
-  <div class="p-2 flex flex-col h-full items-center">
-    <div class="flex flex-col items-center p-2 mb-4">
-      <img class="w-12 h-12" src="/images/jeweler.png" />
+  <div class="flex h-full flex-col items-center p-2">
+    <div class="mb-4 flex flex-col items-center p-2">
+      <img class="h-12 w-12" src="/images/jeweler.png" />
       <p class="text-base">Exiled Exchange 2</p>
       <p class="">{{ t("app.version", [version]) }}</p>
       <div class="flex gap-2">
@@ -20,24 +20,24 @@
       </div>
     </div>
     <div
-      class="border border-gray-600 rounded p-2 whitespace-nowrap min-w-min w-72"
+      class="w-72 min-w-min whitespace-nowrap rounded border border-gray-600 p-2"
     >
       <p>{{ info.str1 }}</p>
       <p>{{ info.str2 }}</p>
-      <button v-if="info.action" @click="info.action" class="btn w-full mt-1">
+      <button v-if="info.action" @click="info.action" class="btn mt-1 w-full">
         {{ info.actionText }}
       </button>
     </div>
-    <div class="text-center mt-auto py-8">
+    <div class="mt-auto py-8 text-center">
       <p>
         {{ t("app.contact_me") }} <br /><span
-          class="font-sans text-gray-500 select-all"
+          class="select-all font-sans text-gray-500"
           >&lt;@340233612064718851&gt;</span
         >
       </p>
       <ul class="flex gap-4">
         <li>
-          <img class="rounded inline" src="/images/dc_reddit.png" />
+          <img class="inline rounded" src="/images/dc_reddit.png" />
           <a
             class="border-b"
             href="https://old.reddit.com/r/pathofexile2"
@@ -46,7 +46,7 @@
           >
         </li>
         <li>
-          <img class="rounded inline" src="/images/discord.png" />
+          <img class="inline rounded" src="/images/discord.png" />
           <a
             class="border-b"
             href="https://discord.gg/pathofexile"

@@ -86,6 +86,7 @@
     "info": "Infos de l'objet",
     "corrupted": "Corrompu",
     "not_corrupted": "Non corrompu",
+    "twice_corrupted": "Double Corruption",
     "mod_tier": "Palier : {0}",
     "mod_rank": "Rang : {0}",
     "mod_pseudo": "Pseudo",

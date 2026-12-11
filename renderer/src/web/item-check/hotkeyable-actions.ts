@@ -14,6 +14,7 @@ const POEDB_LANGS = {
   "es": "sp",
   "pt": "pt",
   "fr": "fr",
+  "th": "th",
 };
 
 const POE2DB_CONVERSIONS = new Map([
@@ -27,6 +28,7 @@ const POE2DB_CONVERSIONS = new Map([
   [ItemCategory.Sceptre, "Sceptres"],
   [ItemCategory.Spear, "Spears"],
   [ItemCategory.Flail, "Flails"],
+  [ItemCategory.Trap, "Traps"],
   // Two handed
   [ItemCategory.Bow, "Bows"],
   [ItemCategory.Staff, "Staves"],
@@ -48,6 +50,10 @@ const POE2DB_CONVERSIONS = new Map([
   // offhand
   [ItemCategory.Quiver, "Quivers"],
   [ItemCategory.Shield, "Shields"],
+  // FIXME: when poe2db up
+  [ItemCategory.TowerShield, "Tower_Shields"],
+  [ItemCategory.Targe, "Targes"],
+  [ItemCategory.CrestShield, "Crest_Shields"],
   [ItemCategory.Focus, "Foci"],
   [ItemCategory.Buckler, "Bucklers"],
   // Jewels
@@ -91,6 +97,7 @@ export function registerActions() {
         "open-poedb",
         "search-similar",
         "search-same-priced",
+        "open-filterblade",
       ].includes(e.target)
     ) {
       return;
@@ -108,6 +115,8 @@ export function registerActions() {
       findSimilarItems(parsed.value);
     } else if (e.target === "search-same-priced") {
       findSamePricedItems(parsed.value);
+    } else if (e.target === "open-filterblade") {
+      openFilterBlade(parsed.value);
     }
   });
 }
@@ -121,8 +130,17 @@ export function openPoedb(item: ParsedItem) {
 }
 export function openCoE(item: ParsedItem) {
   const encodedClipboard = encodeURIComponent(item.rawText);
+  const useBeta =
+    AppConfig().enableAlphas && AppConfig().alphas.includes("beta-coe");
   window.open(
-    `https://craftofexile.com/?game=poe2&eimport=${encodedClipboard}`,
+    `https://${useBeta ? "beta." : ""}craftofexile.com/?game=poe2&eimport=${encodedClipboard}`,
+  );
+}
+
+export function openFilterBlade(item: ParsedItem) {
+  const encodedClipboard = encodeURIComponent(item.rawText);
+  window.open(
+    `https://filterblade.xyz/?game=Poe2&importItem=${encodedClipboard}`,
   );
 }
 

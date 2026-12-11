@@ -112,6 +112,7 @@
       "Estazunti",
       "exiledexchange",
       "Ezomyte",
+      "filterblade",
       "Foxshade",
       "Frostbound",
       "Garukhan's",
@@ -281,7 +282,10 @@
       "activityBarTop.inactiveForeground": "#e7e7e799",
       "commandCenter.foreground": "#e7e7e7",
       "statusBar.debuggingBackground": "#215732",
-      "statusBar.debuggingForeground": "#e7e7e7"
+      "statusBar.debuggingForeground": "#e7e7e7",
+      "activityBar.activeBorder": "#e7e7e7",
+      "activityBarTop.activeBorder": "#e7e7e7",
+      "statusBar.inactiveBackground": "#215732"
     },
     "peacock.color": "#215732",
     "explorer.fileNesting.enabled": true,

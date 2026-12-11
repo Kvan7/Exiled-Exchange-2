@@ -1,22 +1,22 @@
 <template>
   <div
-    class="hover:bg-gray-700 rounded flex items-center overflow-hidden px-1"
+    class="flex items-center overflow-hidden rounded px-1 hover:bg-gray-700"
     :class="[itemEditorOptions.value === refName ? 'border bg-gray-900' : '']"
     @click="select()"
   >
-    <div class="flex items-center justify-center shrink-0 w-8 h-8">
+    <div class="flex h-8 w-8 shrink-0 items-center justify-center">
       <slot>
         <img
           :src="icon === '%NOT_FOUND%' ? '/images/404.png' : icon"
-          class="max-w-full max-h-full"
+          class="max-h-full max-w-full"
         />
       </slot>
     </div>
     <div class="mb-1 cursor-pointer pl-1">
-      <div class="text-left text-gray-600 whitespace-nowrap">
+      <div class="whitespace-nowrap text-left text-gray-600">
         {{ name }}
       </div>
-      <div class="text-left whitespace-nowrap">
+      <div class="whitespace-nowrap text-left">
         {{ displayString }}
       </div>
     </div>

@@ -3,6 +3,10 @@ import { ItemCategory } from "@/parser";
 import { ParsedModifier } from "@/parser/advanced-mod-desc";
 import { ModifierType, StatCalculated } from "@/parser/modifiers";
 import { __testExports } from "@/parser/Parser";
+import { getSavedAugments } from "@/parser/augment-builder";
+import { AppConfig } from "@/web/Config";
+import { PriceCheckWidget } from "@/web/overlay/widgets";
+import { AugmentSaveType } from "@/web/price-check/item-editor/item-editor";
 import { createTestItem, makeCalcStat } from "@specs/helper";
 import { setupTests } from "@specs/vitest.setup";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -22,7 +26,11 @@ describe("determineAugments", () => {
           type: ModifierType.Augment,
         },
       } as unknown as ParsedModifier,
-      [makeCalcStat("#% increased Physical Damage", 36, ModifierType.Augment)],
+      [
+        makeCalcStat("#% increased Physical Damage", 36, {
+          type: ModifierType.Augment,
+        }),
+      ],
     );
 
     expect(result.map((augment) => augment.refName)).toEqual(expectedRef);
@@ -37,7 +45,11 @@ describe("determineAugments", () => {
           type: ModifierType.Augment,
         },
       } as unknown as ParsedModifier,
-      [makeCalcStat("#% to Lightning Resistance", 10, ModifierType.Augment)],
+      [
+        makeCalcStat("#% to Lightning Resistance", 10, {
+          type: ModifierType.Augment,
+        }),
+      ],
     );
 
     expect(result.map((augment) => augment.refName)).toEqual(expectedRef);
@@ -208,9 +220,9 @@ describe("determineAugments", () => {
       } as unknown as ParsedModifier,
       [
         makeCalcStat(
-          "Idols socketed in this item gain the benefits of their Bonded modifiers",
+          "Other Idols socketed in this item gain the benefits of their Bonded modifiers",
           1,
-          ModifierType.Augment,
+          { type: ModifierType.Augment },
         ),
       ],
     );
@@ -331,6 +343,7 @@ describe("applyAugmentSockets", () => {
     item.augmentSockets = {
       empty: 0,
       current: 2,
+      available: 2,
       normal: 2,
       augments: [null, null],
     };
@@ -348,15 +361,14 @@ describe("applyAugmentSockets", () => {
     item.augmentSockets = {
       empty: 0,
       current: 2,
+      available: 2,
       normal: 2,
       augments: [null, null],
     };
 
-    const stat = makeCalcStat(
-      "#% increased Physical Damage",
-      18,
-      ModifierType.Augment,
-    );
+    const stat = makeCalcStat("#% increased Physical Damage", 18, {
+      type: ModifierType.Augment,
+    });
     item.statsByType = [stat];
     item.newMods = [
       {
@@ -384,20 +396,17 @@ describe("applyAugmentSockets", () => {
     item.augmentSockets = {
       empty: 0,
       current: 2,
+      available: 2,
       normal: 2,
       augments: [null, null],
     };
 
-    const stat1 = makeCalcStat(
-      "#% increased Physical Damage",
-      18,
-      ModifierType.Augment,
-    );
-    const stat2 = makeCalcStat(
-      "Bow Attacks fire # additional Arrows",
-      1,
-      ModifierType.Augment,
-    );
+    const stat1 = makeCalcStat("#% increased Physical Damage", 18, {
+      type: ModifierType.Augment,
+    });
+    const stat2 = makeCalcStat("Bow Attacks fire # additional Arrows", 1, {
+      type: ModifierType.Augment,
+    });
     item.statsByType = [stat1, stat2];
     item.newMods = [
       {
@@ -431,25 +440,20 @@ describe("applyAugmentSockets", () => {
     item.augmentSockets = {
       empty: 0,
       current: 2,
+      available: 2,
       normal: 2,
       augments: [null, null],
     };
 
-    const stat1 = makeCalcStat(
-      "Meta Skills gain #% increased Energy",
-      40,
-      ModifierType.Augment,
-    );
-    const stat2 = makeCalcStat(
-      "#% increased Spirit",
-      -25,
-      ModifierType.Augment,
-    );
-    const stat3 = makeCalcStat(
-      "#% increased Mana Regeneration Rate",
-      20,
-      ModifierType.Augment,
-    );
+    const stat1 = makeCalcStat("Meta Skills gain #% increased Energy", 40, {
+      type: ModifierType.Augment,
+    });
+    const stat2 = makeCalcStat("#% increased Spirit", -25, {
+      type: ModifierType.Augment,
+    });
+    const stat3 = makeCalcStat("#% increased Mana Regeneration Rate", 20, {
+      type: ModifierType.Augment,
+    });
     item.statsByType = [stat1, stat2, stat3];
     item.newMods = [
       {
@@ -487,19 +491,18 @@ describe("applyAugmentSockets", () => {
     item.augmentSockets = {
       empty: 1,
       current: 1,
+      available: 2,
       normal: 2,
       augments: [null, null],
     };
 
-    const Bonded = makeCalcStat(
-      "Bonded: #% to Quality of all Skills",
-      5,
-      ModifierType.Augment,
-    );
+    const Bonded = makeCalcStat("Bonded: #% to Quality of all Skills", 5, {
+      type: ModifierType.Augment,
+    });
     const nonBonded = makeCalcStat(
-      "Idols socketed in this item gain the benefits of their Bonded modifiers",
+      "Other Idols socketed in this item gain the benefits of their Bonded modifiers",
       1,
-      ModifierType.Augment,
+      { type: ModifierType.Augment },
     );
     item.statsByType = [Bonded, nonBonded];
     item.newMods = [
@@ -519,5 +522,35 @@ describe("applyAugmentSockets", () => {
     expect(item.augmentSockets.augments).toHaveLength(2);
     expect(item.augmentSockets.augments[0]?.refName).toBe("Fox Idol");
     expect(item.augmentSockets.augments[1]).toBeNull();
+  });
+});
+
+describe("getSavedAugments", () => {
+  beforeEach(async () => {
+    setupTests();
+    await init("en");
+  });
+
+  it("applies augments saved for martial weapons to a bow", () => {
+    AppConfig<PriceCheckWidget>("price-check")!.savedAugments[
+      AugmentSaveType.MartialWeapon
+    ] = ["Greater Iron Rune", null];
+
+    const bow = {
+      ...createTestItem(),
+      category: ItemCategory.Bow,
+      augmentSockets: {
+        empty: 2,
+        current: 0,
+        available: 2,
+        normal: 2,
+        augments: [null, null],
+      },
+    };
+
+    expect(getSavedAugments(bow).map((base) => base?.refName ?? null)).toEqual([
+      "Greater Iron Rune",
+      null,
+    ]);
   });
 });

@@ -5,19 +5,19 @@
     v-slot="{ isMoving, isEditing }"
   >
     <div
-      class="relative p-2 rounded bg-gray-900 overflow-y-auto text-gray-100"
+      class="relative overflow-y-auto rounded bg-gray-900 p-2 text-gray-100"
       :class="{
         'w-64': config.notepadSize <= WidgetWidth.Small,
         'w-[512px]': config.notepadSize === WidgetWidth.Medium,
         'w-[768px]': config.notepadSize >= WidgetWidth.Large,
       }"
     >
-      <div v-if="!isEditing" class="m-1 text-center truncate">
+      <div v-if="!isEditing" class="m-1 truncate text-center">
         {{ config.wmTitle || "Untitled" }}
       </div>
       <input
         v-else
-        class="rounded p-1 bg-gray-700 w-full mb-1"
+        class="mb-1 w-full rounded bg-gray-700 p-1"
         v-model="config.wmTitle"
       />
       <textarea
@@ -28,9 +28,9 @@
       />
       <div
         v-if="!isMoving && isEditing"
-        class="absolute bottom-3 right-3 flex items-center gap-1 bg-gray-700 p-1 rounded"
+        class="absolute bottom-3 right-3 flex items-center gap-1 rounded bg-gray-700 p-1"
       >
-        <span class="text-gray-400 leading-none">{{ t(":width") }}</span>
+        <span class="leading-none text-gray-400">{{ t(":width") }}</span>
         <button
           :class="$style.widthButton"
           @click="config.notepadSize--"
@@ -108,9 +108,9 @@ export default defineComponent({
 <style lang="postcss" module>
 .notepadArea {
   @apply bg-gray-800 text-white;
-  @apply min-h-36 p-2 w-full max-h-[33vh];
+  @apply max-h-[33vh] min-h-36 w-full p-2;
   @apply rounded border border-transparent;
-  @apply block box-border;
+  @apply box-border block;
   @apply resize-none whitespace-pre-wrap break-words font-mono;
   @apply outline-none;
 
@@ -128,7 +128,7 @@ export default defineComponent({
 
 .widthButton {
   @apply bg-gray-900 text-gray-400;
-  @apply w-6 h-6;
+  @apply h-6 w-6;
   @apply rounded border border-transparent;
   @apply transition-all duration-150;
   @apply cursor-pointer;
@@ -138,7 +138,7 @@ export default defineComponent({
   }
 
   &:disabled {
-    @apply cursor-not-allowed opacity-50 text-gray-600;
+    @apply cursor-not-allowed text-gray-600 opacity-50;
   }
 }
 </style>

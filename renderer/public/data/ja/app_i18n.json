@@ -80,6 +80,7 @@
     "info": "アイテム情報",
     "corrupted": "コラプト",
     "not_corrupted": "非コラプト",
+    "twice_corrupted": "ダブルコラプト状態",
     "mod_tier": "ティア: {0}",
     "mod_rank": "ランク: {0}",
     "mod_pseudo": "疑似",

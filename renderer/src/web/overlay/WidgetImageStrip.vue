@@ -5,12 +5,12 @@
     move-handles="top-bottom"
   >
     <div class="widget-default-style p-1" style="min-width: 5rem">
-      <div v-if="!isEditing" class="text-gray-100 m-1 leading-4 text-center">
+      <div v-if="!isEditing" class="m-1 text-center leading-4 text-gray-100">
         {{ config.wmTitle || "Untitled" }}
       </div>
       <input
         v-else
-        class="leading-4 rounded text-gray-100 p-1 bg-gray-700 w-full mb-1"
+        class="mb-1 w-full rounded bg-gray-700 p-1 leading-4 text-gray-100"
         :placeholder="t('widget.title')"
         v-model="config.wmTitle"
       />
@@ -28,19 +28,19 @@
             <FullscreenImage
               :src="img.url"
               :disabled="isEditing || isMoving"
-              class="rounded overflow-hidden"
+              class="overflow-hidden rounded"
             />
             <button
               v-if="isEditing"
               @click="remove(img.id)"
-              class="bg-gray-800 absolute top-0 right-0 rounded-bl text-red-500 leading-none px-2 py-1 flex"
+              class="absolute right-0 top-0 flex rounded-bl bg-gray-800 px-2 py-1 leading-none text-red-500"
             >
               <i class="fas fa-times"></i>
             </button>
             <button
               v-if="isEditing"
               data-qa="drag-handle"
-              class="bg-gray-900 absolute rounded text-gray-400 leading-none w-8 h-8 flex justify-center items-center cursor-move"
+              class="absolute flex h-8 w-8 cursor-move items-center justify-center rounded bg-gray-900 leading-none text-gray-400"
               style="top: calc(50% - 1rem); left: calc(50% - 1rem)"
             >
               <i class="fas fa-arrows-alt"></i>
@@ -48,7 +48,7 @@
           </div>
         </template>
         <template #footer v-if="isEditing">
-          <div :class="$style.card" class="flex justify-center items-center">
+          <div :class="$style.card" class="flex items-center justify-center">
             <input
               type="file"
               id="file"
@@ -57,7 +57,7 @@
               @input="handleFile"
             />
             <label
-              class="text-gray-400 hover:bg-gray-700 py-1 px-2 rounded cursor-pointer"
+              class="cursor-pointer rounded px-2 py-1 text-gray-400 hover:bg-gray-700"
               for="file"
               ><i class="fas fa-file-import"></i> {{ t("choose_file") }}</label
             >
