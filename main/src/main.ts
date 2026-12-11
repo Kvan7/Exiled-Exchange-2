@@ -93,7 +93,7 @@ let tray: AppTray;
       async () => {
         const overlay = new OverlayWindow(eventPipe, logger, poeWindow);
         // eslint-disable-next-line no-new
-        new OverlayVisibility(eventPipe, overlay, gameConfig);
+        new OverlayVisibility(eventPipe, overlay, gameConfig, logger);
         const shortcuts = await Shortcuts.create(
           logger,
           overlay,
