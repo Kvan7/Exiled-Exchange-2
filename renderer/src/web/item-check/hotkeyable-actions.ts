@@ -50,6 +50,10 @@ const POE2DB_CONVERSIONS = new Map([
   // offhand
   [ItemCategory.Quiver, "Quivers"],
   [ItemCategory.Shield, "Shields"],
+  // FIXME: when poe2db up
+  [ItemCategory.TowerShield, "Tower_Shields"],
+  [ItemCategory.Targe, "Targes"],
+  [ItemCategory.CrestShield, "Crest_Shields"],
   [ItemCategory.Focus, "Foci"],
   [ItemCategory.Buckler, "Bucklers"],
   // Jewels
