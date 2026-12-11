@@ -114,10 +114,10 @@
           :filter="filters.unidentified"
           :text="t('item.unidentified')"
         />
-        <filter-btn-logical
+        <filter-btn-numeric
           v-if="filters.veiled"
           :filter="filters.veiled"
-          :text="t('item.veiled')"
+          :name="t('item.veiled')"
         />
         <filter-btn-logical
           v-if="filters.foil"
