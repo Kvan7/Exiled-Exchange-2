@@ -26,8 +26,8 @@ const POSSIBLE_PATH =
       : process.platform === "darwin"
         ? [
             path.join(
-              app.getPath("home"),
-              "Library/Caches/com.GGG.PathOfExile/Logs/Client.txt",
+              app.getPath("appData"),
+              "Path of Exile 2/Cache/Logs/Client.txt",
             ),
           ]
         : [];

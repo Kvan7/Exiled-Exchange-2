@@ -9,6 +9,11 @@ import type { ItemSearchWidget } from "./item-search/widget";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { LibraryWidget } from "./library/widget";
 
+// On macOS the game window is titled "Path of Exile" (without "2")
+const DEFAULT_WINDOW_TITLE = navigator.userAgent.includes("Macintosh")
+  ? "Path of Exile"
+  : "Path of Exile 2";
+
 const _config = shallowRef<Config | null>(null);
 let _lastSavedConfig: Config | null = null;
 
@@ -160,7 +165,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 36,
+  configVersion: 37,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -202,7 +207,7 @@ export const defaultConfig = (): Config => ({
   ],
   clientLog: null,
   gameConfig: null,
-  windowTitle: "Path of Exile 2",
+  windowTitle: DEFAULT_WINDOW_TITLE,
   logKeys: false,
   accountName: "",
   stashScroll: true,
@@ -700,6 +705,14 @@ function upgradeConfig(_config: Config): Config {
     itemCheck.filterBladeKey = null;
 
     config.configVersion = 36;
+  }
+
+  if (config.configVersion < 37) {
+    if (config.windowTitle === "Path of Exile 2") {
+      config.windowTitle = DEFAULT_WINDOW_TITLE;
+    }
+
+    config.configVersion = 37;
   }
   /* eslint-enable */
 
