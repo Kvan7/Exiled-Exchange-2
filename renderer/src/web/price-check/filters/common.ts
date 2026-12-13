@@ -14,6 +14,7 @@ export function maxUsefulItemLevel(category: ItemCategory | undefined) {
     [ItemCategory.Tablet]: 1,
     [ItemCategory.Jewel]: 1,
     [ItemCategory.Map]: 1,
+    [ItemCategory.AssassinCoin]: 1,
   };
 
   const maxUsefulItemLevel = category ? (itemLevelCaps[category] ?? 82) : 82;
