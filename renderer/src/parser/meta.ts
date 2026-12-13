@@ -69,7 +69,7 @@ export enum ItemCategory {
   TowerShield = "Tower Shield",
   Targe = "Targe",
   CrestShield = "Crest Shield",
-  Coin = "Coin",
+  AssassinCoin = "AssassinCoin",
 }
 
 export const WEAPON_ONE_HANDED_MELEE = new Set([
