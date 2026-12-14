@@ -4,6 +4,7 @@ import path from "path";
 import { init } from "@/assets/data";
 import {
   __testExports,
+  createTradeSearchUrl,
   DisplayItemLine,
 } from "@/web/price-check/trade/pathofexile-trade";
 import { setupTests } from "@specs/vitest.setup";
@@ -18,6 +19,40 @@ function getFetchResult(idPrefix: string) {
 function getTiers(lines: DisplayItemLine[] | undefined) {
   return lines?.map((line) => line.tier);
 }
+
+describe("createTradeSearchUrl", () => {
+  it.each([
+    ["www.pathofexile.com", "https://pathofexile2.com/trade"],
+    ["de.pathofexile.com", "https://pathofexile2.com/de/trade"],
+    ["jp.pathofexile.com", "https://pathofexile2.com/jp/trade"],
+    ["br.pathofexile.com", "https://pathofexile2.com/br/trade"],
+    ["poe.kakaogames.com", "https://poe2.kakaogames.com/trade"],
+    ["pathofexile.tw", "https://pathofexile.tw/trade2"],
+  ] as const)("opens a search ID for %s", (endpoint, base) => {
+    expect(createTradeSearchUrl("A League", "abc123", endpoint)).toBe(
+      `${base}/search/poe2/A%20League/abc123`,
+    );
+  });
+
+  it("preserves the filters when opening a search before it has an ID", () => {
+    const request = {
+      query: {
+        status: { option: "online" as const },
+        name: "A & B + #1",
+        stats: [],
+        filters: {},
+      },
+      sort: { price: "asc" as const },
+    };
+    const url = new URL(
+      createTradeSearchUrl("Standard", request, "www.pathofexile.com"),
+    );
+    expect(url.origin + url.pathname).toBe(
+      "https://pathofexile2.com/trade/search/poe2/Standard",
+    );
+    expect(url.searchParams.get("q")).toBe(JSON.stringify(request));
+  });
+});
 
 describe("pathofexile-trade tooltip parsing", () => {
   beforeEach(async () => {
