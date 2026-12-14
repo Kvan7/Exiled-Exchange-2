@@ -1275,6 +1275,32 @@ export function createTradeRequest(
   return body;
 }
 
+// The PoE 2 website uses different routes from the trade API.
+function tradeSearchBase(endpoint: string) {
+  switch (endpoint) {
+    case "www.pathofexile.com":
+      return "https://pathofexile2.com/trade";
+    case "poe.kakaogames.com":
+      return "https://poe2.kakaogames.com/trade";
+    case "pathofexile.tw":
+      return "https://pathofexile.tw/trade2";
+    default:
+      // Localized sites moved from subdomains to paths (e.g. jp, br).
+      return `https://pathofexile2.com/${endpoint.split(".")[0]}/trade`;
+  }
+}
+
+export function createTradeSearchUrl(
+  league: string,
+  search: string | TradeRequest,
+  endpoint = getTradeEndpoint(),
+) {
+  const url = `${tradeSearchBase(endpoint)}/search/poe2/${encodeURIComponent(league)}`;
+  return typeof search === "string"
+    ? `${url}/${encodeURIComponent(search)}`
+    : `${url}?q=${encodeURIComponent(JSON.stringify(search))}`;
+}
+
 const cache = new Cache();
 
 export async function requestTradeResultList(
