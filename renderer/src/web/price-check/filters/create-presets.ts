@@ -43,6 +43,7 @@ export function createPresets(
       item.category === ItemCategory.Relic ||
       item.category === ItemCategory.SanctumRelic ||
       item.category === ItemCategory.Tincture ||
+      item.category === ItemCategory.Map ||
       item.category === ItemCategory.MemoryLine ||
       item.category === ItemCategory.Invitation ||
       item.category === ItemCategory.HeistContract ||

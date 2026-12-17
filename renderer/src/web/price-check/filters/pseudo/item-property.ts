@@ -8,7 +8,7 @@ import {
   propAt20Quality,
   QUALITY_STATS,
 } from "@/parser/calc-q20";
-import { stat, StatBetter } from "@/assets/data";
+import { Stat, stat, StatBetter } from "@/assets/data";
 import { ARMOUR, WEAPON, ItemCategory } from "@/parser/meta";
 import { ParsedItem } from "@/parser";
 import { ModifierType, StatRoll, StatSource } from "@/parser/modifiers";
@@ -27,9 +27,6 @@ export function filterItemProp(ctx: FiltersCreationContext) {
   }
   if (WEAPON.has(ctx.item.category!)) {
     weaponProps(ctx);
-  }
-  if (ctx.item.category === ItemCategory.Map) {
-    mapProps(ctx);
   }
 }
 
@@ -446,192 +443,6 @@ function weaponProps(ctx: FiltersCreationContext) {
   }
 }
 
-function mapProps(ctx: FiltersCreationContext) {
-  const { item } = ctx;
-
-  if (item.mapRevives) {
-    const revives = calcPropBounds(
-      item.mapRevives,
-      { flat: [], incr: [] },
-      item,
-    );
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Revives Available: #",
-          tradeId: "item.map_revives",
-          roll: revives.roll,
-          sources: revives.sources,
-          disabled: true,
-          hidden: "filters.hide_revives",
-        },
-        ctx,
-      ),
-    );
-  }
-
-  if (item.mapPackSize) {
-    const packSize = calcPropBounds(
-      item.mapPackSize,
-      { flat: [], incr: [] },
-      item,
-    );
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Monster Pack Size: #",
-          tradeId: "item.map_pack_size",
-          roll: packSize.roll,
-          sources: packSize.sources,
-          disabled: true,
-        },
-        ctx,
-      ),
-    );
-  }
-
-  if (item.mapMagicMonsters) {
-    // doesn't exist in 0.5.2
-    const magicMonsters = calcPropBounds(
-      item.mapMagicMonsters,
-      { flat: [], incr: [] },
-      item,
-    );
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Magic Monsters: #",
-          tradeId: "item.map_magic_monsters",
-          roll: magicMonsters.roll,
-          sources: magicMonsters.sources,
-          disabled: true,
-        },
-        ctx,
-      ),
-    );
-  }
-
-  if (item.mapRareMonsters) {
-    // doesn't exist in 0.5.2
-    const rareMonsters = calcPropBounds(
-      item.mapRareMonsters,
-      { flat: [], incr: [] },
-      item,
-    );
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Rare Monsters: #",
-          tradeId: "item.map_rare_monsters",
-          roll: rareMonsters.roll,
-          sources: rareMonsters.sources,
-          disabled: true,
-        },
-        ctx,
-      ),
-    );
-  }
-
-  if (item.mapDropChance) {
-    const dropChance = calcPropBounds(
-      item.mapDropChance,
-      { flat: [], incr: [] },
-      item,
-    );
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Waystone Drop Chance: #%",
-          tradeId: "item.map_drop_chance",
-          roll: dropChance.roll,
-          sources: dropChance.sources,
-          disabled: true,
-        },
-        ctx,
-      ),
-    );
-  }
-
-  if (item.mapItemRarity) {
-    const itemRarity = calcPropBounds(
-      item.mapItemRarity,
-      { flat: [], incr: [] },
-      item,
-    );
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Map Item Rarity: #%",
-          tradeId: "item.map_item_rarity",
-          roll: itemRarity.roll,
-          sources: itemRarity.sources,
-          disabled: true,
-        },
-        ctx,
-      ),
-    );
-  }
-
-  if (item.mapGold) {
-    // doesn't exist in 0.5.2
-    const gold = calcPropBounds(item.mapGold, { flat: [], incr: [] }, item);
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Gold Found: #%",
-          tradeId: "item.map_gold",
-          roll: gold.roll,
-          sources: gold.sources,
-          disabled: true,
-        },
-        ctx,
-      ),
-    );
-  }
-
-  if (item.mapMonsterRarity) {
-    const itemRarity = calcPropBounds(
-      item.mapMonsterRarity,
-      { flat: [], incr: [] },
-      item,
-    );
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Monster Rarity: #%",
-          // yes rare monsters replaced trade id
-          tradeId: "item.map_rare_monsters",
-          roll: itemRarity.roll,
-          sources: itemRarity.sources,
-          disabled: true,
-        },
-        ctx,
-      ),
-    );
-  }
-
-  if (item.mapEffectiveness) {
-    const itemRarity = calcPropBounds(
-      item.mapEffectiveness,
-      { flat: [], incr: [] },
-      item,
-    );
-    ctx.filters.push(
-      propToFilter(
-        {
-          ref: "Monster Effectiveness: #%",
-          // yes magic monsters
-          tradeId: "item.map_magic_monsters",
-          roll: itemRarity.roll,
-          sources: itemRarity.sources,
-          disabled: true,
-        },
-        ctx,
-      ),
-    );
-  }
-}
-
 function removeUsedStats(ctx: FiltersCreationContext, stats: Set<string>) {
   ctx.statsByType = ctx.statsByType.filter((m) => !stats.has(m.stat.ref));
 }
@@ -688,9 +499,39 @@ export function propToFilter(
     better: StatBetter.PositiveRoll,
     dp: (opts.dp ?? false) as true,
   };
+  const filter = noSourcePseudoToFilter(
+    {
+      pseudo: stat,
+      roll: opts.roll,
+      dp: opts.dp,
+      disabled: opts.disabled,
+      hidden: opts.hidden,
+    },
+    ctx,
+  );
+
+  filter.tag = FilterTag.Property;
+  filter.sources = opts.sources;
+  if (opts.disabled != null) filter.disabled = opts.disabled;
+  if (opts.hidden != null) filter.hidden = opts.hidden;
+  if (opts.option != null) filter.option = opts.option;
+
+  return filter;
+}
+
+export function noSourcePseudoToFilter(
+  opts: {
+    pseudo: Stat;
+    roll: StatRoll | undefined;
+    dp?: boolean;
+    disabled?: StatFilter["disabled"];
+    hidden?: StatFilter["hidden"];
+  },
+  ctx: FiltersCreationContext,
+): StatFilter {
   const filter = calculatedStatToFilter(
     {
-      stat,
+      stat: opts.pseudo,
       type: ModifierType.Pseudo,
       sources: [
         {
@@ -699,13 +540,15 @@ export function propToFilter(
             stats: [],
           },
           stat: {
-            stat,
-            translation: stat.matchers[0],
-            roll: {
-              dp: opts.dp ?? false,
-              unscalable: false,
-              ...opts.roll,
-            },
+            stat: opts.pseudo,
+            translation: opts.pseudo.matchers[0],
+            roll: opts.roll
+              ? {
+                  dp: opts.dp ?? false,
+                  unscalable: false,
+                  ...opts.roll,
+                }
+              : undefined,
           },
           contributes: opts.roll,
         },
@@ -715,11 +558,9 @@ export function propToFilter(
     ctx.item,
   );
 
-  filter.tag = FilterTag.Property;
-  filter.sources = opts.sources;
+  filter.sources = [];
   if (opts.disabled != null) filter.disabled = opts.disabled;
   if (opts.hidden != null) filter.hidden = opts.hidden;
-  if (opts.option != null) filter.option = opts.option;
 
   return filter;
 }

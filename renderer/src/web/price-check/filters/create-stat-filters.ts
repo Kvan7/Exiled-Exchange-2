@@ -28,6 +28,7 @@ import { StatBetter, CLIENT_STRINGS, CATALYST_TYPES } from "@/assets/data";
 import { explicitModifierCount, maxUsefulItemLevel } from "./common";
 import { getMaxSockets } from "@/parser/Parser";
 import { findAndResolveByRef, statToNotFilter } from "./pseudo/utils";
+import { mapProps } from "./pseudo/maps";
 
 export interface FiltersCreationContext {
   readonly item: ParsedItem;
@@ -42,7 +43,10 @@ export function createExactStatFilters(
   opts: { searchStatRange: number; defaultAllSelected: boolean },
 ): StatFilter[] {
   performance.mark("create-exact-filters-start");
-  let searchInRange = Math.min(2, opts.searchStatRange);
+  let searchInRange =
+    item.category !== ItemCategory.Map
+      ? Math.min(2, opts.searchStatRange)
+      : opts.searchStatRange;
   if (
     item.category === ItemCategory.Tablet ||
     item.category === ItemCategory.Relic
@@ -89,7 +93,6 @@ export function createExactStatFilters(
   if (
     (item.rarity === ItemRarity.Magic || item.rarity === ItemRarity.Rare) &&
     item.category !== ItemCategory.ClusterJewel &&
-    item.category !== ItemCategory.Map &&
     item.category !== ItemCategory.HeistContract &&
     item.category !== ItemCategory.HeistBlueprint &&
     item.category !== ItemCategory.Sentinel
@@ -108,6 +111,8 @@ export function createExactStatFilters(
     statsByType: statsByType.filter((calc) => keepByType.includes(calc.type)),
   };
 
+  mapProps(ctx);
+
   // want to get "uses remaining" pseudo for tablets
   if (item.category === ItemCategory.Tablet) {
     filterPseudo(ctx);
@@ -119,6 +124,20 @@ export function createExactStatFilters(
       calculatedStatToFilter(mod, ctx.searchInRange, item),
     ),
   );
+
+  if (item.category === ItemCategory.Map) {
+    for (const filter of ctx.filters) {
+      if (
+        filter.tag !== FilterTag.Property &&
+        filter.tag !== FilterTag.Pseudo &&
+        filter.tag !== FilterTag.Desecrated
+      ) {
+        filter.disabled = true;
+        filter.hidden = "filters.hide_for_map";
+      }
+    }
+    return ctx.filters;
+  }
 
   if (item.info.refName === "Chronicle of Atzoatl") {
     applyAtzoatlRules(ctx.filters);
