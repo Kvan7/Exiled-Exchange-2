@@ -51,7 +51,7 @@ export const useTradeData = createGlobalState(() => {
 
     const response = await Host.proxy(
       // don't use `getTradeEndpoint` since we want ref items, not translated
-      `www.pathofexile.com/api/trade2/data/stats`,
+      `www.pathofexile2.com/api/trade/data/stats`,
       {
         signal: downloadController.signal,
       },
@@ -101,7 +101,7 @@ export const useTradeData = createGlobalState(() => {
 
     const response = await Host.proxy(
       // don't use `getTradeEndpoint` since we want ref items, not translated
-      `www.pathofexile.com/api/trade2/data/items`,
+      `www.pathofexile2.com/api/trade/data/items`,
       {
         signal: downloadController.signal,
       },

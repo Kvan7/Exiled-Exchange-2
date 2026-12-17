@@ -1292,7 +1292,7 @@ export async function requestTradeResultList(
     await RateLimiter.waitMulti(RATE_LIMIT_RULES.SEARCH);
 
     const response = await Host.proxy(
-      `${getTradeEndpoint()}/api/trade2/search/${leagueId}`,
+      `${getTradeEndpoint()}/api/trade/search/poe2/${leagueId}`,
       {
         method: "POST",
         headers: {
@@ -1336,7 +1336,7 @@ export async function requestResults(
     await RateLimiter.waitMulti(RATE_LIMIT_RULES.FETCH);
 
     const response = await Host.proxy(
-      `${getTradeEndpoint()}/api/trade2/fetch/${resultIds.join(",")}?query=${queryId}`,
+      `${getTradeEndpoint()}/api/trade/fetch/${resultIds.join(",")}?query=${queryId}`,
     );
     adjustRateLimits(RATE_LIMIT_RULES.FETCH, response.headers);
 
