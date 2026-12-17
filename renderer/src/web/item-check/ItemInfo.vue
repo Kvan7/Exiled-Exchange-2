@@ -4,23 +4,7 @@
     style="min-width: 20rem; max-width: min(100vw - var(--game-panel), 30rem)"
   >
     <div class="bg-gray-900 px-4 py-1 text-center">{{ itemName }}</div>
-    <div class="flex items-center gap-1 bg-gray-900 py-1">
-      <button class="btn flex-1" @click="openWiki">wiki</button>
-      <button class="btn flex-1" @click="openPoedb">poedb</button>
-      <button class="btn flex-1" @click="openFilterBlade">filter</button>
-      <button v-if="showCoE" class="btn flex-1" @click="openCoE">CoE</button>
-      <i class="fa-solid fa-ellipsis-vertical text-gray-600"></i>
-      <button class="btn flex-1 whitespace-nowrap" @click="stashSearch">
-        {{ t("item.find_in_stash") }}
-      </button>
-      <button
-        v-if="showPrice"
-        class="btn flex-1 whitespace-nowrap"
-        @click="findByPrice"
-      >
-        <i class="fas fa-dollar text-xs" />
-      </button>
-    </div>
+    <ItemCheckLinks :item="item" :native="true" />
     <div
       v-if="weaponDPS"
       class="mx-auto my-2 grid gap-x-4"
@@ -40,41 +24,13 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { ParsedItem } from "@/parser";
-import { itemIsModifiable } from "@/parser";
-import * as actions from "./hotkeyable-actions";
+import ItemCheckLinks from "./ItemCheckLinks.vue";
 
 const props = defineProps<{
   item: ParsedItem;
 }>();
 
 const { t } = useI18n();
-
-function stashSearch() {
-  actions.findSimilarItems(props.item);
-}
-function openWiki() {
-  actions.openWiki(props.item);
-}
-function openPoedb() {
-  actions.openPoedb(props.item);
-}
-function openCoE() {
-  actions.openCoE(props.item);
-}
-function openFilterBlade() {
-  actions.openFilterBlade(props.item);
-}
-
-function findByPrice() {
-  actions.findSamePricedItems(props.item);
-}
-
-const showCoE = computed(() => {
-  const { item } = props;
-  return item.info.craftable && itemIsModifiable(item);
-});
-
-const showPrice = computed(() => props.item.note);
 
 const weaponDPS = computed(() => {
   const { item } = props;

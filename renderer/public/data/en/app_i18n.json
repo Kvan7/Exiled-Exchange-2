@@ -444,7 +444,8 @@
     "show_volume": "Show Currency Exchange volume per hour:",
     "warn_advanced": "Advanced settings",
     "initial_delay": "Initial clipboard check delay",
-    "saved_augments": "Saved Augments, X to remove"
+    "saved_augments": "Saved Augments, X to remove",
+    "show_item_check_links": "Show Item Check links"
   },
   "poe2_new": {
     "beta_warning": "This is in BETA for POE2, things will not work always as expected.",
