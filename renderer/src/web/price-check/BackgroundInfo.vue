@@ -56,6 +56,6 @@ const updateInfo = computed(() => {
 const leagues = useLeagues();
 
 function openCaptcha() {
-  showBrowser(`https://${poeWebApi()}/api/trade/data/leagues`);
+  showBrowser(`https://${poeWebApi()}/api/trade2/data/leagues`);
 }
 </script>

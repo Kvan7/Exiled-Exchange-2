@@ -13,18 +13,6 @@ const PROXY_HOSTS = [
   { host: "br.pathofexile.com", official: true },
   { host: "fr.pathofexile.com", official: true },
   { host: "th.pathofexile.com", official: true },
-  // new site
-  { host: "www.pathofexile2.com", official: true },
-  { host: "pathofexile2.com", official: true },
-  { host: "ru.pathofexile2.com", official: true },
-  { host: "pathofexile2.tw", official: true },
-  { host: "poe2.kakaogames.com", official: true },
-  { host: "jp.pathofexile2.com", official: true },
-  { host: "de.pathofexile2.com", official: true },
-  { host: "es.pathofexile2.com", official: true },
-  { host: "br.pathofexile2.com", official: true },
-  { host: "fr.pathofexile2.com", official: true },
-  { host: "th.pathofexile2.com", official: true },
   { host: "poe.ninja", official: false },
   { host: "www.poeprices.info", official: false },
   // me :)
