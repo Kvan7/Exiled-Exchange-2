@@ -29,7 +29,7 @@ export default defineConfig({
   },
   themeConfig: {
     // logo: 'TODO', https://github.com/vuejs/vitepress/issues/1401
-    appVersion: "1.0.103",
+    appVersion: "1.0.104",
     github: {
       releasesUrl: "https://github.com/Kvan7/Exiled-Exchange-2/releases",
     },

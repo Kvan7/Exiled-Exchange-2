@@ -58,6 +58,7 @@ body:
       label: Version
       description: What version of EE2 are you running? You can see this in Settings -> About
       options:
+        - 1.0.104
         - 1.0.103
         - 1.0.102
         - 1.0.101

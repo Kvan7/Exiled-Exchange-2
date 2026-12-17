@@ -1,6 +1,6 @@
 {
   "name": "exiled-exchange-2",
-  "version": "1.0.103",
+  "version": "1.0.104",
   "private": true,
   "scripts": {
     "dev": "node build/script.mjs",
