@@ -1623,3 +1623,49 @@ BloodMagicHelmet.augmentSockets = {
   ],
 };
 // #endregion BloodMagicHelmet
+
+// #region Mageblood
+export const Mageblood = new TestItem(`Item Class: Belts
+Rarity: Unique
+Mageblood
+Utility Belt
+--------
+Requires: Level 55
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+20% of Flask Recovery applied Instantly
+{ Implicit Modifier — Charm }
+Has 2(1-2) Charm Slots
+--------
+{ Unique Modifier }
+Legacy of Gold(...) — Unscalable Value
+{ Unique Modifier }
+Legacy of Silver(...) — Unscalable Value
+{ Unique Modifier }
+Legacy of Quicksilver(...) — Unscalable Value
+{ Unique Modifier }
+Legacy of Jade(...) — Unscalable Value
+{ Unique Modifier }
+All Mage's Legacies have 39(25-50)% increased effect per duplicate Mage's Legacy you have
+--------
+Rivers of power coursed through their veins.
+Now, that power is yours, for good or ill.
+`);
+
+Mageblood.category = ItemCategory.Belt;
+Mageblood.rarity = ItemRarity.Unique;
+Mageblood.itemLevel = 81;
+Mageblood.requires = {
+  level: 55,
+  str: 0,
+  dex: 0,
+  int: 0,
+};
+
+Mageblood.info.refName = "Mageblood";
+Mageblood.sectionCount = 6;
+Mageblood.uniqueAffixCount = 5;
+Mageblood.rollingUniqueAffixCount = 5;
+// #endregion Mageblood
