@@ -203,8 +203,15 @@ export function createFilters(
       baseType: item.info.name,
       baseTypeTrade: t(opts, item.info),
     };
-    if (item.category && CATEGORY_TO_TRADE_ID.has(item.category)) {
-      let disabled = opts.exact;
+
+    let disabled = opts.exact;
+    if (item.info.refName === "Trarthan Cannon") {
+      filters.searchRelaxed = {
+        baseType: item.info.name,
+        baseTypeTrade: t(opts, item.info),
+        disabled,
+      };
+    } else if (item.category && CATEGORY_TO_TRADE_ID.has(item.category)) {
       if (
         item.category === ItemCategory.ClusterJewel ||
         item.category === ItemCategory.Charm ||
