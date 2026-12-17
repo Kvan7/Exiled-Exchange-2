@@ -5,7 +5,7 @@ title: Price Check
 <!-- omit in toc -->
 ## Price Check
 
-Generally the main feature people use EE2 for, this allows you to search the [Trade Site](https://www.pathofexile2.com/trade) for items similar to yours.
+Generally the main feature people use EE2 for, this allows you to search the [Trade Site](https://www.pathofexile.com/trade2) for items similar to yours.
 
 This page itself is not describing **how** to price check, and is instead attempting to describe what all the various elements of the price check UI do & how to use them.
 

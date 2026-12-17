@@ -88,38 +88,32 @@ export async function initConfig() {
   updateConfig(upgradeConfig(config));
 }
 
-export function poeWebApi(_new: boolean = true) {
+export function poeWebApi() {
   const { realm, preferredTradeSite, language } = AppConfig();
-  const domain = `pathofexile${_new ? "2" : ""}`;
-
   if (preferredTradeSite === "www") {
-    return `${_new ? "" : "www."}${domain}.com`;
+    return "www.pathofexile.com";
   }
   switch (language) {
     case "en":
-      return `${_new ? "" : "www."}${domain}.com`;
+      return "www.pathofexile.com";
     case "ru":
-      return `ru.${domain}.com`;
+      return "ru.pathofexile.com";
     case "cmn-Hant":
-      if (_new) {
-        return realm === "pc-garena" ? "pathofexile2.tw" : "pathofexile2.com";
-      } else {
-        return realm === "pc-garena" ? "pathofexile.tw" : "www.pathofexile.com";
-      }
+      return realm === "pc-garena" ? "pathofexile.tw" : "www.pathofexile.com";
     case "ko":
-      return _new ? "poe2.kakaogames.com" : "poe.kakaogames.com";
+      return "poe.kakaogames.com";
     case "ja":
-      return `jp.${domain}.com`;
+      return "jp.pathofexile.com";
     case "de":
-      return `de.${domain}.com`;
+      return "de.pathofexile.com";
     case "es":
-      return `es.${domain}.com`;
+      return "es.pathofexile.com";
     case "pt":
-      return `br.${domain}.com`;
+      return "br.pathofexile.com";
     case "fr":
-      return `fr.${domain}.com`;
+      return "fr.pathofexile.com";
     case "th":
-      return `th.${domain}.com`;
+      return "th.pathofexile.com";
   }
 }
 

@@ -76,7 +76,7 @@ async function requestTradeResultList(
     await RateLimiter.waitMulti(RATE_LIMIT_RULES.EXCHANGE);
 
     const response = await Host.proxy(
-      `${getTradeEndpoint()}/api/trade/exchange/poe2/${leagueId}`,
+      `${getTradeEndpoint()}/api/trade2/exchange/${leagueId}`,
       {
         method: "POST",
         headers: {
