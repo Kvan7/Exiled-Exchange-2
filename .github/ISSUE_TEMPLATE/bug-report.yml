@@ -58,6 +58,7 @@ body:
       label: Version
       description: What version of EE2 are you running? You can see this in Settings -> About
       options:
+        - 1.0.103
         - 1.0.102
         - 1.0.101
         - 0.16.5
@@ -66,7 +67,7 @@ body:
         - 0.16.1
         - 0.16.0
         - Change me
-      default: 7
+      default: 8
     validations:
       required: true
   - type: textarea
