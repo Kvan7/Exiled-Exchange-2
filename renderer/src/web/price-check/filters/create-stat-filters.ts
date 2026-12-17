@@ -86,11 +86,7 @@ export function createExactStatFilters(
   }
 
   if (
-    (item.rarity === ItemRarity.Magic ||
-      (item.rarity === ItemRarity.Rare &&
-        (explicitModifierCount(item).total < 5 ||
-          item.category === ItemCategory.Tablet ||
-          item.category === ItemCategory.Jewel))) &&
+    (item.rarity === ItemRarity.Magic || item.rarity === ItemRarity.Rare) &&
     item.category !== ItemCategory.ClusterJewel &&
     item.category !== ItemCategory.Map &&
     item.category !== ItemCategory.HeistContract &&
@@ -154,6 +150,11 @@ export function createExactStatFilters(
         (source) =>
           source.modifier.info.tier != null && source.modifier.info.tier <= 2,
       );
+    } else if (
+      filter.tag === FilterTag.Desecrated ||
+      filter.tag === FilterTag.Crafted
+    ) {
+      filter.disabled = true;
     } else if (filter.tag !== FilterTag.Property) {
       filter.disabled = false;
     }

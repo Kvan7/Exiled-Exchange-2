@@ -335,7 +335,7 @@ export function createFilters(
   ) {
     filters.rarity = {
       value: "magic",
-      disabled: true,
+      disabled: false,
     };
   } else if (
     item.rarity === ItemRarity.Normal &&
