@@ -79,7 +79,7 @@ export interface ItemFilters {
   };
   veiled?: {
     statRefs: string[];
-    veiledCount: number;
+    value: number;
     disabled: boolean;
   };
   awardedAscendancyPoints?: FilterNumeric;
@@ -152,6 +152,7 @@ export interface StatFilter {
     emptyModifierInfo?: Record<ItemHasEmptyModifier, number>;
   };
   editorAdded?: BaseType;
+  not?: true;
 }
 
 export const _INTERNAL_TRADE_IDS = [
@@ -230,4 +231,5 @@ export enum FilterTag {
   Desecrated = "desecrated",
   Skill = "skill",
   Mutated = "mutated",
+  Not = "not",
 }

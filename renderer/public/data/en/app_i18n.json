@@ -175,7 +175,10 @@
     "weapon_flail": "Flail",
     "armour_buckler": "Buckler",
     "map_tablet": "Tablet",
-    "weapon_talisman": "Talisman"
+    "weapon_talisman": "Talisman",
+    "armour_towershield": "Tower Shield",
+    "armour_crestshield": "Crest Shield",
+    "armour_targe": "Targe"
   },
   "filters": {
     "selected_some": "{0} of {1}, stats",
@@ -204,6 +207,7 @@
     "hide_for_map": "Most map modifiers have no value",
     "hide_revives": "Select only if not 0 and don't want to exalt it?",
     "hide_total_all_res": "Only adds small value compared to total res, unless high roll",
+    "hide_not_cannon": "This is not a Trarthan Cannon",
     "tag_implicit": "implicit",
     "tag_fractured": "fractured",
     "tag_crafted": "crafted",
@@ -230,6 +234,7 @@
     "tag_desecrated": "Desecrated",
     "tag_skill": "Skill",
     "tag_mutated": "Mutated",
+    "tag_not": "Not",
     "fill_rune_iron": "Fill Runes(Iron)",
     "grade": "Grade {0}",
     "hybrid_note": "Tier may be incorrect due to the potential for a hybrid mod"
@@ -444,7 +449,8 @@
     "show_volume": "Show Currency Exchange volume per hour:",
     "warn_advanced": "Advanced settings",
     "initial_delay": "Initial clipboard check delay",
-    "saved_augments": "Saved Augments, X to remove"
+    "saved_augments": "Saved Augments, X to remove",
+    "show_item_check_links": "Show Item Check links"
   },
   "poe2_new": {
     "beta_warning": "This is in BETA for POE2, things will not work always as expected.",

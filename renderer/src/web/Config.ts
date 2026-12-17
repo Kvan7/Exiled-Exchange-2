@@ -88,32 +88,38 @@ export async function initConfig() {
   updateConfig(upgradeConfig(config));
 }
 
-export function poeWebApi() {
+export function poeWebApi(_new: boolean = true) {
   const { realm, preferredTradeSite, language } = AppConfig();
+  const domain = `pathofexile${_new ? "2" : ""}`;
+
   if (preferredTradeSite === "www") {
-    return "www.pathofexile.com";
+    return `${_new ? "" : "www."}${domain}.com`;
   }
   switch (language) {
     case "en":
-      return "www.pathofexile.com";
+      return `${_new ? "" : "www."}${domain}.com`;
     case "ru":
-      return "ru.pathofexile.com";
+      return `ru.${domain}.com`;
     case "cmn-Hant":
-      return realm === "pc-garena" ? "pathofexile.tw" : "www.pathofexile.com";
+      if (_new) {
+        return realm === "pc-garena" ? "pathofexile2.tw" : "pathofexile2.com";
+      } else {
+        return realm === "pc-garena" ? "pathofexile.tw" : "www.pathofexile.com";
+      }
     case "ko":
-      return "poe.kakaogames.com";
+      return _new ? "poe2.kakaogames.com" : "poe.kakaogames.com";
     case "ja":
-      return "jp.pathofexile.com";
+      return `jp.${domain}.com`;
     case "de":
-      return "de.pathofexile.com";
+      return `de.${domain}.com`;
     case "es":
-      return "es.pathofexile.com";
+      return `es.${domain}.com`;
     case "pt":
-      return "br.pathofexile.com";
+      return `br.${domain}.com`;
     case "fr":
-      return "fr.pathofexile.com";
+      return `fr.${domain}.com`;
     case "th":
-      return "th.pathofexile.com";
+      return `th.${domain}.com`;
   }
 }
 
@@ -160,7 +166,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 36,
+  configVersion: 37,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -701,6 +707,17 @@ function upgradeConfig(_config: Config): Config {
 
     config.configVersion = 36;
   }
+
+  if (config.configVersion < 37) {
+    // NOTE: v0.16.8? || poe1.0.0 (pre-release)
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "price-check",
+    ) as widget.PriceCheckWidget;
+    itemCheck.showItemCheck = true;
+
+    config.configVersion = 37;
+  }
+
   /* eslint-enable */
 
   return config as unknown as Config;

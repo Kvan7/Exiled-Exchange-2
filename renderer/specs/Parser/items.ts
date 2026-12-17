@@ -657,7 +657,7 @@ WandRareItem.note = "~b/o 5 exalted";
 // #endregion WandRareItem
 
 // #region NormalShield
-export const NormalShield = new TestItem(`Item Class: Shields
+export const NormalShield = new TestItem(`Item Class: Targes
 Rarity: Normal
 Polished Targe
 --------
@@ -673,7 +673,7 @@ Grants Skill: Raise Shield
 --------
 Note: ~b/o 1 aug
 `);
-NormalShield.category = ItemCategory.Shield;
+NormalShield.category = ItemCategory.Targe;
 NormalShield.rarity = ItemRarity.Normal;
 NormalShield.itemLevel = 82;
 NormalShield.armourAR = 71;
@@ -780,25 +780,30 @@ TwoLineOneImplicitItem.note = "~b/o 1 exalted";
 // #region Map
 export const RareMap = new TestItem(`Item Class: Waystones
 Rarity: Rare
-Desolate Route
+Twisted Vector
 Waystone (Tier 14)
 --------
+Monster Level: 78
 Revives Available: 2 (augmented)
-Pack Size: +34% (augmented)
-Rare Monsters: +28% (augmented)
-Waystone Drop Chance: +75% (augmented)
+Item Rarity: +52% (augmented)
+Pack Size: +9% (augmented)
+Monster Rarity: +23% (augmented)
+Waystone Drop Chance: +95% (augmented)
 --------
-Item Level: 80
+Item Level: 82
 --------
-{ Prefix Modifier "Shocking" (Tier: 1) }
-Area has patches of Shocked Ground — Unscalable Value
-{ Prefix Modifier "Painful" (Tier: 1) }
-28(26-30)% increased Monster Damage
-{ Suffix Modifier "of Splitting" (Tier: 2) }
-Monsters fire 2 additional Projectiles
-{ Suffix Modifier "of Destruction" (Tier: 1) }
-Monsters have 293(260-300)% increased Critical Hit Chance
-+26(26-30)% to Monster Critical Damage Bonus
+{ Prefix Modifier "Tough" (Tier: 1) }
+20(20-25)% more Monster Life
+{ Prefix Modifier "Fleeting" (Tier: 1) }
+Monsters have 10(10-15)% increased Attack, Cast and Movement Speed
+{ Prefix Modifier "Profane" (Tier: 1) }
+Monsters deal 17(15-19)% of Damage as Extra Chaos
+{ Suffix Modifier "of the Prism" (Tier: 1) }
++31(30-34)% Monster Elemental Resistances
+{ Suffix Modifier "of Erosion" (Tier: 1) }
+Players are periodically Cursed with Elemental Weakness — Unscalable Value
+{ Suffix Modifier "of Hexwarding" (Tier: 1) }
+40(50-40)% less effect of Curses on Monsters
 --------
 Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.
 `);
@@ -809,9 +814,10 @@ RareMap.info = {
   map: { tier: RareMap.mapTier },
 } as unknown as ParsedItem["info"];
 RareMap.mapRevives = 2;
-RareMap.mapPackSize = 34;
-RareMap.mapRareMonsters = 28;
-RareMap.mapDropChance = 75;
+RareMap.mapItemRarity = 52;
+RareMap.mapPackSize = 9;
+RareMap.mapMonsterRarity = 23;
+RareMap.mapDropChance = 95;
 RareMap.sectionCount = 5;
 // #endregion RareMap
 
@@ -821,6 +827,7 @@ Rarity: Rare
 Blasted Control
 Waystone (Tier 16)
 --------
+Monster Level: 80
 Revives Available: 0 (augmented)
 Pack Size: +20% (augmented)
 Magic Monsters: +30% (augmented)
@@ -867,6 +874,61 @@ RareMapFakeAllProps.mapMonsterRarity = 32;
 RareMapFakeAllProps.mapEffectiveness = 45;
 RareMapFakeAllProps.sectionCount = 6;
 // #endregion RareMapFakeAllProps
+
+// #region Map8Mod
+export const Map8Mod = new TestItem(`Item Class: Waystones
+Rarity: Rare
+Tranquil Progression
+Waystone (Tier 15)
+--------
+Monster Level: 79
+Revives Available: 0 (augmented)
+Item Rarity: +12% (augmented)
+Pack Size: +29% (augmented)
+Monster Rarity: +19% (augmented)
+Monster Effectiveness: +26% (augmented)
+Waystone Drop Chance: +100% (augmented)
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Puncturing" (Tier: 1) }
+Monsters have 18(15-20)% chance to inflict Bleeding on Hit
+{ Prefix Modifier "Venomous" (Tier: 1) }
+Monsters have 30(27-33)% chance to Poison on Hit
+{ Prefix Modifier "Destructive" (Tier: 1) }
+Monsters have 232(200-240)% increased Critical Hit Chance
+Monsters have +24(21-25)% Critical Damage Bonus
+{ Prefix Modifier "Shattering" (Tier: 1) }
+Monsters Break Armour equal to 29(25-30)% of Physical Damage dealt
+{ Suffix Modifier "of Shocking" (Tier: 1) }
+Area has patches of Shocked Ground — Unscalable Value
+{ Suffix Modifier "of Fatigue" (Tier: 1) }
+Players have 27(30-25)% less Cooldown Recovery Rate
+{ Suffix Modifier "of Evasion" (Tier: 1) }
+Monsters are Evasive
+{ Suffix Modifier "of the Unwavering" (Tier: 1) }
+Monsters have 76(70-79)% increased Ailment Threshold
+Monsters have 69(60-69)% increased Stun Threshold
+--------
+Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.
+--------
+Corrupted
+`);
+Map8Mod.category = ItemCategory.Map;
+Map8Mod.rarity = ItemRarity.Rare;
+Map8Mod.mapTier = 15;
+Map8Mod.isCorrupted = {};
+Map8Mod.info = {
+  map: { tier: Map8Mod.mapTier },
+} as unknown as ParsedItem["info"];
+Map8Mod.mapRevives = 0;
+Map8Mod.mapItemRarity = 12;
+Map8Mod.mapPackSize = 29;
+Map8Mod.mapMonsterRarity = 19;
+Map8Mod.mapDropChance = 100;
+Map8Mod.mapEffectiveness = 26;
+Map8Mod.sectionCount = 6;
+// #endregion Map8Mod
 
 // #region FracturedItem
 export const FracturedItem = new TestItem(`Item Class: Bows
@@ -1420,6 +1482,45 @@ BowThreeAugments.augmentSockets = {
 };
 
 // #endregion BowThreeAugments
+
+// #region HeartOfTheWell
+export const HeartOfTheWell = new TestItem(`Item Class: Jewels
+Rarity: Unique
+Heart of the Well
+Diamond
+--------
+Limited to: 1
+--------
+Item Level: 73
+--------
+{ Prefix Modifier "Veiled" }
+Desecrated Prefix
+{ Prefix Modifier "Veiled" }
+Desecrated Prefix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
+--------
+Countless souls scream in agonising harmony,
+forever sinking under the weight of the newly dead.
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.
+`);
+
+HeartOfTheWell.category = ItemCategory.Jewel;
+HeartOfTheWell.rarity = ItemRarity.Unique;
+HeartOfTheWell.itemLevel = 73;
+
+HeartOfTheWell.info.refName = "Heart of the Well";
+HeartOfTheWell.sectionCount = 6;
+HeartOfTheWell.prefixCount = 2;
+HeartOfTheWell.suffixCount = 3;
+HeartOfTheWell.isVeiled = true;
+
+// #endregion HeartOfTheWell
 
 // #region HighCritWeapon
 export const HighCritWeapon = new TestItem(`Item Class: Talismans

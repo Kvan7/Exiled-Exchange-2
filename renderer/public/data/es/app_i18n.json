@@ -169,7 +169,10 @@
     "weapon_flail": "Mangual",
     "armour_buckler": "Broquel",
     "weapon_talisman": "Talismán",
-    "map_tablet": "Tableta"
+    "map_tablet": "Tableta",
+    "armour_towershield": "Escudo",
+    "armour_crestshield": "Escudo",
+    "armour_targe": "Escudo"
   },
   "filters": {
     "selected_some": "{0} de {1}, estadísticas",

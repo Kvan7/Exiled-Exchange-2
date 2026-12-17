@@ -89,6 +89,7 @@ export default {
   FRACTURED_ITEM: 'Расколотый предмет',
   SANCTIFIED: 'Освящено',
   HYPHEN: '-',
+  WAYSTONE_MONSTER_LEVEL: 'Уровень монстров: ',
   WAYSTONE_REVIVES: 'Доступно возрождений: ',
   WAYSTONE_PACK_SIZE: 'Размер групп монстров: ',
   WAYSTONE_MAGIC_MONSTERS: 'Волшебные монстры: ',

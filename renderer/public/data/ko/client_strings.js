@@ -89,6 +89,7 @@ export default {
   FRACTURED_ITEM: '분열된 아이템',
   SANCTIFIED: '축성',
   HYPHEN: '-',
+  WAYSTONE_MONSTER_LEVEL: '몬스터 레벨: ',
   WAYSTONE_REVIVES: '부활 횟수: ',
   WAYSTONE_PACK_SIZE: '무리 규모: ',
   WAYSTONE_MAGIC_MONSTERS: '마법 몬스터: ',

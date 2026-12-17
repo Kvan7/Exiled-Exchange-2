@@ -58,10 +58,9 @@ export const CATEGORY_TO_TRADE_ID = new Map([
   [ItemCategory.Ring, "accessory.ring"],
   [ItemCategory.RuneDagger, "weapon.runedagger"],
   [ItemCategory.Sceptre, "weapon.sceptre"],
-  [ItemCategory.Shield, "armour.shield"],
-  [ItemCategory.TowerShield, "armour.shield"],
-  [ItemCategory.Targe, "armour.shield"],
-  [ItemCategory.CrestShield, "armour.shield"],
+  [ItemCategory.TowerShield, "armour.towershield"],
+  [ItemCategory.Targe, "armour.targe"],
+  [ItemCategory.CrestShield, "armour.crestshield"],
   [ItemCategory.Staff, "weapon.staff"],
   [ItemCategory.Trap, "weapon.trap"],
   [ItemCategory.TwoHandedAxe, "weapon.twoaxe"],
@@ -269,25 +268,27 @@ interface FilterRange {
   max?: number;
 }
 
+interface TradeStatFilterGroup {
+  type: "and" | "if" | "count" | "not";
+  value?: FilterRange;
+  filters: Array<{
+    id: string;
+    value?: {
+      min?: number;
+      max?: number;
+      option?: number | string;
+    };
+    disabled?: boolean;
+  }>;
+  disabled?: boolean;
+}
+
 interface TradeRequest {
   query: {
     status: { option: "available" | "securable" | "online" | "any" };
     name?: string | { discriminator: string; option: string };
     type?: string | { discriminator: string; option: string };
-    stats: Array<{
-      type: "and" | "if" | "count" | "not";
-      value?: FilterRange;
-      filters: Array<{
-        id: string;
-        value?: {
-          min?: number;
-          max?: number;
-          option?: number | string;
-        };
-        disabled?: boolean;
-      }>;
-      disabled?: boolean;
-    }>;
+    stats: TradeStatFilterGroup[];
     filters: {
       type_filters?: {
         filters: {
@@ -1214,7 +1215,21 @@ export function createTradeRequest(
   // }
 
   const qAnd = query.stats[0];
+  let qNot: TradeStatFilterGroup | null = null;
   for (const stat of stats) {
+    if (stat.not) {
+      if (!qNot) {
+        qNot = {
+          type: "not",
+          disabled: false,
+          filters: [],
+        };
+        query.stats.push(qNot);
+      }
+      qNot.filters.push(tradeIdToQuery(stat.tradeId[0], stat));
+      continue;
+    }
+
     if (stat.statRef === "Only affects Passives in # Ring") {
       const metaSource = stat.roll!;
       const metamorphosisCount = metaSource.bounds!.max;
@@ -1249,27 +1264,27 @@ export function createTradeRequest(
 
   if (filters.veiled && !filters.veiled.disabled) {
     propSet(query.filters, "misc_filters.filters.veiled.option", String(true));
-    const veiledCount = filters.veiled.veiledCount;
-
-    // HACK: add pseudo stat for veiled count(dont want on my ui though)
-    qAnd.filters.push(
-      tradeIdToQuery("pseudo.pseudo_number_of_unrevealed_mods", {
-        tradeId: ["pseudo.pseudo_number_of_unrevealed_mods"],
-        statRef: "# Unrevealed Modifiers",
-        text: "Unrevealed Modifiers",
-        tag: FilterTag.Pseudo,
-        sources: [],
-        roll: {
-          value: veiledCount,
-          min: veiledCount,
-          max: undefined,
-          default: { min: veiledCount, max: veiledCount },
-          dp: false,
-          isNegated: false,
-        },
-        disabled: false,
-      }),
-    );
+    const veiledCount = filters.veiled.value;
+    if (veiledCount > 0) {
+      qAnd.filters.push(
+        tradeIdToQuery("pseudo.pseudo_number_of_unrevealed_mods", {
+          tradeId: ["pseudo.pseudo_number_of_unrevealed_mods"],
+          statRef: "# Unrevealed Modifiers",
+          text: "Unrevealed Modifiers",
+          tag: FilterTag.Pseudo,
+          sources: [],
+          roll: {
+            value: veiledCount,
+            min: veiledCount,
+            max: undefined,
+            default: { min: veiledCount, max: veiledCount },
+            dp: false,
+            isNegated: false,
+          },
+          disabled: false,
+        }),
+      );
+    }
   }
 
   return body;
@@ -1292,7 +1307,7 @@ export async function requestTradeResultList(
     await RateLimiter.waitMulti(RATE_LIMIT_RULES.SEARCH);
 
     const response = await Host.proxy(
-      `${getTradeEndpoint()}/api/trade2/search/${leagueId}`,
+      `${getTradeEndpoint()}/api/trade/search/poe2/${leagueId}`,
       {
         method: "POST",
         headers: {
@@ -1336,7 +1351,7 @@ export async function requestResults(
     await RateLimiter.waitMulti(RATE_LIMIT_RULES.FETCH);
 
     const response = await Host.proxy(
-      `${getTradeEndpoint()}/api/trade2/fetch/${resultIds.join(",")}?query=${queryId}`,
+      `${getTradeEndpoint()}/api/trade/fetch/${resultIds.join(",")}?query=${queryId}`,
     );
     adjustRateLimits(RATE_LIMIT_RULES.FETCH, response.headers);
 

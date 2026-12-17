@@ -203,8 +203,15 @@ export function createFilters(
       baseType: item.info.name,
       baseTypeTrade: t(opts, item.info),
     };
-    if (item.category && CATEGORY_TO_TRADE_ID.has(item.category)) {
-      let disabled = opts.exact;
+
+    let disabled = opts.exact;
+    if (item.info.refName === "Trarthan Cannon") {
+      filters.searchRelaxed = {
+        baseType: item.info.name,
+        baseTypeTrade: t(opts, item.info),
+        disabled,
+      };
+    } else if (item.category && CATEGORY_TO_TRADE_ID.has(item.category)) {
       if (
         item.category === ItemCategory.ClusterJewel ||
         item.category === ItemCategory.Charm ||
@@ -335,7 +342,7 @@ export function createFilters(
   ) {
     filters.rarity = {
       value: "magic",
-      disabled: true,
+      disabled: false,
     };
   } else if (
     item.rarity === ItemRarity.Normal &&
@@ -464,9 +471,8 @@ export function createFilters(
       statRefs: item.statsByType
         .filter((calc) => calc.type === ModifierType.Veiled)
         .map((calc) => calc.stat.ref),
-      veiledCount: item.newMods.filter(
-        (m) => m.info.type === ModifierType.Veiled,
-      ).length,
+      value: item.newMods.filter((m) => m.info.type === ModifierType.Veiled)
+        .length,
       disabled: item.rarity !== ItemRarity.Unique,
     };
 

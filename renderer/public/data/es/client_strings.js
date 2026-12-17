@@ -89,6 +89,7 @@ export default {
   FRACTURED_ITEM: 'Objeto fracturado',
   SANCTIFIED: 'Santificado',
   HYPHEN: '-',
+  WAYSTONE_MONSTER_LEVEL: 'Nivel de los monstruos: ',
   WAYSTONE_REVIVES: 'Resurrecciones disponibles: ',
   WAYSTONE_PACK_SIZE: 'Tamaño de los grupos de monstruos: ',
   WAYSTONE_MAGIC_MONSTERS: 'Monstruos mágicos: ',

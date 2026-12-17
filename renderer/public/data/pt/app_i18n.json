@@ -165,7 +165,10 @@
     "weapon_spear": "Lança",
     "weapon_flail": "Mangual",
     "armour_buckler": "Broquel",
-    "weapon_talisman": "Talismã"
+    "weapon_talisman": "Talismã",
+    "armour_towershield": "Escudo",
+    "armour_crestshield": "Escudo",
+    "armour_targe": "Escudo"
   },
   "filters": {
     "selected_some": "{0} de {1}, estatísticas",

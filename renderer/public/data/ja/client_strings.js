@@ -89,6 +89,7 @@ export default {
   FRACTURED_ITEM: 'フラクチャーアイテム',
   SANCTIFIED: '聖別化',
   HYPHEN: '-',
+  WAYSTONE_MONSTER_LEVEL: 'モンスターレベル: ',
   WAYSTONE_REVIVES: '復活が利用可能: ',
   WAYSTONE_PACK_SIZE: 'パックサイズ: ',
   WAYSTONE_MAGIC_MONSTERS: 'マジックモンスター: ',

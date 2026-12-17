@@ -4,7 +4,7 @@ import {
   ItemRarity,
   ParsedItem,
 } from "@/parser";
-import { EXPLICIT_MOD_TYPES, ModifierType } from "@/parser/modifiers";
+import { EXPLICIT_MOD_TYPES } from "@/parser/modifiers";
 
 export function maxUsefulItemLevel(category: ItemCategory | undefined) {
   const itemLevelCaps: Partial<Record<ItemCategory, number>> = {
@@ -24,7 +24,6 @@ export function maxUsefulItemLevel(category: ItemCategory | undefined) {
 export function likelyFinishedItem(item: ParsedItem) {
   return (
     item.rarity === ItemRarity.Unique ||
-    item.statsByType.some((calc) => calc.type === ModifierType.Crafted) ||
     (item.quality === 20 && !item.qualityType) || // quality > 20 can be used for selling bases, quality < 20 drops sometimes
     !itemIsModifiable(item)
   );

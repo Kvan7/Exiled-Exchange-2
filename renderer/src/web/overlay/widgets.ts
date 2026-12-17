@@ -61,6 +61,7 @@ export interface PriceCheckWidget extends Widget {
   savedAugments: {
     [key: string]: Array<string | null>;
   };
+  showItemCheck: boolean;
 }
 
 export interface StopwatchWidget extends Widget {

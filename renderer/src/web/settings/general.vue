@@ -19,7 +19,7 @@
       <div class="mb-1 flex-1">{{ t(":preferred_trade_site") }}</div>
       <select v-model="preferredTradeSite" class="w-24 rounded bg-gray-700 p-1">
         <option value="default">{{ tradeUrl }}</option>
-        <option value="www">www.pathofexile.com</option>
+        <option value="www">www.pathofexile2.com</option>
       </select>
     </div>
     <div class="mb-4" v-if="language === 'cmn-Hant'">
@@ -201,27 +201,27 @@ export default defineComponent({
       tradeUrl: computed(() => {
         switch (props.config.language) {
           case "en":
-            return "www.pathofexile.com";
+            return "www.pathofexile2.com";
           case "ru":
-            return "ru.pathofexile.com";
+            return "ru.pathofexile2.com";
           case "cmn-Hant":
             return props.config.realm === "pc-garena"
-              ? "pathofexile.tw"
-              : "www.pathofexile.com";
+              ? "pathofexile2.tw"
+              : "www.pathofexile2.com";
           case "ko":
-            return "poe.kakaogames.com";
+            return "poe2.kakaogames.com";
           case "ja":
-            return "jp.pathofexile.com";
+            return "jp.pathofexile2.com";
           case "de":
-            return "de.pathofexile.com";
+            return "de.pathofexile2.com";
           case "es":
-            return "es.pathofexile.com";
+            return "es.pathofexile2.com";
           case "pt":
-            return "br.pathofexile.com";
+            return "br.pathofexile2.com";
           case "fr":
-            return "fr.pathofexile.com";
+            return "fr.pathofexile2.com";
           case "th":
-            return "th.pathofexile.com";
+            return "th.pathofexile2.com";
         }
       }),
       preferredTradeSite: computed<typeof props.config.preferredTradeSite>({
