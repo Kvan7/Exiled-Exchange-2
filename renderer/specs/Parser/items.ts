@@ -1421,6 +1421,45 @@ BowThreeAugments.augmentSockets = {
 
 // #endregion BowThreeAugments
 
+// #region HeartOfTheWell
+export const HeartOfTheWell = new TestItem(`Item Class: Jewels
+Rarity: Unique
+Heart of the Well
+Diamond
+--------
+Limited to: 1
+--------
+Item Level: 73
+--------
+{ Prefix Modifier "Veiled" }
+Desecrated Prefix
+{ Prefix Modifier "Veiled" }
+Desecrated Prefix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
+--------
+Countless souls scream in agonising harmony,
+forever sinking under the weight of the newly dead.
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.
+`);
+
+HeartOfTheWell.category = ItemCategory.Jewel;
+HeartOfTheWell.rarity = ItemRarity.Unique;
+HeartOfTheWell.itemLevel = 73;
+
+HeartOfTheWell.info.refName = "Heart of the Well";
+HeartOfTheWell.sectionCount = 6;
+HeartOfTheWell.prefixCount = 2;
+HeartOfTheWell.suffixCount = 3;
+HeartOfTheWell.isVeiled = true;
+
+// #endregion HeartOfTheWell
+
 // #region HighCritWeapon
 export const HighCritWeapon = new TestItem(`Item Class: Talismans
 Rarity: Magic

@@ -11,6 +11,7 @@ import {
 } from "@/web/price-check/trade/pathofexile-trade";
 import { createTestCreateOptions } from "@specs/helper";
 import { setupTests } from "@specs/vitest.setup";
+import { HeartOfTheWell } from "@specs/Parser/items";
 
 function getFetchResult(idPrefix: string) {
   const filePath = path.resolve(__dirname, "../../../docs/fetchResponses.json");
@@ -66,30 +67,8 @@ describe("pathofexile-trade tooltip parsing", () => {
   });
 });
 
+// FIXME: dont do integration here. change to creating item & passing in
 describe("unrevealed mods count", () => {
-  const HEART_OF_THE_WELL = `Item Class: Jewels
-Rarity: Unique
-Heart of the Well
-Diamond
---------
-Limited to: 1
---------
-Item Level: 73
---------
-{ Prefix Modifier "Veiled" }
-Desecrated Prefix
-{ Prefix Modifier "Veiled" }
-Desecrated Prefix
-{ Suffix Modifier "Veiled" }
-Desecrated Suffix
-{ Suffix Modifier "Veiled" }
-Desecrated Suffix
---------
-Countless souls scream in agonising harmony,
-forever sinking under the weight of the newly dead.
---------
-Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.`;
-
   function unrevealedFilter(body: ReturnType<typeof createTradeRequest>) {
     return body.query.stats[0].filters.find(
       (f) => f.id === "pseudo.pseudo_number_of_unrevealed_mods",
@@ -102,9 +81,9 @@ Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to r
   });
 
   it("uses the count shown in the filter", () => {
-    const item = parseClipboard(HEART_OF_THE_WELL)._unsafeUnwrap();
+    const item = parseClipboard(HeartOfTheWell.rawText)._unsafeUnwrap();
     const filters = createFilters(item, createTestCreateOptions());
-    expect(filters.veiled?.value).toBe(4);
+    expect(filters.veiled?.value).toBe(5);
     expect(filters.veiled?.disabled).toBe(false);
 
     filters.veiled!.value = 2;
@@ -116,7 +95,7 @@ Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to r
   });
 
   it("drops the count when it is 0", () => {
-    const item = parseClipboard(HEART_OF_THE_WELL)._unsafeUnwrap();
+    const item = parseClipboard(HeartOfTheWell.rawText)._unsafeUnwrap();
     const filters = createFilters(item, createTestCreateOptions());
 
     filters.veiled!.value = 0;
