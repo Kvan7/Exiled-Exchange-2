@@ -175,7 +175,10 @@
     "weapon_flail": "Flail",
     "armour_buckler": "Buckler",
     "map_tablet": "Tablet",
-    "weapon_talisman": "Talisman"
+    "weapon_talisman": "Talisman",
+    "armour_towershield": "Tower Shield",
+    "armour_crestshield": "Crest Shield",
+    "armour_targe": "Targe"
   },
   "filters": {
     "selected_some": "{0} of {1}, stats",

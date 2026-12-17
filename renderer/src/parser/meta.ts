@@ -7,7 +7,6 @@ export enum ItemCategory {
   BodyArmour = "Body Armour",
   Gloves = "Gloves",
   Boots = "Boots",
-  Shield = "Shield",
   Amulet = "Amulet",
   Belt = "Belt",
   Ring = "Ring",
@@ -66,9 +65,9 @@ export enum ItemCategory {
   Augment = "Augment",
   Wombgift = "BrequelFruit",
   Trap = "TrapTool",
-  TowerShield = "Tower Shield",
+  TowerShield = "Shield",
   Targe = "Targe",
-  CrestShield = "Crest Shield",
+  CrestShield = "CrestShield",
   AssassinCoin = "AssassinCoin",
 }
 
@@ -117,7 +116,6 @@ export const ARMOUR = new Set([
   ItemCategory.Boots,
   ItemCategory.Gloves,
   ItemCategory.Helmet,
-  ItemCategory.Shield,
   ItemCategory.Focus,
   ItemCategory.Buckler,
   ItemCategory.TowerShield,
@@ -142,9 +140,11 @@ export const GRANTS_REAL_SKILL = new Set([
 export const GRANTS_SKILL = new Set([
   ...GRANTS_REAL_SKILL,
   ItemCategory.Spear,
-  ItemCategory.Shield,
   ItemCategory.Buckler,
   ItemCategory.Trap,
+  ItemCategory.Targe,
+  ItemCategory.TowerShield,
+  ItemCategory.CrestShield,
 ]);
 
 export const GEM = new Set([
@@ -155,7 +155,6 @@ export const GEM = new Set([
 ]);
 
 export const SHIELD = new Set([
-  ItemCategory.Shield,
   ItemCategory.Focus,
   ItemCategory.Buckler,
   ItemCategory.TowerShield,

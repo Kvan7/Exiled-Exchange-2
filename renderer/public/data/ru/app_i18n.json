@@ -173,7 +173,10 @@
     "weapon_spear": "Копьё",
     "weapon_flail": "Кистень",
     "armour_buckler": "Баклер",
-    "weapon_talisman": "Талисман"
+    "weapon_talisman": "Талисман",
+    "armour_towershield": "Щит",
+    "armour_crestshield": "Щит",
+    "armour_targe": "Щит"
   },
   "filters": {
     "selected_some": "Св-ва: {0} из {1}",

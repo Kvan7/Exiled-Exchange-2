@@ -2055,7 +2055,6 @@ export function getMaxSockets(item: ParsedItem) {
     case ItemCategory.Trap:
       return 2;
     case ItemCategory.Helmet:
-    case ItemCategory.Shield:
     case ItemCategory.Gloves:
     case ItemCategory.Boots:
     case ItemCategory.OneHandedAxe:
@@ -2086,7 +2085,6 @@ export function isArmourOrWeaponOrCaster(
     case ItemCategory.Boots:
     case ItemCategory.Gloves:
     case ItemCategory.Helmet:
-    case ItemCategory.Shield:
     case ItemCategory.Focus:
     case ItemCategory.Buckler:
     case ItemCategory.TowerShield:

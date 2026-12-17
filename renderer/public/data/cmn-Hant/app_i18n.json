@@ -171,7 +171,10 @@
     "armour_buckler": "輕盾",
     "weapon_talisman": "魔符",
     "map_tablet": "碑牌",
-    "armour_focus": "法器2"
+    "armour_focus": "法器2",
+    "armour_towershield": "盾牌",
+    "armour_crestshield": "盾牌",
+    "armour_targe": "盾牌"
   },
   "filters": {
     "selected_some": "已選擇：{0}/{1}，屬性",

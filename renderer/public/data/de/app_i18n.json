@@ -171,7 +171,10 @@
     "armour_buckler": "Faustschild",
     "accessory_ring": "Ring",
     "map_tablet": "Kartentafel",
-    "weapon_talisman": "Talisman"
+    "weapon_talisman": "Talisman",
+    "armour_towershield": "Schild",
+    "armour_crestshield": "Schild",
+    "armour_targe": "Schild"
   },
   "filters": {
     "selected_some": "{0} von {1}, Werte",

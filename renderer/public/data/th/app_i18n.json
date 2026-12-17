@@ -154,7 +154,10 @@
     "weapon_flail": "ตะบอง",
     "armour_buckler": "โล่เล็ก",
     "map_tablet": "แท็บเล็ต",
-    "weapon_talisman": "เครื่องรางศักดิ์สิทธิ์"
+    "weapon_talisman": "เครื่องรางศักดิ์สิทธิ์",
+    "armour_towershield": "โล่",
+    "armour_crestshield": "โล่",
+    "armour_targe": "โล่"
   },
   "filters": {
     "selected_some": "{0} จาก {1}, คลัง",
