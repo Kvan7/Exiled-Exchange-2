@@ -89,6 +89,7 @@ export default {
   FRACTURED_ITEM: 'ไอเทมแตกร้าว',
   SANCTIFIED: 'พิสุทธิ์',
   HYPHEN: '-',
+  WAYSTONE_MONSTER_LEVEL: 'มอนสเตอร์เลเวล: ',
   WAYSTONE_REVIVES: 'จำนวนสิทธิ์คืนชีพ: ',
   WAYSTONE_PACK_SIZE: 'ขนาดกองมอนสเตอร์: ',
   WAYSTONE_MAGIC_MONSTERS: 'มอนสเตอร์เมจิก: ',

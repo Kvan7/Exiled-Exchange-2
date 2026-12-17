@@ -392,7 +392,7 @@ function parseMap(section: string[], item: ParsedItem) {
 function parseWaystone(section: string[], item: ParsedItem) {
   performance.mark("parseWaystone");
 
-  if (section[0].startsWith(_$.WAYSTONE_REVIVES) && item.info.map?.tier) {
+  if (section[0].startsWith(_$.WAYSTONE_MONSTER_LEVEL) && item.info.map?.tier) {
     // we are a map now
     item.mapTier = item.info.map.tier;
 

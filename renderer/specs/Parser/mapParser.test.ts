@@ -44,6 +44,7 @@ describe("parseMap", () => {
       expect(parsedItem.mapDropChance).toBe(testItem.mapDropChance);
       expect(parsedItem.mapMagicMonsters).toBe(testItem.mapMagicMonsters);
       expect(parsedItem.mapRareMonsters).toBe(testItem.mapRareMonsters);
+      expect(parsedItem.mapMonsterRarity).toBe(testItem.mapMonsterRarity);
     },
   );
 });

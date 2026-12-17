@@ -278,6 +278,7 @@ export interface TranslationDict {
   COLD_DAMAGE: string;
   PRICE_NOTE: string;
   WAYSTONE_TIER: string;
+  WAYSTONE_MONSTER_LEVEL: string;
   WAYSTONE_REVIVES: string;
   WAYSTONE_PACK_SIZE: string;
   WAYSTONE_MAGIC_MONSTERS: string;

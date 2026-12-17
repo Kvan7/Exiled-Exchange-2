@@ -780,25 +780,30 @@ TwoLineOneImplicitItem.note = "~b/o 1 exalted";
 // #region Map
 export const RareMap = new TestItem(`Item Class: Waystones
 Rarity: Rare
-Desolate Route
+Twisted Vector
 Waystone (Tier 14)
 --------
+Monster Level: 78
 Revives Available: 2 (augmented)
-Pack Size: +34% (augmented)
-Rare Monsters: +28% (augmented)
-Waystone Drop Chance: +75% (augmented)
+Item Rarity: +52% (augmented)
+Pack Size: +9% (augmented)
+Monster Rarity: +23% (augmented)
+Waystone Drop Chance: +95% (augmented)
 --------
-Item Level: 80
+Item Level: 82
 --------
-{ Prefix Modifier "Shocking" (Tier: 1) }
-Area has patches of Shocked Ground — Unscalable Value
-{ Prefix Modifier "Painful" (Tier: 1) }
-28(26-30)% increased Monster Damage
-{ Suffix Modifier "of Splitting" (Tier: 2) }
-Monsters fire 2 additional Projectiles
-{ Suffix Modifier "of Destruction" (Tier: 1) }
-Monsters have 293(260-300)% increased Critical Hit Chance
-+26(26-30)% to Monster Critical Damage Bonus
+{ Prefix Modifier "Tough" (Tier: 1) }
+20(20-25)% more Monster Life
+{ Prefix Modifier "Fleeting" (Tier: 1) }
+Monsters have 10(10-15)% increased Attack, Cast and Movement Speed
+{ Prefix Modifier "Profane" (Tier: 1) }
+Monsters deal 17(15-19)% of Damage as Extra Chaos
+{ Suffix Modifier "of the Prism" (Tier: 1) }
++31(30-34)% Monster Elemental Resistances
+{ Suffix Modifier "of Erosion" (Tier: 1) }
+Players are periodically Cursed with Elemental Weakness — Unscalable Value
+{ Suffix Modifier "of Hexwarding" (Tier: 1) }
+40(50-40)% less effect of Curses on Monsters
 --------
 Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.
 `);
@@ -809,9 +814,10 @@ RareMap.info = {
   map: { tier: RareMap.mapTier },
 } as unknown as ParsedItem["info"];
 RareMap.mapRevives = 2;
-RareMap.mapPackSize = 34;
-RareMap.mapRareMonsters = 28;
-RareMap.mapDropChance = 75;
+RareMap.mapItemRarity = 52;
+RareMap.mapPackSize = 9;
+RareMap.mapMonsterRarity = 23;
+RareMap.mapDropChance = 95;
 RareMap.sectionCount = 5;
 // #endregion RareMap
 
@@ -821,6 +827,7 @@ Rarity: Rare
 Blasted Control
 Waystone (Tier 16)
 --------
+Monster Level: 80
 Revives Available: 0 (augmented)
 Pack Size: +20% (augmented)
 Magic Monsters: +30% (augmented)
