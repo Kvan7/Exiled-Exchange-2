@@ -11,7 +11,8 @@
             class="rounded-full border-2 border-transparent bg-opacity-50"
             :class="{
               'cursor-pointer hover:border-gray-500 hover:bg-gray-700':
-                selectedAugment && (augment === null || !augment.socketBound),
+                selectedAugment !== undefined &&
+                (augment === null || !augment.socketBound),
               'cursor-not-allowed border-red-900': augment?.socketBound,
             }"
           >
@@ -41,6 +42,17 @@
     <hr class="my-2 border-gray-700" />
     <div>
       <!-- augment adding section -->
+      <img
+        src="/images/augments/empty-socket.png"
+        :title="t('filters.empty_rune_socket')"
+        class="mb-1 h-8 w-8 cursor-pointer rounded-full border-2 hover:border-gray-500"
+        :class="
+          selectedAugment === null
+            ? 'border-gray-500 bg-gray-900'
+            : 'border-transparent'
+        "
+        @click="selectedAugment = null"
+      />
       <ui-tabs
         v-if="displayGroups"
         v-model="mainTab"
@@ -180,7 +192,7 @@ import {
 import ItemSumPrice from "@/web/ui/ItemSumPrice.vue";
 import UiTabs from "@/web/ui/UiTabs.vue";
 import AugmentsList from "./AugmentsList.vue";
-import { useAugment, getCategoryGroups } from "./augment";
+import { useAugment, getCategoryGroups, reapplySavedAugments } from "./augment";
 import { AppConfig } from "@/web/Config";
 import { EditorItem } from "@/parser/ParsedItem";
 import { buildEditorItems } from "@/parser/augment-builder";
@@ -208,7 +220,7 @@ export default defineComponent({
     const saveType = shallowRef<AugmentSaveType>(AugmentSaveType.Class);
     const saveButtonState = shallowRef<"save" | "confirm">("save");
 
-    const selectedAugment = shallowRef<EditorItem | undefined>();
+    const selectedAugment = shallowRef<EditorItem | null | undefined>();
     // TODO: see if this can be better
     function resetSelectedAugment() {
       selectedAugment.value = buildEditorItems(
@@ -285,6 +297,7 @@ export default defineComponent({
     function handleClear() {
       const s = getSaveType();
       savedConfig.value[s] = [];
+      if (props.item) reapplySavedAugments(props.item);
     }
 
     const { t } = useI18nNs("item_editor");
@@ -301,7 +314,7 @@ export default defineComponent({
       replaceAugment: (index: number) => {
         if (
           !props.item?.augmentSockets ||
-          !selectedAugment.value ||
+          selectedAugment.value === undefined ||
           props.item.augmentSockets.augments[index]?.socketBound
         )
           return;
