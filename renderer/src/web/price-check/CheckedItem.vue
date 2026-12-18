@@ -37,33 +37,30 @@
       </div>
     </div>
     <stack-value :filters="itemFilters" :item="item" />
-    <div v-if="showSupportLinks" class="mt-auto border border-dashed p-2">
-      <!-- <div class="mb-1">
-        {{ t("Support development on") }}
-        <a
-          href="https://patreon.com/awakened_poe_trade"
-          class="inline-flex align-middle animate__animated animate__fadeInRight"
-          target="_blank"
-          ><img class="inline h-5" src="/images/Patreon.svg"
-        /></a>
-      </div> -->
-      <i18n-t keypath="app.thanks_3rd_party" tag="div">
-        <a
-          href="https://poe.ninja/support"
-          target="_blank"
-          class="rounded bg-gray-900 px-1"
-          >poe.ninja</a
-        >
-      </i18n-t>
-    </div>
-    <tip v-else-if="showTip" :selected="showTip" />
 
-    <item-check-links
-      v-if="showItemCheck"
-      class="mt-auto"
-      :item="item"
-      :native="false"
-    />
+    <div class="mt-auto">
+      <div v-if="showSupportLinks" class="border border-dashed p-2">
+        <!-- <div class="mb-1">
+          {{ t("Support development on") }}
+          <a
+            href="https://patreon.com/awakened_poe_trade"
+            class="inline-flex align-middle animate__animated animate__fadeInRight"
+            target="_blank"
+            ><img class="inline h-5" src="/images/Patreon.svg"
+          /></a>
+        </div> -->
+        <i18n-t keypath="app.thanks_3rd_party" tag="div">
+          <a
+            href="https://poe.ninja/support"
+            target="_blank"
+            class="rounded bg-gray-900 px-1"
+            >poe.ninja</a
+          >
+        </i18n-t>
+      </div>
+      <tip v-else-if="showTip" :selected="showTip" />
+      <item-check-links v-if="showItemCheck" :item="item" :native="false" />
+    </div>
   </div>
 </template>
 
