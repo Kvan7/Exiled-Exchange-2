@@ -18,7 +18,8 @@
           "UNIQUE::Solus Ipse // Grand Visage",
           "UNIQUE::Morior Invictus // Grand Regalia"
         ],
-        "name": "Arbiter of Ash"
+        "name": "Arbiter of Ash",
+        "description": "entry - quest"
       },
       {
         "query": [
@@ -36,7 +37,8 @@
           "UNIQUE::Solus Ipse // Grand Visage",
           "UNIQUE::Morior Invictus // Grand Regalia"
         ],
-        "name": "Arbiter of Ash (2)"
+        "name": "Arbiter of Ash (2)",
+        "description": "entry - endgame"
       },
       {
         "query": [
@@ -63,9 +65,13 @@
           "GEM::Tecrod's Revenge",
           "UNIQUE::Undying Hate // Timeless Jewel",
           "UNIQUE::Darkness Enthroned // Fine Belt",
-          "UNIQUE::The Unborn Lich // Ravenous Staff"
+          "UNIQUE::The Master's Reach // Tethering Bands",
+          "ITEM::Ancient Collarbone",
+          "ITEM::Ancient Jawbone",
+          "ITEM::Ancient Rib"
         ],
-        "name": "Abyss kulemak"
+        "name": "Abyss kulemak",
+        "description": "pinnacle - abyss"
       },
       {
         "query": [
@@ -103,7 +109,8 @@
           "UNIQUE::Skin of the Loyal // Garment",
           "UNIQUE::Controlled Metamorphosis // Diamond"
         ],
-        "name": "Breach"
+        "name": "Breach - Xesht",
+        "description": "pinnacle - breach"
       },
       {
         "query": [
@@ -115,9 +122,10 @@
           "UNIQUE::The Burden of Shadows // Chiming Staff",
           "UNIQUE::Ingenuity // Utility Belt",
           "UNIQUE::From Nothing // Diamond",
-          "UNIQUE::Beetlebite // Velour Shoes"
+          "ITEM::Head of the King"
         ],
-        "name": "Ritual - King in the Mists"
+        "name": "Ritual - King in the Mists",
+        "description": "entry - ritual"
       },
       {
         "query": [
@@ -134,7 +142,8 @@
           "UNIQUE::Assailum // Closed Helm",
           "ITEM::Raven's Reflection"
         ],
-        "name": "Delirium - Simu"
+        "name": "Delirium - Simu",
+        "description": "entry - deli"
       },
       {
         "query": [
@@ -154,14 +163,79 @@
           "GEM::Arbiter's Reach",
           "GEM::Prototype Seventeen"
         ],
-        "name": "Arbiter of Divinity"
+        "name": "Arbiter of Divinity",
+        "description": "pinnacle - endgame"
       },
       {
         "query": [
           "ITEM::Raven's Reflection"
         ],
-        "items": [],
-        "name": "Delirium"
+        "items": [
+          "UNIQUE::Veilpiercer // Amethyst Ring",
+          "UNIQUE::Sadist's Mercy // Flanged Mace",
+          "UNIQUE::The Auspex // Exquisite Vest",
+          "UNIQUE::Horror's Flight // Engraved Bracers",
+          "UNIQUE::The Raven's Flock // Perching Staff",
+          "UNIQUE::Split Personality // Ruby",
+          "GEM::Trickster's Shard",
+          "GEM::Tangmazu's Thurible",
+          "ITEM::Raven-Touched Shard"
+        ],
+        "name": "Raven Trickster",
+        "description": "pinnacle - deli"
+      },
+      {
+        "query": [
+          "ITEM::Call of the Shadows"
+        ],
+        "items": [
+          "UNIQUE::Vestige of Darkness // Tenebrous Crown",
+          "UNIQUE::Forgotten Warden // Primal Markings",
+          "UNIQUE::Sylvan's Effigy // Stoic Sceptre",
+          "UNIQUE::Liminal Coil // Twisted Wand",
+          "UNIQUE::Periphery // Heartwood Shortbow",
+          "GEM::Catha's Brilliance",
+          "GEM::Mórrigan's Insight",
+          "ITEM::Carved Cunning",
+          "ITEM::Carved Majesty",
+          "ITEM::Carved Mischief",
+          "ITEM::Carved Tenacity"
+        ],
+        "name": "Rite of the Nameless",
+        "description": "pinnacle - ritual"
+      },
+      {
+        "query": [
+          "ITEM::Breachstone"
+        ],
+        "items": [
+          "ITEM::Breachlord Sac",
+          "UNIQUE::Nightfall // Glacial Fortress",
+          "GEM::Esh's Prowess",
+          "GEM::Tul's Avalanche",
+          "GEM::Breachlord's Rift",
+          "GEM::Breachlord's Amalgam"
+        ],
+        "name": "Tul & Esh",
+        "description": "Hive fortress bosses"
+      },
+      {
+        "query": [],
+        "items": [
+          "UNIQUE::Eyes of the Runefather // Venerable Defender",
+          "UNIQUE::Duality // Warding Quarterstaff",
+          "UNIQUE::Eventide Petals // Veridical Chain",
+          "UNIQUE::The Unleashed // Revered Vestments",
+          "UNIQUE::Twisted Empyrean // Aberrant Sledge",
+          "GEM::Olroth's Conviction",
+          "GEM::Olroth's Hubris",
+          "ITEM::Emergent Instinct",
+          "ITEM::Emergent Possibility",
+          "ITEM::Emergent Protection",
+          "ITEM::Emergent Vigour"
+        ],
+        "name": "Arberration",
+        "description": "pinnacle - expedition"
       }
     ]
   },
@@ -175,8 +249,8 @@
     "description": "non-world drop ones that have a chance to drop together",
     "values": [
       {
-        "name": "Hall of Reverence Lineage Gems",
-        "description": "Drops from a Lineage Gems Vault (Hall of Reverence) in Atziri's Temple.",
+        "name": "Xipocado lineage gems",
+        "description": "Drops from a Lineage Gems Vault (Hall of Reverence) in Atziri's Temple. (architect)",
         "query": [
           "GEM::Guatelitzi's Ablation",
           "GEM::Hayoxi's Fulmination"
@@ -243,7 +317,8 @@
           "GEM::Atalui's Bloodletting",
           "GEM::Paquate's Pact",
           "GEM::Xibaqua's Rending"
-        ]
+        ],
+        "description": "gone?"
       },
       {
         "name": "Ytzara Lineage Gems",
@@ -276,6 +351,62 @@
           "GEM::Uul-Netol's Embrace"
         ],
         "items": []
+      },
+      {
+        "query": [
+          "GEM::Catha's Brilliance",
+          "GEM::Mórrigan's Insight"
+        ],
+        "items": [],
+        "name": "Bodach Lineage Gems"
+      },
+      {
+        "query": [
+          "ITEM::Carved Cunning",
+          "ITEM::Carved Majesty",
+          "ITEM::Carved Mischief",
+          "ITEM::Carved Tenacity"
+        ],
+        "items": [],
+        "name": "Bodach - augments"
+      },
+      {
+        "query": [
+          "GEM::Vruun's Aftermath",
+          "GEM::Vruun's Inevitability"
+        ],
+        "items": [],
+        "name": "Vruun, Marshal of Xesht",
+        "description": "in map unstable breaches"
+      },
+      {
+        "query": [
+          "GEM::Breachlord's Amalgam",
+          "GEM::Breachlord's Rift",
+          "GEM::Tul's Avalanche",
+          "GEM::Esh's Prowess"
+        ],
+        "items": [],
+        "name": "Tul & Esh",
+        "description": "Hive Colony only"
+      },
+      {
+        "query": [
+          "GEM::Olroth's Conviction",
+          "GEM::Olroth's Hubris"
+        ],
+        "items": [],
+        "name": "Aberration Lineage Gems"
+      },
+      {
+        "query": [
+          "ITEM::Emergent Instinct",
+          "ITEM::Emergent Possibility",
+          "ITEM::Emergent Protection",
+          "ITEM::Emergent Vigour"
+        ],
+        "items": [],
+        "name": "Aberration - augments"
       }
     ]
   },
@@ -420,7 +551,44 @@
         ],
         "items": [
           "UNIQUE::The Taming"
-        ]
+        ],
+        "name": "Ranges"
+      },
+      {
+        "query": [
+          "ITEM::Venerable Starlit Ore"
+        ],
+        "items": [
+          "UNIQUE::Eyes of the Runefather // Venerable Defender"
+        ],
+        "name": "Venerable Starlit Ore"
+      },
+      {
+        "query": [
+          "ITEM::Revered Starlit Ore"
+        ],
+        "items": [
+          "UNIQUE::The Unleashed // Revered Vestments"
+        ],
+        "name": "Revered Starlit Ore"
+      },
+      {
+        "query": [
+          "ITEM::Veridical Starlit Ore"
+        ],
+        "items": [
+          "UNIQUE::Eventide Petals // Veridical Chain"
+        ],
+        "name": "Veridical Starlit Ore"
+      },
+      {
+        "query": [
+          "ITEM::Warding Starlit Ore"
+        ],
+        "items": [
+          "UNIQUE::Duality // Warding Quarterstaff"
+        ],
+        "name": "Warding Starlit Ore"
       }
     ]
   },
@@ -491,35 +659,13 @@
       },
       {
         "query": [
-          "ITEM::Ancient Collarbone",
-          "ITEM::Ancient Jawbone",
-          "ITEM::Ancient Rib",
-          "ITEM::Preserved Cranium",
-          "ITEM::Preserved Vertebrae"
-        ],
-        "items": [
-          "ITEM::Omen of Dextral Necromancy",
+          "ITEM::Omen of Sinistral Exaltation",
+          "ITEM::Omen of Dextral Exaltation",
           "ITEM::Omen of Sinistral Necromancy",
-          "ITEM::Omen of the Blackblooded",
-          "ITEM::Omen of the Liege",
-          "ITEM::Omen of the Sovereign"
-        ]
-      },
-      {
-        "query": [
-          "ITEM::Omen of Dextral Necromancy",
-          "ITEM::Omen of Sinistral Necromancy",
-          "ITEM::Omen of the Blackblooded",
-          "ITEM::Omen of the Liege",
-          "ITEM::Omen of the Sovereign"
+          "ITEM::Omen of Dextral Necromancy"
         ],
-        "items": [
-          "ITEM::Ancient Collarbone",
-          "ITEM::Ancient Jawbone",
-          "ITEM::Ancient Rib",
-          "ITEM::Preserved Cranium",
-          "ITEM::Preserved Vertebrae"
-        ]
+        "items": [],
+        "name": "Standard crafting to full mods"
       },
       {
         "query": [
@@ -546,8 +692,9 @@
           "ITEM::Omen of the Ancients"
         ],
         "items": [
+          "UNIQUE::Mageblood // Utility Belt",
           "UNIQUE::Headhunter // Heavy Belt",
-          "UNIQUE::Astramentis // Stellar Amulet"
+          "UNIQUE::The Vertex // Tribal Mask"
         ]
       },
       {
@@ -565,8 +712,6 @@
       {
         "query": [
           "ITEM::Omen of Catalysing Exaltation",
-          "ITEM::Omen of Sinistral Exaltation",
-          "ITEM::Omen of Dextral Exaltation",
           "ITEM::Omen of Greater Exaltation"
         ],
         "items": [
@@ -625,6 +770,35 @@
         "items": [
           "ITEM::Orb of Chance"
         ]
+      },
+      {
+        "query": [
+          "ITEM::Preserved Cranium",
+          "ITEM::Preserved Jawbone",
+          "ITEM::Preserved Collarbone",
+          "ITEM::Preserved Rib",
+          "ITEM::Preserved Vertebrae"
+        ],
+        "items": [],
+        "name": "Preserved Bones"
+      },
+      {
+        "query": [
+          "ITEM::Gnawed Jawbone",
+          "ITEM::Gnawed Collarbone",
+          "ITEM::Gnawed Rib"
+        ],
+        "items": [],
+        "name": "Gnawed Bones"
+      },
+      {
+        "query": [
+          "ITEM::Ancient Jawbone",
+          "ITEM::Ancient Collarbone",
+          "ITEM::Ancient Rib"
+        ],
+        "items": [],
+        "name": "Ancient Bones"
       }
     ]
   },

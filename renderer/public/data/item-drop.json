@@ -57,7 +57,10 @@
       "GEM::Tecrod's Revenge",
       "UNIQUE::Undying Hate // Timeless Jewel",
       "UNIQUE::Darkness Enthroned // Fine Belt",
-      "UNIQUE::The Unborn Lich // Ravenous Staff"
+      "UNIQUE::The Master's Reach // Tethering Bands",
+      "ITEM::Ancient Collarbone",
+      "ITEM::Ancient Jawbone",
+      "ITEM::Ancient Rib"
     ]
   },
   {
@@ -78,7 +81,7 @@
   },
   {
     "query": [
-      "ITEM::Breach Splinter"
+      "ITEM::Breachlord Sac"
     ],
     "items": [
       "GEM::Xoph's Pyre",
@@ -97,7 +100,7 @@
   },
   {
     "query": [
-      "ITEM::Petition Splinter"
+      "ITEM::An Audience with the King"
     ],
     "items": [
       "ITEM::Ritualistic Reliquary Key",
@@ -105,11 +108,12 @@
       "UNIQUE::The Burden of Shadows // Chiming Staff",
       "UNIQUE::Ingenuity // Utility Belt",
       "UNIQUE::From Nothing // Diamond",
-      "UNIQUE::Beetlebite // Velour Shoes"
+      "ITEM::Head of the King"
     ]
   },
   {
     "query": [
+      "ITEM::Simulacrum",
       "ITEM::Simulacrum Splinter"
     ],
     "items": [
@@ -119,7 +123,90 @@
       "UNIQUE::Melting Maelstrom // Ultimate Mana Flask",
       "UNIQUE::Collapsing Horizon // Wyrm Quarterstaff",
       "UNIQUE::Perfidy // Knight Armour",
-      "UNIQUE::Assailum // Closed Helm"
+      "UNIQUE::Assailum // Closed Helm",
+      "ITEM::Raven's Reflection"
+    ]
+  },
+  {
+    "query": [
+      "ITEM::Origin Core",
+      "ITEM::Origin Cradle",
+      "ITEM::Origin Spark"
+    ],
+    "items": [
+      "UNIQUE::The Ordained // Grand Spear",
+      "UNIQUE::Decree of Acuity // Ancient Visor",
+      "UNIQUE::Decree of Flight // Ancient Leggings",
+      "UNIQUE::Decree of Loyalty // Ancient Mail",
+      "UNIQUE::Immaculate Adherence // Solar Amulet",
+      "UNIQUE::Opportunity // Ultimate Life Flask",
+      "GEM::Seraph's Heart",
+      "GEM::Her Declaration",
+      "GEM::Arbiter's Reach",
+      "GEM::Prototype Seventeen"
+    ]
+  },
+  {
+    "query": [
+      "ITEM::Raven's Reflection"
+    ],
+    "items": [
+      "UNIQUE::Veilpiercer // Amethyst Ring",
+      "UNIQUE::Sadist's Mercy // Flanged Mace",
+      "UNIQUE::The Auspex // Exquisite Vest",
+      "UNIQUE::Horror's Flight // Engraved Bracers",
+      "UNIQUE::The Raven's Flock // Perching Staff",
+      "UNIQUE::Split Personality // Ruby",
+      "GEM::Trickster's Shard",
+      "GEM::Tangmazu's Thurible",
+      "ITEM::Raven-Touched Shard"
+    ]
+  },
+  {
+    "query": [
+      "ITEM::Call of the Shadows"
+    ],
+    "items": [
+      "UNIQUE::Vestige of Darkness // Tenebrous Crown",
+      "UNIQUE::Forgotten Warden // Primal Markings",
+      "UNIQUE::Sylvan's Effigy // Stoic Sceptre",
+      "UNIQUE::Liminal Coil // Twisted Wand",
+      "UNIQUE::Periphery // Heartwood Shortbow",
+      "GEM::Catha's Brilliance",
+      "GEM::Mórrigan's Insight",
+      "ITEM::Carved Cunning",
+      "ITEM::Carved Majesty",
+      "ITEM::Carved Mischief",
+      "ITEM::Carved Tenacity"
+    ]
+  },
+  {
+    "query": [
+      "ITEM::Breachstone"
+    ],
+    "items": [
+      "ITEM::Breachlord Sac",
+      "UNIQUE::Nightfall // Glacial Fortress",
+      "GEM::Esh's Prowess",
+      "GEM::Tul's Avalanche",
+      "GEM::Breachlord's Rift",
+      "GEM::Breachlord's Amalgam"
+    ]
+  },
+  {
+    "query": [],
+    "items": [
+      "UNIQUE::Eyes of the Runefather // Venerable Defender",
+      "UNIQUE::Duality // Warding Quarterstaff",
+      "UNIQUE::Eventide Petals // Veridical Chain",
+      "UNIQUE::The Unleashed // Revered Vestments",
+      "UNIQUE::Twisted Empyrean // Aberrant Sledge",
+      "GEM::Olroth's Conviction",
+      "GEM::Olroth's Hubris",
+      "ITEM::Emergent Instinct",
+      "ITEM::Emergent Possibility",
+      "ITEM::Emergent Protection",
+      "ITEM::Emergent Vigour"
     ]
   },
   {
@@ -204,6 +291,54 @@
       "GEM::Tul's Stillness",
       "GEM::Esh's Radiance",
       "GEM::Uul-Netol's Embrace"
+    ],
+    "items": []
+  },
+  {
+    "query": [
+      "GEM::Catha's Brilliance",
+      "GEM::Mórrigan's Insight"
+    ],
+    "items": []
+  },
+  {
+    "query": [
+      "ITEM::Carved Cunning",
+      "ITEM::Carved Majesty",
+      "ITEM::Carved Mischief",
+      "ITEM::Carved Tenacity"
+    ],
+    "items": []
+  },
+  {
+    "query": [
+      "GEM::Vruun's Aftermath",
+      "GEM::Vruun's Inevitability"
+    ],
+    "items": []
+  },
+  {
+    "query": [
+      "GEM::Breachlord's Amalgam",
+      "GEM::Breachlord's Rift",
+      "GEM::Tul's Avalanche",
+      "GEM::Esh's Prowess"
+    ],
+    "items": []
+  },
+  {
+    "query": [
+      "GEM::Olroth's Conviction",
+      "GEM::Olroth's Hubris"
+    ],
+    "items": []
+  },
+  {
+    "query": [
+      "ITEM::Emergent Instinct",
+      "ITEM::Emergent Possibility",
+      "ITEM::Emergent Protection",
+      "ITEM::Emergent Vigour"
     ],
     "items": []
   },
@@ -329,6 +464,48 @@
   },
   {
     "query": [
+      "UNIQUE::Berek's Grip",
+      "UNIQUE::Berek's Respite",
+      "UNIQUE::Berek's Pass"
+    ],
+    "items": [
+      "UNIQUE::The Taming"
+    ]
+  },
+  {
+    "query": [
+      "ITEM::Venerable Starlit Ore"
+    ],
+    "items": [
+      "UNIQUE::Eyes of the Runefather // Venerable Defender"
+    ]
+  },
+  {
+    "query": [
+      "ITEM::Revered Starlit Ore"
+    ],
+    "items": [
+      "UNIQUE::The Unleashed // Revered Vestments"
+    ]
+  },
+  {
+    "query": [
+      "ITEM::Veridical Starlit Ore"
+    ],
+    "items": [
+      "UNIQUE::Eventide Petals // Veridical Chain"
+    ]
+  },
+  {
+    "query": [
+      "ITEM::Warding Starlit Ore"
+    ],
+    "items": [
+      "UNIQUE::Duality // Warding Quarterstaff"
+    ]
+  },
+  {
+    "query": [
       "ITEM::Chaos Orb",
       "ITEM::Greater Chaos Orb",
       "ITEM::Perfect Chaos Orb"
@@ -386,35 +563,12 @@
   },
   {
     "query": [
-      "ITEM::Ancient Collarbone",
-      "ITEM::Ancient Jawbone",
-      "ITEM::Ancient Rib",
-      "ITEM::Preserved Cranium",
-      "ITEM::Preserved Vertebrae"
-    ],
-    "items": [
-      "ITEM::Omen of Dextral Necromancy",
+      "ITEM::Omen of Sinistral Exaltation",
+      "ITEM::Omen of Dextral Exaltation",
       "ITEM::Omen of Sinistral Necromancy",
-      "ITEM::Omen of the Blackblooded",
-      "ITEM::Omen of the Liege",
-      "ITEM::Omen of the Sovereign"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Omen of Dextral Necromancy",
-      "ITEM::Omen of Sinistral Necromancy",
-      "ITEM::Omen of the Blackblooded",
-      "ITEM::Omen of the Liege",
-      "ITEM::Omen of the Sovereign"
+      "ITEM::Omen of Dextral Necromancy"
     ],
-    "items": [
-      "ITEM::Ancient Collarbone",
-      "ITEM::Ancient Jawbone",
-      "ITEM::Ancient Rib",
-      "ITEM::Preserved Cranium",
-      "ITEM::Preserved Vertebrae"
-    ]
+    "items": []
   },
   {
     "query": [
@@ -441,8 +595,9 @@
       "ITEM::Omen of the Ancients"
     ],
     "items": [
+      "UNIQUE::Mageblood // Utility Belt",
       "UNIQUE::Headhunter // Heavy Belt",
-      "UNIQUE::Astramentis // Stellar Amulet"
+      "UNIQUE::The Vertex // Tribal Mask"
     ]
   },
   {
@@ -460,8 +615,6 @@
   {
     "query": [
       "ITEM::Omen of Catalysing Exaltation",
-      "ITEM::Omen of Sinistral Exaltation",
-      "ITEM::Omen of Dextral Exaltation",
       "ITEM::Omen of Greater Exaltation"
     ],
     "items": [
@@ -523,6 +676,32 @@
   },
   {
     "query": [
+      "ITEM::Preserved Cranium",
+      "ITEM::Preserved Jawbone",
+      "ITEM::Preserved Collarbone",
+      "ITEM::Preserved Rib",
+      "ITEM::Preserved Vertebrae"
+    ],
+    "items": []
+  },
+  {
+    "query": [
+      "ITEM::Gnawed Jawbone",
+      "ITEM::Gnawed Collarbone",
+      "ITEM::Gnawed Rib"
+    ],
+    "items": []
+  },
+  {
+    "query": [
+      "ITEM::Ancient Jawbone",
+      "ITEM::Ancient Collarbone",
+      "ITEM::Ancient Rib"
+    ],
+    "items": []
+  },
+  {
+    "query": [
       "ITEM::Inscribed Ultimatum"
     ],
     "items": [
@@ -581,555 +760,18 @@
   },
   {
     "query": [
-      "ITEM::Legacy of Bramblejack",
-      "UNIQUE::Bramblejack // Rusted Cuirass"
+      "ITEM::Uncut Skill Gem (Level 18)",
+      "ITEM::Uncut Skill Gem (Level 19)",
+      "ITEM::Uncut Skill Gem (Level 20)"
     ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
+    "items": []
   },
   {
     "query": [
-      "ITEM::Legacy of Blackbraid",
-      "UNIQUE::Blackbraid // Fur Plate"
+      "ITEM::Uncut Spirit Gem (Level 18)",
+      "ITEM::Uncut Spirit Gem (Level 19)",
+      "ITEM::Uncut Spirit Gem (Level 20)"
     ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Edyrns Tusks",
-      "UNIQUE::Edyrns Tusks // Iron Cuirass"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Kingsguard",
-      "UNIQUE::Kingsguard // Full Plate"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Bristleboar",
-      "UNIQUE::Bristleboar // Leather Vest"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Foxshade",
-      "UNIQUE::Foxshade // Quilted Vest"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Ashrend",
-      "UNIQUE::Ashrend // Pathfinder Coat"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Briskwrap",
-      "UNIQUE::Briskwrap // Rhoahide Coat"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of The Unleashed",
-      "UNIQUE::The Unleashed // Revered Vestments"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Horns of Bynden",
-      "UNIQUE::Horns of Bynden // Rusted Greathelm"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Wings of Caelyn",
-      "UNIQUE::Wings of Caelyn // Rusted Greathelm"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Ezomyte Peak",
-      "UNIQUE::Ezomyte Peak // Soldier Greathelm"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Deidbell",
-      "UNIQUE::Deidbell // Elite Greathelm"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Elevore",
-      "UNIQUE::Elevore // Hunter Hood"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Starkonja's Head",
-      "UNIQUE::Starkonja's Head // Leatherbound Hood"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Crown of Thorns",
-      "UNIQUE::Crown of Thorns // Twig Circlet"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Greymake",
-      "UNIQUE::Greymake // Brimmed Helm"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Erian's Cobble",
-      "UNIQUE::Erian's Cobble // Guarded Helm"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of The Smiling Knight",
-      "UNIQUE::The Smiling Knight // Cowled Helm"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of The Vile Knight",
-      "UNIQUE::The Vile Knight // Shielded Helm"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Northpaw",
-      "UNIQUE::Northpaw // Suede Bracers"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Candlemaker",
-      "UNIQUE::Candlemaker // Sombre Gloves"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Deathblow",
-      "UNIQUE::Deathblow // Doubled Gauntlets"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Legionstride",
-      "UNIQUE::Legionstride // Rough Greaves"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Trampletoe",
-      "UNIQUE::Trampletoe // Trimmed Greaves"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Briarpatch",
-      "UNIQUE::Briarpatch // Laced Boots"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Bushwhack",
-      "UNIQUE::Bushwhack // Lizardscale Boots"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Wanderlust",
-      "UNIQUE::Wanderlust // Wrapped Sandals"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of The Knight-errant",
-      "UNIQUE::The Knight-errant // Mail Sabatons"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Obern's Bastion",
-      "UNIQUE::Obern's Bastion // Stacked Sabatons"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Dionadair",
-      "UNIQUE::Dionadair // Splintered Tower Shield"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Wulfsbane",
-      "UNIQUE::Wulfsbane // Painted Tower Shield"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Chernobog's Pillar",
-      "UNIQUE::Chernobog's Pillar // Blacksteel Tower Shield"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Alkem Eira",
-      "UNIQUE::Alkem Eira // Blazon Crest Shield"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Oaksworn",
-      "UNIQUE::Oaksworn // Sigil Crest Shield"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Dunkelhalt",
-      "UNIQUE::Dunkelhalt // Leather Buckler"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Rondel de Ezo",
-      "UNIQUE::Rondel de Ezo // Plated Buckler"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Brynhand's Mark",
-      "UNIQUE::Brynhand's Mark // Wooden Club"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Trenchtimbre",
-      "UNIQUE::Trenchtimbre // Spiked Club"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Mjölner",
-      "UNIQUE::Mjölner // Torment Club"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Twisted Empyrean",
-      "UNIQUE::Twisted Empyrean // Aberrant Sledge"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Hoghunt",
-      "UNIQUE::Hoghunt // Felled Greatclub"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Hrimnor's Hymn",
-      "UNIQUE::Hrimnor's Hymn // Oak Greathammer"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Brain Rattler",
-      "UNIQUE::Brain Rattler // Studded Greatclub"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Lifesprig",
-      "UNIQUE::Lifesprig // Attuned Wand"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Duality"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Tyranny's Grip",
-      "UNIQUE::Tyranny's Grip // Ironhead Spear"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of The Sentry",
-      "UNIQUE::The Sentry // Gothic Quarterstaff"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Adonia's Ego",
-      "UNIQUE::Adonia's Ego // Siphoning Wand"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Cursecarver",
-      "UNIQUE::Cursecarver // Acrid Wand"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Dusk Vigil",
-      "UNIQUE::Dusk Vigil // Ashen Staff"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of The Blood Thorn",
-      "UNIQUE::The Blood Thorn // Wrapped Quarterstaff"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Quill Rain",
-      "UNIQUE::Quill Rain // Shortbow"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Ironbound",
-      "UNIQUE::Ironbound // Warden Bow"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Amor Mandragora",
-      "UNIQUE::Amor Mandragora // Changeling Talisman"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Spiteful Floret"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Svalinn",
-      "UNIQUE::Svalinn // Crucible Tower Shield"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Keeper of the Arc",
-      "UNIQUE::Keeper of the Arc // Spiritbone Crown"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Olrovasara",
-      "UNIQUE::Olrovasara // Torment Club"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of A Worthy Foe"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Serle's Grit"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
-  },
-  {
-    "query": [
-      "ITEM::Legacy of Runeseeker's Call"
-    ],
-    "items": [
-      "ITEM::Aldur's Legacy"
-    ]
+    "items": []
   }
 ]
