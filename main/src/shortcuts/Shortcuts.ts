@@ -55,7 +55,7 @@ export class Shortcuts {
     private server: ServerEvents,
     private ocrWorker: OcrWorker,
   ) {
-    this.areaTracker = new WidgetAreaTracker(server, overlay);
+    this.areaTracker = new WidgetAreaTracker(server, overlay, logger);
     this.clipboard = new HostClipboard(logger);
 
     this.poeWindow.on("active-change", (isActive) => {
@@ -77,28 +77,40 @@ export class Shortcuts {
     });
 
     uIOhook.on("keydown", (e) => {
-      if (!this.logKeys) return;
-      const pressed = eventToString(e);
-      this.logger.write(`debug [Shortcuts] Keydown ${pressed}`);
+      try {
+        if (!this.logKeys) return;
+        const pressed = eventToString(e);
+        this.logger.write(`debug [Shortcuts] Keydown ${pressed}`);
+      } catch (error) {
+        this.logger.write(`error [Shortcuts] ${(error as Error).stack}`);
+      }
     });
     uIOhook.on("keyup", (e) => {
-      if (!this.logKeys) return;
-      this.logger.write(
-        `debug [Shortcuts] Keyup ${
-          UiohookToName[e.keycode] || "not_supported_key"
-        }`,
-      );
+      try {
+        if (!this.logKeys) return;
+        this.logger.write(
+          `debug [Shortcuts] Keyup ${
+            UiohookToName[e.keycode] || "not_supported_key"
+          }`,
+        );
+      } catch (error) {
+        this.logger.write(`error [Shortcuts] ${(error as Error).stack}`);
+      }
     });
 
     uIOhook.on("wheel", (e) => {
-      if (!e.ctrlKey || !this.poeWindow.isActive || !this.stashScroll) return;
+      try {
+        if (!e.ctrlKey || !this.poeWindow.isActive || !this.stashScroll) return;
 
-      if (!isStashArea(e, this.poeWindow)) {
-        if (e.rotation > 0) {
-          uIOhook.keyTap(UiohookKey.ArrowRight);
-        } else if (e.rotation < 0) {
-          uIOhook.keyTap(UiohookKey.ArrowLeft);
+        if (!isStashArea(e, this.poeWindow)) {
+          if (e.rotation > 0) {
+            uIOhook.keyTap(UiohookKey.ArrowRight);
+          } else if (e.rotation < 0) {
+            uIOhook.keyTap(UiohookKey.ArrowLeft);
+          }
         }
+      } catch (error) {
+        this.logger.write(`error [Shortcuts] ${(error as Error).stack}`);
       }
     });
   }
