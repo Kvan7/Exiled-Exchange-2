@@ -5,7 +5,11 @@ import { ModifierType, StatCalculated } from "@/parser/modifiers";
 import { createVirtualItem, ParsedItem } from "@/parser/ParsedItem";
 import { ParsedStat } from "@/parser/stat-translations";
 import { FiltersCreationContext } from "@/web/price-check/filters/create-stat-filters";
-import { FilterTag, StatFilter } from "@/web/price-check/filters/interfaces";
+import {
+  FilterTag,
+  StatFilter,
+  TradePriceOption,
+} from "@/web/price-check/filters/interfaces";
 
 export function createTestStatFilter(): StatFilter {
   return {
@@ -20,7 +24,7 @@ export function createTestStatFilter(): StatFilter {
 
 export function createTestCreateOptions(): {
   league: string;
-  currency: string | null;
+  currency: TradePriceOption | null;
   listingType: "securable" | undefined;
   collapseListings: "app" | "api";
   activateStockFilter: boolean;
