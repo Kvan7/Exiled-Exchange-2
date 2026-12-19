@@ -2,8 +2,13 @@ import { ParsedItem, ItemRarity, ItemCategory } from "@/parser";
 import { floorToBracket } from "../filters/create-item-filters";
 import { ACCESSORY, ARMOUR, GEM, WEAPON } from "@/parser/meta";
 import { TRADE_TAG_TO_REF } from "@/assets/data";
+import { CONVERT_CURRENCY_REV } from "../trade/common";
 
 export function getCurrencyDetailsId(id: string) {
+  if (id in CONVERT_CURRENCY_REV) {
+    id = CONVERT_CURRENCY_REV[id];
+  }
+
   if (!TRADE_TAG_TO_REF.has(id)) {
     // setting to not a value to get correct type
     return { ns: "nan ns", name: "nan item", variant: undefined };

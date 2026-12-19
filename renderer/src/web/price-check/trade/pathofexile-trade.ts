@@ -17,6 +17,7 @@ import {
   adjustRateLimits,
   RATE_LIMIT_RULES,
   preventQueueCreation,
+  CONVERT_CURRENCY,
 } from "./common";
 import {
   pseudoStatByRef,
@@ -110,19 +111,6 @@ const TOTAL_MODS_TEXT = {
 //   [ItemInfluence.Redeemer]: 'Has Redeemer Influence',
 //   [ItemInfluence.Warlord]: 'Has Warlord Influence'
 // }
-
-const CONVERT_CURRENCY: Record<string, string> = {
-  "greater-orb-of-transmutation": "G. transmute",
-  "perfect-orb-of-transmutation": "P. transmute",
-  "greater-orb-of-augmentation": "G. aug",
-  "perfect-orb-of-augmentation": "P. aug",
-  "greater-chaos-orb": "G. chaos",
-  "perfect-chaos-orb": "P. chaos",
-  "greater-regal-orb": "G. regal",
-  "perfect-regal-orb": "P. regal",
-  "greater-exalted-orb": "G. exalted",
-  "perfect-exalted-orb": "P. exalted",
-};
 
 enum TradePropType {
   Unused,
