@@ -111,19 +111,6 @@ const TOTAL_MODS_TEXT = {
 //   [ItemInfluence.Warlord]: 'Has Warlord Influence'
 // }
 
-const CONVERT_CURRENCY: Record<string, string> = {
-  "greater-orb-of-transmutation": "G. transmute",
-  "perfect-orb-of-transmutation": "P. transmute",
-  "greater-orb-of-augmentation": "G. aug",
-  "perfect-orb-of-augmentation": "P. aug",
-  "greater-chaos-orb": "G. chaos",
-  "perfect-chaos-orb": "P. chaos",
-  "greater-regal-orb": "G. regal",
-  "perfect-regal-orb": "P. regal",
-  "greater-exalted-orb": "G. exalted",
-  "perfect-exalted-orb": "P. exalted",
-};
-
 enum TradePropType {
   Unused,
   MapTier,
@@ -559,7 +546,6 @@ export interface PricingResult {
   relativeDate: string;
   priceAmount: number;
   priceCurrency: string;
-  priceCurrencyRank?: number;
   normalizedPrice?: string;
   normalizedPriceCurrency?: CoreCurrency;
   isMine: boolean;
@@ -1379,20 +1365,6 @@ export async function requestResults(
       console.error(e);
     }
 
-    let priceCurrencyRank: PricingResult["priceCurrencyRank"];
-    if (
-      result.listing.price?.currency &&
-      result.listing.price.currency in CONVERT_CURRENCY
-    ) {
-      result.listing.price.currency =
-        CONVERT_CURRENCY[result.listing.price.currency];
-      if (result.listing.price.currency[0] === "G") {
-        priceCurrencyRank = 2;
-      } else if (result.listing.price.currency[0] === "P") {
-        priceCurrencyRank = 3;
-      }
-    }
-
     const query = getCurrencyDetailsId(
       result.listing.price?.currency ?? "no price",
     );
@@ -1433,7 +1405,6 @@ export async function requestResults(
         }) ?? "",
       priceAmount: result.listing.price?.amount ?? 0,
       priceCurrency: result.listing.price?.currency ?? "no price",
-      priceCurrencyRank,
       normalizedPrice,
       normalizedPriceCurrency,
       hasNote: result.item.note != null,
