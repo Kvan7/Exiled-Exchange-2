@@ -1,3 +1,5 @@
+import type { TradePriceOption } from "@/web/price-check/filters/interfaces";
+
 export interface Widget {
   wmId: number;
   wmType: string;
@@ -55,7 +57,7 @@ export interface PriceCheckWidget extends Widget {
   alwaysShowTier: boolean;
   coreCurrency: "exalted" | "chaos";
   currencyVolume: "none" | "value" | "item" | "both";
-  defaultCurrency: string | null;
+  defaultCurrency: TradePriceOption | null;
   listingType: "online" | "any" | "available" | "securable" | "onlineleague";
   initialDelay: number;
   savedAugments: {

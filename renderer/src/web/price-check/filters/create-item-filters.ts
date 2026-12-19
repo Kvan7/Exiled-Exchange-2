@@ -1,4 +1,4 @@
-import type { ItemFilters } from "./interfaces";
+import type { ItemFilters, TradePriceOption } from "./interfaces";
 import { ParsedItem, ItemCategory, ItemRarity } from "@/parser";
 import { tradeTag } from "../trade/common";
 import { ModifierType } from "@/parser/modifiers";
@@ -29,7 +29,7 @@ const CATEGORIES_WITH_USEFUL_QUALITY = new Set([
 
 export interface CreateOptions {
   league: string;
-  currency: string | null;
+  currency: TradePriceOption | null;
   listingType:
     "securable" | "any" | "online" | "available" | "onlineleague" | undefined;
   collapseListings: "app" | "api";
