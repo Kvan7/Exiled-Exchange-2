@@ -413,7 +413,6 @@
     "accurate_collapsed": "Afficher une indication sur les listes réduites",
     "auto_search": "Effectuer une recherche automatique lors de l'appui",
     "select_stock": "Toujours sélectionner le filtre « Stock »",
-    "show_prediction": "Afficher la prédiction du prix",
     "remember_currency": "Mémoriser le filtre de devise d'achat",
     "show_suggest_warning": "Avertissement de prix incorrect",
     "show_suggest_warning_none": "Désactiver",

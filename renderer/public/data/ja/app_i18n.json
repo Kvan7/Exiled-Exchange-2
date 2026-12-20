@@ -366,7 +366,6 @@
     "accurate_collapsed": "折りたたまれたインジケーターを表示",
     "auto_search": "押すと自動検索を実行",
     "select_stock": "常に\"在庫\"フィルターを選択",
-    "show_prediction": "価格予測を表示",
     "remember_currency": "バイアウト価格の通貨フィルターを記憶",
     "default_all_selected": "Default all filters to enabled",
     "use_tooltip_hover": "価格をマウスホバーした時にアイテム表示",
