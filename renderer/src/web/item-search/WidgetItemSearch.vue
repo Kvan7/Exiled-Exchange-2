@@ -45,101 +45,21 @@
         class="self-center"
         :ms="4000"
       />
-      <div v-else class="rounded bg-gray-800">
-        <div class="flex gap-x-1 p-1">
-          <input
-            type="text"
-            :placeholder="t(':input')"
-            class="flex-1 rounded bg-gray-900 px-1"
-            v-model="searchValue"
-          />
-          <button @click="clearSelectedItems" class="btn">
-            <i class="fas fa-times" /> {{ t(":reset") }}
-          </button>
-        </div>
-        <div class="mb-px1 flex gap-x-2 px-2 py-1">
-          <span>{{ t(":heist_target") }}</span>
-          <div class="flex gap-x-1">
-            <button
-              :class="{ border: typeFilter === 'gem' }"
-              class="rounded bg-gray-900 px-2"
-              @click="typeFilter = 'gem'"
-            >
-              {{ t(":target_gem") }}
-            </button>
-            <button
-              :class="{ border: typeFilter === 'unique' }"
-              class="rounded bg-gray-900 px-2"
-              @click="typeFilter = 'unique'"
-            >
-              {{ t(":target_unique") }}
-            </button>
-            <button
-              :class="{ border: typeFilter === 'base_item' }"
-              class="rounded bg-gray-900 px-2"
-              @click="typeFilter = 'base_item'"
-            >
-              {{ t(":target_base_item") }}
-            </button>
-          </div>
-        </div>
-        <div class="flex flex-col">
-          <div v-for="item in results || []" :key="item.name">
-            <div class="flex" :class="$style.itemWrapper">
-              <div class="flex h-8 w-8 items-center justify-center">
-                <img
-                  :src="
-                    item.icon === '%NOT_FOUND%' || item.icon === ''
-                      ? '/images/404.png'
-                      : item.icon
-                  "
-                  class="max-h-full max-w-full overflow-hidden"
-                />
-              </div>
-              <div>
-                <div class="flex h-8 items-center px-1">
-                  {{ item.name }}{{ item.unique ? ` ${item.unique.base}` : "" }}
-                </div>
-                <div v-if="item.unique" class="flex gap-x-1">
-                  <button @click="selectItem(item, { unique: true })">
-                    {{ t("Select") }}
-                  </button>
-                </div>
-                <div v-else class="flex gap-x-1">
-                  <button @click="selectItem(item)">
-                    {{ t("Select") }}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div v-if="results === false" class="max-w-xs p-8 text-center">
-            <i class="fas fa-search" /> {{ t(":too_many_") }}
-          </div>
-          <div v-else-if="!results.length" class="max-w-xs p-8 text-center">
-            <i class="fas fa-exclamation-triangle" /> {{ t(":not_found") }}
-          </div>
-        </div>
-      </div>
+      <item-search-core
+        v-else
+        @select-item="addItem"
+        @clear-selected-items="clearSelectedItems"
+        show-clear
+      />
     </div>
   </Widget>
 </template>
 
 <script lang="ts">
 import { ref } from "vue";
-import { distance } from "fastest-levenshtein";
-import {
-  BaseType,
-  ITEM_BY_TRANSLATED,
-  CLIENT_STRINGS as _$,
-  GEM_NS_NAMES,
-  UNIQUE_NS_NAMES,
-  ITEM_NS_NAMES,
-} from "@/assets/data";
-import { AppConfig } from "@/web/Config";
-import { CurrencyValue } from "@/web/background/Prices";
 import type { WidgetSpec } from "../overlay/interfaces";
 import { ItemSearchWidget } from "./widget.js";
+import { SelectedItem } from "./search";
 
 export default {
   widget: {
@@ -163,13 +83,6 @@ export default {
     },
   } satisfies WidgetSpec,
 };
-
-interface SelectedItem {
-  info: BaseType;
-  discr?: string;
-  chaos?: number;
-  price?: CurrencyValue;
-}
 
 function useSelectedItems() {
   const items = ref<SelectedItem[]>([]);
@@ -200,73 +113,13 @@ function useSelectedItems() {
 
   return { items, addItem, clearItems };
 }
-
-function findItems(opts: {
-  search: string;
-  namespace: "GEM" | "UNIQUE" | "ITEM";
-  itemNames: () => Generator<string>;
-}): BaseType[] | false {
-  const search = opts.search.trim();
-  const lcSearch = search
-    .toLowerCase()
-    .split(/\s+/)
-    .sort((a, b) => b.length - a.length);
-  const lcLongestWord = lcSearch[0];
-  if (search.length < 3) return false;
-
-  const MAX_RESULTS = 5; // NOTE: don't want to pick from too many results
-  const out = [];
-  for (const itemName of opts.itemNames()) {
-    const lcName = itemName.toLowerCase();
-    if (
-      lcSearch.every((part) => lcName.includes(part)) &&
-      (AppConfig().language === "cmn-Hant" ||
-        lcName.split(/\s+/).some((part) => part.startsWith(lcLongestWord)))
-    ) {
-      const match = ITEM_BY_TRANSLATED(opts.namespace, itemName);
-      // facebreakers duplicated here cause we get 2 from by translated, then find another from generator
-      out.push(...(match ?? []));
-      if (out.length > MAX_RESULTS) return false;
-    }
-  }
-  return out;
-}
-
-function fuzzyFindHeistGem(badStr: string) {
-  badStr = badStr.toLowerCase();
-
-  const qualities = [
-    ["Anomalous", _$.QUALITY_ANOMALOUS.toString().slice(2, -2)],
-    ["Divergent", _$.QUALITY_DIVERGENT.toString().slice(2, -2)],
-    ["Phantasmal", _$.QUALITY_PHANTASMAL.toString().slice(2, -2)],
-  ];
-
-  let bestMatch: { name: string; altQuality: string };
-  let minDist = Infinity;
-  for (const name of GEM_NS_NAMES()) {
-    for (const [altQuality, reStr] of qualities) {
-      const exactStr = reStr.replace("(.*)", name).toLowerCase();
-      if (Math.abs(exactStr.length - badStr.length) > 5) {
-        continue;
-      }
-
-      const dist = distance(badStr, exactStr);
-      if (dist < minDist) {
-        bestMatch = { name, altQuality };
-        if (dist === 0) return bestMatch;
-        minDist = dist;
-      }
-    }
-  }
-  return bestMatch!;
-}
 </script>
 
 <script setup lang="ts">
-import { shallowRef, computed, nextTick, inject } from "vue";
+import { nextTick, inject } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import { WidgetManager } from "../overlay/interfaces";
-import { usePoeninja } from "@/web/background/Prices";
+
 import { Host } from "@/web/background/IPC";
 import { createVirtualItem, ItemRarity } from "@/parser/ParsedItem";
 import { ItemCategory } from "@/parser";
@@ -274,6 +127,7 @@ import { ItemCategory } from "@/parser";
 import ItemQuickPrice from "@/web/ui/ItemQuickPrice.vue";
 import Widget from "../overlay/Widget.vue";
 import UiTimeout from "@/web/ui/UiTimeout.vue";
+import ItemSearchCore from "@/web/item-search/ItemSearchCore.vue";
 
 const props = defineProps<{
   config: ItemSearchWidget;
@@ -281,82 +135,12 @@ const props = defineProps<{
 
 const wm = inject<WidgetManager>("wm")!;
 const { t } = useI18nNs("item_search");
-const { findPriceByQuery, autoCurrency, queuePricesFetch } = usePoeninja();
-
-const showTimeout = shallowRef<{ reset: () => void } | null>(null);
 
 nextTick(() => {
   props.config.wmFlags = ["invisible-on-blur"];
 });
 
-const searchValue = shallowRef("");
 const { items: starred, addItem, clearItems } = useSelectedItems();
-
-const typeFilter = shallowRef<"gem" | "unique" | "base_item">("base_item");
-
-Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
-  if (e.target !== "heist-gems") return;
-
-  for (const para of e.paragraphs) {
-    const res = fuzzyFindHeistGem(para);
-    selectItem(ITEM_BY_TRANSLATED("GEM", res.name)![0], {
-      withTimeout: true,
-    });
-  }
-});
-
-function selectItem(
-  item: BaseType,
-  opts?: { unique?: true; withTimeout?: true },
-) {
-  queuePricesFetch();
-
-  let price: ReturnType<typeof findPriceByQuery>;
-  if (opts?.unique) {
-    price = findPriceByQuery({
-      ns: item.namespace,
-      name: item.refName,
-      variant: item.unique!.base,
-    });
-  } else {
-    price = findPriceByQuery({
-      ns: item.namespace,
-      name: item.refName,
-    });
-  }
-  const isAdded = addItem({
-    info: item,
-    chaos: price?.primaryValue,
-    price: price != null ? autoCurrency(price.primaryValue) : undefined,
-  });
-  if (isAdded && opts?.withTimeout) {
-    showTimeout.value?.reset();
-    props.config.wmFlags = [];
-  }
-  searchValue.value = "";
-}
-
-const results = computed(() => {
-  if (typeFilter.value === "gem") {
-    return findItems({
-      search: searchValue.value,
-      namespace: "GEM",
-      itemNames: GEM_NS_NAMES,
-    });
-  } else if (typeFilter.value === "unique") {
-    return findItems({
-      search: searchValue.value,
-      namespace: "UNIQUE",
-      itemNames: UNIQUE_NS_NAMES,
-    });
-  } else {
-    return findItems({
-      search: searchValue.value,
-      namespace: "ITEM",
-      itemNames: ITEM_NS_NAMES,
-    });
-  }
-});
 
 function clearSelectedItems() {
   clearItems();
