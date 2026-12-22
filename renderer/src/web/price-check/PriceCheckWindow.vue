@@ -196,7 +196,6 @@ export default defineComponent({
         showSeller: false,
         searchStatRange: 10,
         showCursor: true,
-        requestPricePrediction: false,
         // New Settings EE2
         defaultAllSelected: false,
         itemHoverTooltip: "keybind",
