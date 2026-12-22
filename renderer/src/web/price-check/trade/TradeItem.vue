@@ -10,7 +10,7 @@
         :class="{
           'line-through': false,
         }"
-        >{{ result.priceAmount }} {{ result.priceCurrency
+        >{{ result.priceAmount }} {{ currencyLabel(result.priceCurrency)
         }}{{
           result.normalizedPriceCurrency &&
           result.priceCurrency !== result.normalizedPriceCurrency.id &&
@@ -113,6 +113,7 @@ import {
   ref,
 } from "vue";
 import { PricingResult } from "./pathofexile-trade";
+import { currencyLabel } from "./currency-label";
 import { ParsedItem } from "@/parser/ParsedItem";
 import { FilterNumeric } from "../filters/interfaces";
 import { useI18nNs } from "@/web/i18n";
@@ -217,6 +218,7 @@ export default defineComponent({
     });
     return {
       t,
+      currencyLabel,
       target,
       content,
       isHovered,

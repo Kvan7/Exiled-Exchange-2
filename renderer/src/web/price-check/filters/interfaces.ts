@@ -24,6 +24,10 @@ export interface Suggestion {
   confidenceLevel?: "Low" | "Medium" | "High";
 }
 
+// trade API "price.option" values offered in OnlineFilterCore.vue
+export type TradePriceOption =
+  "exalted" | "chaos" | "divine" | "exalted_divine";
+
 export interface ItemFilters {
   searchExact: SearchFilter;
   searchRelaxed?: SearchFilter & { disabled: boolean };
@@ -95,7 +99,7 @@ export interface ItemFilters {
     onlineInLeague: boolean;
     listingType: "any" | "online" | "securable" | "available" | "onlineleague";
     listed: string | null;
-    currency: string | null;
+    currency: TradePriceOption | null;
     league: string;
     collapseListings: "api" | "app";
   };
