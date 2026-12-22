@@ -2114,7 +2114,7 @@ function buildMageBloodNotFilter(
     countFilter.filters.push(
       ...legacyTradeIds.map((id) => ({
         id,
-        value: { min: 1 },
+        value: { min: 3 },
       })),
     );
   }
