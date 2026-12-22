@@ -2083,8 +2083,13 @@ function buildMageBloodNotFilter(
       return countFilter;
     }
   }
+
   // yuk, "hard cases", will be on edge of complexity possibly
   // KNOWN 1 DUP 1, KNOWN 2 DUP 1, KNOWN 1 DUP 2
+
+  if (dupCount !== 1 && dupCount !== 2) {
+    throw new Error(`Unsupported dupCount: ${dupCount}, this should be unreachable`);
+  }
 
   // add existing
   qAnd.filters.push(
@@ -2098,10 +2103,10 @@ function buildMageBloodNotFilter(
     (m) => `${tradeId}|${m.value}`,
   );
 
-  countFilter.value = {
-    min: 1,
-  };
   if (dupCount === 1) {
+    countFilter.value = {
+      min: 1,
+    };
     countFilter.filters.push(
       ...legacyTradeIds.map((id) => ({
         id,
@@ -2110,14 +2115,18 @@ function buildMageBloodNotFilter(
     );
     return countFilter;
   }
-  if (dupCount === 2) {
-    countFilter.filters.push(
-      ...legacyTradeIds.map((id) => ({
-        id,
-        value: { min: 3 },
-      })),
-    );
-  }
+
+  // if (dupCount === 2)
+  countFilter.value = {
+    min: 2,
+    max: 2,
+  };
+  countFilter.filters.push(
+    ...legacyTradeIds.map((id) => ({
+      id,
+      value: { min: 1, max: 3 },
+    })),
+  );
 
   return countFilter;
 }
