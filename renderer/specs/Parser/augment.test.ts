@@ -1,5 +1,5 @@
 import { init } from "@/assets/data";
-import { ItemCategory } from "@/parser";
+import { ItemCategory, parseClipboard } from "@/parser";
 import { ParsedModifier } from "@/parser/advanced-mod-desc";
 import { ModifierType, StatCalculated } from "@/parser/modifiers";
 import { __testExports } from "@/parser/Parser";
@@ -7,6 +7,7 @@ import { getSavedAugments } from "@/parser/augment-builder";
 import { AppConfig } from "@/web/Config";
 import { PriceCheckWidget } from "@/web/overlay/widgets";
 import { AugmentSaveType } from "@/web/price-check/item-editor/item-editor";
+import { reapplySavedAugments } from "@/web/price-check/item-editor/augment";
 import { createTestItem, makeCalcStat } from "@specs/helper";
 import { setupTests } from "@specs/vitest.setup";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -552,5 +553,68 @@ describe("getSavedAugments", () => {
       "Greater Iron Rune",
       null,
     ]);
+  });
+});
+
+describe("saved empty sockets", () => {
+  const bowText = `Item Class: Bows
+Rarity: Rare
+Vortex Song
+Gemini Bow
+--------
+Physical Damage: 39-72
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.15
+--------
+Requires: Level 78, 163 (unmet) Dex
+--------
+Item Level: 81
+--------
+{ Implicit Modifier — Attack }
++50% Surpassing chance to fire an additional Arrow
+--------
+{ Prefix Modifier "Devastating" (Tier: 1) — Damage, Elemental, Fire, Cold, Lightning }
+87(87-100)% increased Elemental Damage with Attacks
+{ Suffix Modifier "of the Sniper" (Tier: 1) }
++4 to Level of all Projectile Skills
+{ Suffix Modifier "of the Falcon" (Tier: 5) — Attribute }
++18(17-20) to Dexterity
+{ Suffix Modifier "of Devouring" (Tier: 2) — Mana }
+Gain 30(28-35) Mana per enemy killed`;
+
+  beforeEach(async () => {
+    setupTests();
+    await init("en");
+  });
+
+  it("keeps sockets empty when saved as empty", () => {
+    const saved = AppConfig<PriceCheckWidget>("price-check")!.savedAugments;
+    saved[AugmentSaveType.All] = ["Greater Iron Rune", "Greater Iron Rune"];
+    saved[ItemCategory.Bow] = [null, null];
+
+    const item = parseClipboard(bowText).unwrapOr(null)!;
+
+    expect(item.augmentSockets?.augments).toEqual([null, null]);
+  });
+
+  it("reapplies saved augments to the open item after clearing", () => {
+    const saved = AppConfig<PriceCheckWidget>("price-check")!.savedAugments;
+    saved[AugmentSaveType.All] = ["Lesser Iron Rune", "Lesser Iron Rune"];
+    saved[ItemCategory.Bow] = ["Greater Iron Rune", "Greater Iron Rune"];
+    const item = parseClipboard(bowText).unwrapOr(null)!;
+    const refNames = () =>
+      item.augmentSockets!.augments.map((a) => a?.refName ?? null);
+    expect(refNames()).toEqual(["Greater Iron Rune", "Greater Iron Rune"]);
+
+    saved[ItemCategory.Bow] = [];
+    reapplySavedAugments(item);
+    expect(refNames()).toEqual(["Lesser Iron Rune", "Lesser Iron Rune"]);
+
+    saved[AugmentSaveType.All] = [];
+    reapplySavedAugments(item);
+    expect(refNames()).toEqual([null, null]);
+    expect(
+      item.statsByType.some((s) => s.type === ModifierType.AddedAugment),
+    ).toBe(false);
   });
 });
