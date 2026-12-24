@@ -21,6 +21,7 @@
   },
   "main": "dist/main.js",
   "dependencies": {
+    "@kmamal/sdl": "0.11.13",
     "electron-overlay-window": "5.0.1",
     "uiohook-napi": "1.5.x"
   },
@@ -55,6 +56,7 @@
     "yauzl": "^3.3.1"
   },
   "allowScripts": {
+    "@kmamal/sdl@0.11.13": true,
     "electron-winstaller@5.4.0": true,
     "esbuild@0.28.0": true,
     "uiohook-napi@1.5.4": true,

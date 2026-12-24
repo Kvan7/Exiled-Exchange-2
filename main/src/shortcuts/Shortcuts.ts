@@ -5,6 +5,8 @@ import {
   KeyToElectron,
   mergeTwoHotkeys,
 } from "../../../ipc/KeyToCode";
+import { isPadShortcut, normalizePadShortcut } from "../../../ipc/GamepadCombo";
+import { GamepadInput } from "./GamepadInput";
 import { typeInChat, stashSearch } from "./text-box";
 import { WidgetAreaTracker } from "../windowing/WidgetAreaTracker";
 import { HostClipboard } from "./HostClipboard";
@@ -23,6 +25,8 @@ const UiohookToName = Object.fromEntries(
 
 export class Shortcuts {
   private actions: ShortcutAction[] = [];
+  private padActions: ShortcutAction[] = [];
+  private gamepad: GamepadInput;
   private stashScroll = false;
   private logKeys = false;
   private areaTracker: WidgetAreaTracker;
@@ -57,11 +61,28 @@ export class Shortcuts {
   ) {
     this.areaTracker = new WidgetAreaTracker(server, overlay);
     this.clipboard = new HostClipboard(logger);
+    this.gamepad = new GamepadInput(
+      logger,
+      (shortcut) => {
+        this.handlePadPress(shortcut);
+      },
+      (shortcut) => {
+        server.sendEventTo("broadcast", {
+          name: "MAIN->CLIENT::gamepad-combo",
+          payload: { shortcut },
+        });
+      },
+    );
+    this.server.onEventAnyClient("CLIENT->MAIN::gamepad-capture", (e) => {
+      this.gamepad.setRecording(e.active);
+    });
 
     this.poeWindow.on("active-change", (isActive) => {
       process.nextTick(() => {
         if (isActive === this.poeWindow.isActive) {
           if (isActive) {
+            // In case the settings closed without ending the recording.
+            this.gamepad.setRecording(false);
             this.register();
           } else {
             this.unregister();
@@ -133,6 +154,20 @@ export class Shortcuts {
       "ArrowLeft",
     ]);
 
+    // One spelling per controller combo, so duplicates are detected.
+    actions = actions.map((action) => {
+      if (!isPadShortcut(action.shortcut)) return action;
+
+      const shortcut = normalizePadShortcut(action.shortcut);
+      if (!shortcut) {
+        this.logger.write(
+          `error [Shortcuts] Hotkey "${action.shortcut}" is not a valid controller shortcut.`,
+        );
+        return action;
+      }
+      return { ...action, shortcut };
+    });
+
     for (const action of actions) {
       if (
         allShortcuts.has(action.shortcut) &&
@@ -156,11 +191,111 @@ export class Shortcuts {
         allShortcuts.add(action.shortcut);
       }
     }
-    this.actions = actions.filter(
+    actions = actions.filter(
       (action) =>
         !duplicates.has(action.shortcut) ||
         action.action.type === "toggle-overlay",
     );
+    this.actions = actions.filter((action) => !isPadShortcut(action.shortcut));
+    this.padActions = actions.filter(
+      (action) =>
+        isPadShortcut(action.shortcut) && action.action.type !== "test-only",
+    );
+    this.gamepad.setHasHotkeys(this.padActions.length > 0);
+  }
+
+  private handlePadPress(shortcut: string) {
+    if (this.logKeys) {
+      this.logger.write(`debug [Shortcuts] Controller ${shortcut}`);
+    }
+
+    const entry = this.padActions.find((entry) => entry.shortcut === shortcut);
+    if (!entry) return;
+
+    // While the overlay has focus, only let the controller close it.
+    if (
+      this.poeWindow.isActive ||
+      (this.overlay.isInteractable && entry.action.type === "toggle-overlay")
+    ) {
+      this.runAction(entry);
+    }
+  }
+
+  private runAction(entry: ShortcutAction) {
+    if (this.logKeys) {
+      this.logger.write(`debug [Shortcuts] Action type: ${entry.action.type}`);
+    }
+
+    if (entry.action.type === "toggle-overlay") {
+      this.areaTracker.removeListeners();
+      this.overlay.toggleActiveState();
+    } else if (entry.action.type === "paste-in-chat") {
+      typeInChat(entry.action.text, entry.action.send, this.clipboard);
+    } else if (entry.action.type === "trigger-event") {
+      this.server.sendEventTo("broadcast", {
+        name: "MAIN->CLIENT::widget-action",
+        payload: { target: entry.action.target },
+      });
+    } else if (entry.action.type === "stash-search") {
+      stashSearch(entry.action.text, this.clipboard, this.overlay);
+    } else if (entry.action.type === "copy-item") {
+      const { action } = entry;
+
+      const pressPosition = screen.getCursorScreenPoint();
+
+      this.clipboard
+        .readItemText()
+        .then((clipboard) => {
+          this.areaTracker.removeListeners();
+          this.server.sendEventTo("last-active", {
+            name: "MAIN->CLIENT::item-text",
+            payload: {
+              target: action.target,
+              clipboard,
+              position: pressPosition,
+              focusOverlay: Boolean(action.focusOverlay),
+            },
+          });
+          if (action.focusOverlay && this.overlay.wasUsedRecently) {
+            this.overlay.assertOverlayActive();
+          }
+        })
+        .catch(() => {});
+
+      pressKeysToCopyItemText(
+        entry.keepModKeys
+          ? entry.shortcut.split(" + ").filter((key) => isModKey(key))
+          : undefined,
+        this.gameConfig.showModsKey,
+      );
+    } else if (
+      entry.action.type === "ocr-text" &&
+      entry.action.target === "heist-gems"
+    ) {
+      if (process.platform !== "win32") return;
+
+      const { action } = entry;
+      const pressTime = Date.now();
+      const imageData = this.poeWindow.screenshot();
+      this.ocrWorker
+        .findHeistGems({
+          width: this.poeWindow.bounds.width,
+          height: this.poeWindow.bounds.height,
+          data: imageData,
+        })
+        .then((result) => {
+          this.server.sendEventTo("last-active", {
+            name: "MAIN->CLIENT::ocr-text",
+            payload: {
+              target: action.target,
+              pressTime,
+              ocrTime: result.elapsed,
+              paragraphs: result.recognized.map((p) => p.text),
+            },
+          });
+        })
+        .catch(() => {});
+    }
   }
 
   private register() {
@@ -168,12 +303,7 @@ export class Shortcuts {
       const isOk = globalShortcut.register(
         shortcutToElectron(entry.shortcut),
         () => {
-          if (this.logKeys) {
-            this.logger.write(
-              `debug [Shortcuts] Action type: ${entry.action.type}`,
-            );
-          }
-
+          // Release the hotkey before any keys are sent to the game.
           if (entry.keepModKeys) {
             const nonModKey = entry.shortcut
               .split(" + ")
@@ -188,76 +318,7 @@ export class Shortcuts {
               });
           }
 
-          if (entry.action.type === "toggle-overlay") {
-            this.areaTracker.removeListeners();
-            this.overlay.toggleActiveState();
-          } else if (entry.action.type === "paste-in-chat") {
-            typeInChat(entry.action.text, entry.action.send, this.clipboard);
-          } else if (entry.action.type === "trigger-event") {
-            this.server.sendEventTo("broadcast", {
-              name: "MAIN->CLIENT::widget-action",
-              payload: { target: entry.action.target },
-            });
-          } else if (entry.action.type === "stash-search") {
-            stashSearch(entry.action.text, this.clipboard, this.overlay);
-          } else if (entry.action.type === "copy-item") {
-            const { action } = entry;
-
-            const pressPosition = screen.getCursorScreenPoint();
-
-            this.clipboard
-              .readItemText()
-              .then((clipboard) => {
-                this.areaTracker.removeListeners();
-                this.server.sendEventTo("last-active", {
-                  name: "MAIN->CLIENT::item-text",
-                  payload: {
-                    target: action.target,
-                    clipboard,
-                    position: pressPosition,
-                    focusOverlay: Boolean(action.focusOverlay),
-                  },
-                });
-                if (action.focusOverlay && this.overlay.wasUsedRecently) {
-                  this.overlay.assertOverlayActive();
-                }
-              })
-              .catch(() => {});
-
-            pressKeysToCopyItemText(
-              entry.keepModKeys
-                ? entry.shortcut.split(" + ").filter((key) => isModKey(key))
-                : undefined,
-              this.gameConfig.showModsKey,
-            );
-          } else if (
-            entry.action.type === "ocr-text" &&
-            entry.action.target === "heist-gems"
-          ) {
-            if (process.platform !== "win32") return;
-
-            const { action } = entry;
-            const pressTime = Date.now();
-            const imageData = this.poeWindow.screenshot();
-            this.ocrWorker
-              .findHeistGems({
-                width: this.poeWindow.bounds.width,
-                height: this.poeWindow.bounds.height,
-                data: imageData,
-              })
-              .then((result) => {
-                this.server.sendEventTo("last-active", {
-                  name: "MAIN->CLIENT::ocr-text",
-                  payload: {
-                    target: action.target,
-                    pressTime,
-                    ocrTime: result.elapsed,
-                    paragraphs: result.recognized.map((p) => p.text),
-                  },
-                });
-              })
-              .catch(() => {});
-          }
+          this.runAction(entry);
         },
       );
 

@@ -9,6 +9,8 @@
       v-model="schema.config.value"
       class="w-48"
       :required="schema.required"
+      :no-pad="schema.noPad"
+      :pad-only="schema.padOnly"
     />
     <div
       v-else
@@ -55,6 +57,8 @@ export interface HotkeySchema {
         readonly nonModKey: { value: string | null };
       };
   readonly required?: boolean;
+  readonly noPad?: boolean;
+  readonly padOnly?: boolean;
 }
 
 defineProps<{

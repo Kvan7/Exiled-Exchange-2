@@ -95,7 +95,9 @@ export type IpcEvent =
   | IpcConfigChanged
   | IpcUserAction
   | IpcWriteToFile
-  | IpcReparseLog;
+  | IpcReparseLog
+  | IpcGamepadCapture
+  | IpcGamepadCombo;
 
 export type IpcEventPayload<
   Name extends IpcEvent["name"],
@@ -209,6 +211,17 @@ type IpcGameLog = Event<
 >;
 
 type IpcReparseLog = Event<"CLIENT->MAIN::re-parse-log">;
+
+// Sent while a hotkey field is focused. Controller hotkeys do not run meanwhile.
+type IpcGamepadCapture = Event<
+  "CLIENT->MAIN::gamepad-capture",
+  { active: boolean }
+>;
+
+type IpcGamepadCombo = Event<
+  "MAIN->CLIENT::gamepad-combo",
+  { shortcut: string }
+>;
 
 type IpcUpdaterState = Event<"MAIN->CLIENT::updater-state", UpdateInfo>;
 

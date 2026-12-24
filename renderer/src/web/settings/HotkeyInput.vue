@@ -2,6 +2,8 @@
   <input
     @keyup="handleKeyup"
     @keydown.prevent
+    @focus="startPadCapture"
+    @blur="stopPadCapture"
     :placeholder="modelValue || t('settings.no_key')"
     :class="{ 'placeholder-red-400': !modelValue }"
     class="font-poe rounded bg-gray-900 px-1 text-center"
@@ -9,9 +11,10 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from "vue";
+import { defineComponent, onBeforeUnmount, PropType } from "vue";
 import { useI18n } from "vue-i18n";
 import { KeyToCode, hotkeyToString } from "@ipc/KeyToCode";
+import { Host } from "@/web/background/IPC";
 
 export default defineComponent({
   emits: ["update:modelValue"],
@@ -28,12 +31,50 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    noPad: {
+      type: Boolean,
+      default: false,
+    },
+    padOnly: {
+      type: Boolean,
+      default: false,
+    },
   },
   setup(props, ctx) {
     const { t } = useI18n();
 
+    let padListener: AbortController | undefined;
+
+    function startPadCapture() {
+      // A controller button cannot be combined with the Ctrl/Alt selector.
+      if (props.noPad || props.noModKeys || padListener) return;
+
+      padListener = Host.onEvent("MAIN->CLIENT::gamepad-combo", (e) => {
+        ctx.emit("update:modelValue", e.shortcut);
+      });
+      Host.sendEvent({
+        name: "CLIENT->MAIN::gamepad-capture",
+        payload: { active: true },
+      });
+    }
+
+    function stopPadCapture() {
+      if (!padListener) return;
+
+      padListener.abort();
+      padListener = undefined;
+      Host.sendEvent({
+        name: "CLIENT->MAIN::gamepad-capture",
+        payload: { active: false },
+      });
+    }
+
+    onBeforeUnmount(stopPadCapture);
+
     return {
       t,
+      startPadCapture,
+      stopPadCapture,
       handleKeyup(e: KeyboardEvent) {
         e.preventDefault();
         e.stopPropagation();
@@ -44,6 +85,7 @@ export default defineComponent({
           }
           return;
         }
+        if (props.padOnly) return;
 
         let { code, ctrlKey, shiftKey, altKey } = e;
 

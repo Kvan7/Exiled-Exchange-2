@@ -130,6 +130,8 @@ export interface Config {
   configVersion: number;
   leagueId?: string;
   overlayKey: string;
+  /** Controller combo that also toggles the overlay, e.g. "Pad Back + Pad Y". */
+  overlayPadKey?: string | null;
   overlayBackground: string;
   overlayBackgroundClose: boolean;
   hideOverlayOnBlur: boolean;
@@ -739,6 +741,12 @@ function getConfigForHost(): HostConfig {
     shortcut: config.overlayKey,
     action: { type: "toggle-overlay" },
   });
+  if (config.overlayPadKey) {
+    actions.push({
+      shortcut: config.overlayPadKey,
+      action: { type: "toggle-overlay" },
+    });
+  }
   const itemCheck = AppConfig("item-check") as ItemCheckWidget;
   if (itemCheck.wikiKey) {
     actions.push({
