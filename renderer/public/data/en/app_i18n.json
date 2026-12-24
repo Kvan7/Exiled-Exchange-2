@@ -369,7 +369,7 @@
     "clear_hotkey": "You can clear hotkey by pressing Backspace",
     "overlay": "Overlay",
     "overlay_controller": "Overlay (controller)",
-    "controller_hotkey": "For a controller, click a field, then press the buttons and let go",
+    "controller_hotkey": "For a controller, click a field, then press the buttons and let go. Circle / B cancels",
     "stash_scroll": "Stash tab scrolling",
     "delve_grid": "Grid for Delve Chart",
     "window_title": "PoE window title",

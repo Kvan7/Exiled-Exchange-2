@@ -72,6 +72,10 @@ export class Shortcuts {
           payload: { shortcut },
         });
       },
+      {
+        hasFocus: () => overlay.isInteractable && overlay.isFocused,
+        close: overlay.assertGameActive,
+      },
     );
     this.server.onEventAnyClient("CLIENT->MAIN::gamepad-capture", (e) => {
       this.gamepad.setRecording(e.active);

@@ -1,5 +1,6 @@
 <template>
   <input
+    ref="input"
     @keyup="handleKeyup"
     @keydown.prevent
     @focus="startPadCapture"
@@ -11,7 +12,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onBeforeUnmount, PropType } from "vue";
+import { defineComponent, onBeforeUnmount, PropType, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { KeyToCode, hotkeyToString } from "@ipc/KeyToCode";
 import { Host } from "@/web/background/IPC";
@@ -43,6 +44,7 @@ export default defineComponent({
   setup(props, ctx) {
     const { t } = useI18n();
 
+    const input = ref<HTMLInputElement>();
     let padListener: AbortController | undefined;
 
     function startPadCapture() {
@@ -50,7 +52,12 @@ export default defineComponent({
       if (props.noPad || props.noModKeys || padListener) return;
 
       padListener = Host.onEvent("MAIN->CLIENT::gamepad-combo", (e) => {
-        ctx.emit("update:modelValue", e.shortcut);
+        // B (Circle) alone leaves the field without changing it.
+        if (e.shortcut !== "Pad B") {
+          ctx.emit("update:modelValue", e.shortcut);
+        }
+        // Give the buttons back to the controller mouse.
+        input.value?.blur();
       });
       Host.sendEvent({
         name: "CLIENT->MAIN::gamepad-capture",
@@ -73,6 +80,7 @@ export default defineComponent({
 
     return {
       t,
+      input,
       startPadCapture,
       stopPadCapture,
       handleKeyup(e: KeyboardEvent) {

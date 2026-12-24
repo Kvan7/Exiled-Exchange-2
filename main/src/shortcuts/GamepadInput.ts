@@ -6,13 +6,15 @@ import {
   isTriggerPressed,
 } from "../../../ipc/GamepadCombo";
 import type { Logger } from "../RemoteLogger";
+import { createWinMouse } from "../windowing/WinMouse";
+import { ControllerMouse } from "./ControllerMouse";
 
 type SdlModule = typeof Sdl;
 type Pad = Sdl.Sdl.Controller.ControllerInstance;
 
 // State is polled on a timer. Do not add listeners with `.on()`: that switches
 // the library to a busy poll which costs about a quarter of a CPU core.
-const POLL_MS = 33;
+const POLL_MS = 16;
 
 const SDL_BUTTONS: Array<[Sdl.Sdl.Controller.Button, PadButton]> = [
   ["guide", "Guide"],
@@ -41,8 +43,16 @@ export class GamepadInput {
   private timer?: ReturnType<typeof setInterval>;
   private pads = new Map<
     number,
-    { pad: Pad; combo: PadComboDetector; recorder: PadComboRecorder }
+    {
+      pad: Pad;
+      combo: PadComboDetector;
+      recorder: PadComboRecorder;
+      pointer?: ControllerMouse;
+    }
   >();
+
+  private mouse?: ReturnType<typeof createWinMouse>;
+  private lastPoll = 0;
 
   private hasHotkeys = false;
   private recording = false;
@@ -51,6 +61,7 @@ export class GamepadInput {
     private logger: Logger,
     private onPress: (shortcut: string) => void,
     private onRecord: (shortcut: string) => void,
+    private overlay: { hasFocus: () => boolean; close: () => void },
   ) {}
 
   setHasHotkeys(hasHotkeys: boolean) {
@@ -109,7 +120,8 @@ export class GamepadInput {
   private stop() {
     clearInterval(this.timer);
     this.timer = undefined;
-    for (const { pad } of this.pads.values()) {
+    for (const { pad, pointer } of this.pads.values()) {
+      pointer?.release();
       if (!pad.closed) pad.close();
     }
     this.pads.clear();
@@ -118,8 +130,20 @@ export class GamepadInput {
   private poll() {
     try {
       this.syncDevices();
-      for (const { pad, combo, recorder } of this.pads.values()) {
+      const now = performance.now();
+      const seconds = (now - this.lastPoll) / 1000;
+      this.lastPoll = now;
+      const hasFocus = this.overlay.hasFocus();
+
+      for (const { pad, combo, recorder, pointer } of this.pads.values()) {
         const held = heldButtons(pad);
+        const { leftStickX, leftStickY, rightStickY } = pad.axes;
+        pointer?.update(
+          { held, leftX: leftStickX, leftY: leftStickY, rightY: rightStickY },
+          seconds,
+          // While a hotkey field records, buttons belong to the binding.
+          hasFocus && !this.recording,
+        );
         // Keep both up to date, so ending a recording does not fire a hotkey.
         const pressed = combo.update(held);
         const recorded = recorder.update(held);
@@ -135,12 +159,24 @@ export class GamepadInput {
     }
   }
 
+  private createPointer() {
+    try {
+      this.mouse ??= createWinMouse();
+    } catch (e) {
+      // Hotkeys still work without it.
+      this.logger.write(`error [Gamepad] No controller mouse: ${e}`);
+      return undefined;
+    }
+    return new ControllerMouse(this.mouse, this.overlay.close);
+  }
+
   private syncDevices() {
     const { controller } = this.sdl!;
     const devices = controller.devices;
 
-    for (const [id, { pad }] of this.pads) {
+    for (const [id, { pad, pointer }] of this.pads) {
       if (pad.closed || !devices.some((device) => device.id === id)) {
+        pointer?.release();
         if (!pad.closed) pad.close();
         this.pads.delete(id);
       }
@@ -155,7 +191,8 @@ export class GamepadInput {
       combo.update(heldButtons(pad));
       const recorder = new PadComboRecorder();
       recorder.update(heldButtons(pad));
-      this.pads.set(device.id, { pad, combo, recorder });
+      const pointer = this.createPointer();
+      this.pads.set(device.id, { pad, combo, recorder, pointer });
       this.logger.write(`info [Gamepad] Connected: ${device.name}`);
     }
   }
