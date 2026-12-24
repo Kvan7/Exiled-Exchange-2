@@ -76,7 +76,7 @@
             /></a>
           </div> -->
         </div>
-        <div class="layout-column grow bg-gray-900 text-gray-100">
+        <div class="layout-column min-w-0 grow bg-gray-900 text-gray-100">
           <div class="grow overflow-y-auto rounded-tl bg-gray-800">
             <component
               v-if="configClone"
