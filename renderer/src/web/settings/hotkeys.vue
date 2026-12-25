@@ -3,6 +3,9 @@
     <div class="mb-2 rounded bg-gray-700 px-2 py-1 leading-none">
       <i class="fas fa-info-circle"></i> {{ t("settings.clear_hotkey") }}
     </div>
+    <div class="mb-2 rounded bg-gray-700 px-2 py-1 leading-none">
+      <i class="fas fa-gamepad"></i> {{ t("settings.controller_hotkey") }}
+    </div>
     <div class="mb-8 flex flex-col gap-4">
       <HotkeysGeneric :hotkeys="hotkeys" />
     </div>
@@ -77,6 +80,21 @@ const hotkeys = computed<HotkeySchema[]>(() => {
       translationKey: "settings.overlay",
       config: _configModelValue(props.config, "overlayKey"),
       required: true,
+      // This key is also handled by the overlay window, so keyboard only.
+      noPad: true,
+    },
+    {
+      translationKey: "settings.overlay_controller",
+      // Absent from the config until a combo is first bound.
+      config: {
+        get value() {
+          return props.config.overlayPadKey ?? null;
+        },
+        set value(value: string | null) {
+          props.config.overlayPadKey = value;
+        },
+      },
+      padOnly: true,
     },
     {
       translationKey: "map_check.name",
