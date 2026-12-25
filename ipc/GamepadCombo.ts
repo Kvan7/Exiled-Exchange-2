@@ -32,13 +32,9 @@ export const PAD_BUTTONS = [
 
 export type PadButton = (typeof PAD_BUTTONS)[number];
 
-/**
- * Takes a trigger value as @kmamal/sdl reports it. A released trigger reads 0
- * until SDL has recorded the raw axis's starting position, and 0.5 after that.
- * Fully pressed reads 1 in both cases.
- */
+/** Takes an SDL trigger value: 0 when released, 1 when fully pressed. */
 export function isTriggerPressed(value: number) {
-  return value > 0.75;
+  return value > 0.5;
 }
 
 /** True if the shortcut mentions a controller button, even if malformed. */

@@ -8,6 +8,7 @@ import {
 import type { Logger } from "../RemoteLogger";
 import { createWinMouse } from "../windowing/WinMouse";
 import { ControllerMouse } from "./ControllerMouse";
+import { createAxisReader, PadAxes } from "./SdlAxes";
 
 type SdlModule = typeof Sdl;
 type Pad = Sdl.Sdl.Controller.ControllerInstance;
@@ -40,6 +41,7 @@ const SDL_BUTTONS: Array<[Sdl.Sdl.Controller.Button, PadButton]> = [
 
 export class GamepadInput {
   private sdl?: SdlModule;
+  private readAxes?: ReturnType<typeof createAxisReader>;
   private timer?: ReturnType<typeof setInterval>;
   private pads = new Map<
     number,
@@ -92,7 +94,7 @@ export class GamepadInput {
   }
 
   private load() {
-    if (this.sdl) return true;
+    if (this.sdl && this.readAxes) return true;
 
     // Windows only until the library is verified elsewhere.
     if (process.platform !== "win32") {
@@ -110,6 +112,7 @@ export class GamepadInput {
       // Loaded on demand, so users without controller hotkeys never load SDL.
       // eslint-disable-next-line @typescript-eslint/no-var-requires
       this.sdl = require("@kmamal/sdl") as SdlModule;
+      this.readAxes = createAxisReader();
       return true;
     } catch (e) {
       this.logger.write(`error [Gamepad] Failed to load SDL: ${e}`);
@@ -136,10 +139,13 @@ export class GamepadInput {
       const hasFocus = this.overlay.hasFocus();
 
       for (const { pad, combo, recorder, pointer } of this.pads.values()) {
-        const held = heldButtons(pad);
-        const { leftStickX, leftStickY, rightStickY } = pad.axes;
+        // Reading the buttons also updates the state the axes are read from.
+        const { buttons } = pad;
+        const axes = this.readAxes!(pad.device.id);
+        const held = heldButtons(buttons, axes);
+        const { leftX, leftY, rightY } = axes;
         pointer?.update(
-          { held, leftX: leftStickX, leftY: leftStickY, rightY: rightStickY },
+          { held, leftX, leftY, rightY },
           seconds,
           // While a hotkey field records, buttons belong to the binding.
           hasFocus && !this.recording,
@@ -188,9 +194,10 @@ export class GamepadInput {
       const pad = controller.openDevice(device);
       const combo = new PadComboDetector();
       // Buttons already held when the pad is opened are not new presses.
-      combo.update(heldButtons(pad));
+      const held = heldButtons(pad.buttons, this.readAxes!(device.id));
+      combo.update(held);
       const recorder = new PadComboRecorder();
-      recorder.update(heldButtons(pad));
+      recorder.update(held);
       const pointer = this.createPointer();
       this.pads.set(device.id, { pad, combo, recorder, pointer });
       this.logger.write(`info [Gamepad] Connected: ${device.name}`);
@@ -198,8 +205,7 @@ export class GamepadInput {
   }
 }
 
-function heldButtons(pad: Pad) {
-  const { buttons, axes } = pad;
+function heldButtons(buttons: Pad["buttons"], axes: PadAxes) {
   const held = SDL_BUTTONS.filter(([name]) => buttons[name]).map(
     ([, button]) => button,
   );

@@ -15,9 +15,9 @@ describe("controller shortcuts", () => {
     expect(isPadShortcut("PageUp")).toBe(false);
   });
 
-  it("treats a released trigger as released in both library states", () => {
+  it("counts a trigger as pressed past half way", () => {
     expect(isTriggerPressed(0)).toBe(false);
-    expect(isTriggerPressed(32768 / 65535)).toBe(false);
+    expect(isTriggerPressed(0.4)).toBe(false);
     expect(isTriggerPressed(1)).toBe(true);
   });
 
