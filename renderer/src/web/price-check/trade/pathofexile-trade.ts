@@ -2088,7 +2088,9 @@ function buildMageBloodNotFilter(
   // KNOWN 1 DUP 1, KNOWN 2 DUP 1, KNOWN 1 DUP 2
 
   if (dupCount !== 1 && dupCount !== 2) {
-    throw new Error(`Unsupported dupCount: ${dupCount}, this should be unreachable`);
+    throw new Error(
+      `Unsupported dupCount: ${dupCount}, this should be unreachable`,
+    );
   }
 
   // add existing
