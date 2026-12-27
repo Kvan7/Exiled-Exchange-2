@@ -44,6 +44,7 @@ export default defineComponent({
       config.formattableText = "";
       config.txtPath = "";
       config.variables = [];
+      config.pauseAutoIncrements = false;
 
       wm.show(config.wmId);
     }

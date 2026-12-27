@@ -10,17 +10,37 @@ export enum AutoIncrement {
   ClientLogEvent = "client_log_event",
 }
 
+export interface CountingVariable {
+  id: string;
+  hotkey: string | null;
+  value: number;
+  increment: number;
+  autoIncrement:
+    | {
+        // remaining without extra data
+        type:
+          | AutoIncrement.None
+          | AutoIncrement.AnyZone
+          | AutoIncrement.Hideout
+          | AutoIncrement.Map;
+      }
+    | {
+        type: AutoIncrement.SpecificZone;
+        zone: string | null;
+      }
+    | {
+        type: AutoIncrement.ClientLogEvent;
+        logEvent: ClientLogInfoType | null;
+      };
+}
+
 export interface CounterWidget extends Widget {
   anchor: Anchor;
   formattableText: string;
   txtPath: string;
-  variables: Array<{
-    id: string;
-    hotkey: string | null;
-    value: number;
-    increment: number;
-    autoIncrement: AutoIncrement;
-    zone: string | null;
-    clientLogEvent: ClientLogInfoType | null;
-  }>;
+  pauseAutoIncrements: boolean;
+  /**
+   * Element for each counter this is tracking, order only defines how they show up in ee2 ui
+   */
+  variables: CountingVariable[];
 }

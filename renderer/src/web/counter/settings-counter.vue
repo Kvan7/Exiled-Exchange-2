@@ -12,25 +12,12 @@
 
     <div class="max-w-md p-2">
       <div class="mb-4 flex flex-col gap-y-4">
-        <div
-          class="flex flex-col gap-y-1"
+        <single-counter
           v-for="(variable, idx) in variables"
           :key="idx"
-        >
-          <div class="flex gap-x-2">
-            <input
-              v-model.trim="variable.id"
-              class="font-poe block w-48 rounded bg-gray-900 px-1"
-            />
-          </div>
-          <div class="flex gap-x-2">
-            <div class="ml-1">{{ t("settings.chat_cmd_send") }}</div>
-            <button @click="removeVariable(idx)" class="ml-auto text-gray-500">
-              {{ t("Remove") }}
-            </button>
-            <hotkey-input v-model="variable.hotkey" class="w-48" />
-          </div>
-        </div>
+          :index="idx"
+          :variable="variable"
+        />
       </div>
       <button
         @click="addVariable"
@@ -66,10 +53,11 @@ import { configModelValue, configProp, findWidget } from "../settings/utils";
 import { AutoIncrement, CounterWidget } from "./widget";
 import HotkeyInput from "@/web/settings/HotkeyInput.vue";
 import UiToggle from "@/web/ui/UiToggle.vue";
+import SingleCounter from "./SingleCounter.vue";
 
 export default defineComponent({
   name: "counter.name",
-  components: { UiCheckbox, HotkeyInput, UiToggle },
+  components: { UiCheckbox, HotkeyInput, UiToggle, SingleCounter },
   props: configProp(),
   setup(props) {
     const configCounterWidget = computed(() =>
@@ -91,9 +79,9 @@ export default defineComponent({
           hotkey: null,
           value: 0,
           increment: 1,
-          autoIncrement: AutoIncrement.None,
-          zone: null,
-          clientLogEvent: null,
+          autoIncrement: {
+            type: AutoIncrement.None,
+          },
         });
       },
       removeVariable(idx: number) {
