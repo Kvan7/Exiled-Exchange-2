@@ -1,16 +1,16 @@
 <template>
   <Widget :config="config" move-handles="corners" :inline-edit="false">
     <div
-      class="widget-default-style p-1 flex flex-col overflow-y-auto min-h-0"
+      class="widget-default-style flex min-h-0 flex-col overflow-y-auto p-1"
       style="min-width: 5rem"
     >
-      <div class="text-gray-100 p-1 flex items-center justify-between gap-4">
+      <div class="flex items-center justify-between gap-4 p-1 text-gray-100">
         <span class="truncate">{{ config.wmTitle || "Untitled" }}</span>
         <ui-toggle v-if="hasHotkeys" v-model="config.enableHotkeys">{{
           t("stash_search.enable_keys")
         }}</ui-toggle>
       </div>
-      <div class="flex flex-col gap-y-1 overflow-y-auto min-h-0">
+      <div class="flex min-h-0 flex-col gap-y-1 overflow-y-auto">
         <button
           v-for="entry in config.entries"
           :key="entry.id"
@@ -155,7 +155,7 @@ const { t } = useI18n();
   @apply rounded;
   @apply max-w-sm;
   @apply p-2 leading-4;
-  @apply text-gray-100 bg-gray-800;
+  @apply bg-gray-800 text-gray-100;
   text-align: left;
   overflow: hidden;
   white-space: nowrap;
@@ -169,8 +169,8 @@ const { t } = useI18n();
 .hotkey {
   text-align: center;
   display: inline-block;
-  @apply text-black bg-gray-400;
+  @apply bg-gray-400 text-black;
   @apply rounded;
-  @apply px-1 ml-1;
+  @apply ml-1 px-1;
 }
 </style>

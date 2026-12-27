@@ -1,7 +1,7 @@
 <template>
   <div class="flex">
     <button @click="handleClick" :class="[$style.cycleBtn, btnStyle().bg]">
-      <i class="text-center w-4 shrink-0" :class="btnStyle().icon" />
+      <i class="w-4 shrink-0 text-center" :class="btnStyle().icon" />
       <ItemModifierText
         class="truncate"
         :text="stat.matcher"

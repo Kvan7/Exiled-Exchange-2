@@ -126,7 +126,7 @@ export default defineComponent({
 
 <style lang="postcss" module>
 .btn {
-  @apply bg-gray-900 rounded;
+  @apply rounded bg-gray-900;
   @apply border border-transparent;
   @apply pr-1;
   line-height: 1.25rem;
@@ -145,7 +145,7 @@ export default defineComponent({
   &:hover,
   &:focus {
     @apply bg-gray-700;
-    @apply -my-px border-t border-b border-gray-500;
+    @apply -my-px border-b border-t border-gray-500;
   }
 
   &::placeholder {

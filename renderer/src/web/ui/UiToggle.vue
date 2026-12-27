@@ -1,9 +1,5 @@
 <template>
-  <button
-    @click="updateInput"
-    class="flex items-center"
-    style="height: 1.375rem"
-  >
+  <button @click="updateInput" class="flex items-center">
     <i v-if="modelValue" class="fas fa-toggle-on pr-1 text-gray-300"></i>
     <i v-else class="fas fa-toggle-off pr-1 text-gray-600"></i>
     <slot />
@@ -31,3 +27,16 @@ export default defineComponent({
   },
 });
 </script>
+
+<style lang="postcss" module>
+.toggle {
+  display: flex;
+  align-items: center;
+  height: 1.375rem;
+
+  &:disabled,
+  &:disabled > i {
+    @apply text-gray-600;
+  }
+}
+</style>

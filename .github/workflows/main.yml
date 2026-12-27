@@ -20,8 +20,6 @@ jobs:
         node-version: 24
     - run: npm ci
       working-directory: ./renderer
-    - run: npm run make-index-files
-      working-directory: ./renderer
     - run: npm run lint
       working-directory: ./renderer
     - run: npm run build
@@ -36,7 +34,7 @@ jobs:
     needs: renderer
     strategy:
       matrix:
-        os: [windows-2025, ubuntu-22.04, macos-14]
+        os: [windows-2025, ubuntu-22.04, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v6

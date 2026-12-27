@@ -25,7 +25,7 @@ def extract_version_from_bug_report():
 def extract_version_from_config():
     with open("docs/.vitepress/config.js", "r") as file:
         content = file.read()
-    match = re.search(r"appVersion: \'(\d+\.\d+\.\d+)\'", content)
+    match = re.search(r"appVersion: \"(\d+\.\d+\.\d+)\"", content)
     if match:
         return match.group(1)
     return None

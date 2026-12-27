@@ -19,7 +19,7 @@
       >
         <div
           v-for="socket in sockets"
-          class="w-8 h-8 bg-no-repeat bg-center bg-[size:2rem]"
+          class="h-8 w-8 bg-[size:2rem] bg-center bg-no-repeat"
           :class="$style[`t-${socket.type}-${socket.item ?? 'empty'}`]"
         />
       </div>
@@ -68,7 +68,7 @@ export default defineComponent({
 }
 
 .icon-container {
-  @apply inline-block relative bg-contain bg-no-repeat align-top;
+  @apply relative inline-block bg-contain bg-no-repeat align-top;
 }
 
 .socket-w1 {

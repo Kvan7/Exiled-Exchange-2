@@ -1,3 +1,4 @@
+import { isWayland } from "./windowing/wayland";
 import path from "path";
 import { app, Tray, Menu, shell, nativeImage, dialog } from "electron";
 import type { ServerEvents } from "./server";
@@ -77,12 +78,4 @@ export class AppTray {
 
     this.tray.setContextMenu(contextMenu);
   }
-}
-
-function isWayland(): boolean {
-  return (
-    process.platform === "linux" &&
-    (process.env.XDG_SESSION_TYPE === "wayland" ||
-      Boolean(process.env.WAYLAND_DISPLAY))
-  );
 }

@@ -32,8 +32,8 @@ warnings on Windows and [macOS](https://support.apple.com/en-us/HT202491#openany
   - ✔ Windowed Fullscreen, Windowed
   - ❌ Fullscreen
 - PoE language
-  - ✔ English, Russian, Portuguese, French, German, Spanish, Korean, Traditional Chinese, Japanese
-  - ❌ Thai
+  - ✔ English, Russian, Portuguese, French, German, Spanish, Korean, Traditional Chinese, Japanese, Thai
+  - ❌ Simplified Chinese, Turkish
 
 Translation status for each language:
 

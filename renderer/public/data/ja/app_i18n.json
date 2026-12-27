@@ -80,6 +80,7 @@
     "info": "アイテム情報",
     "corrupted": "コラプト",
     "not_corrupted": "非コラプト",
+    "twice_corrupted": "ダブルコラプト状態",
     "mod_tier": "ティア: {0}",
     "mod_rank": "ランク: {0}",
     "mod_pseudo": "疑似",
@@ -155,7 +156,10 @@
     "weapon_spear": "槍",
     "weapon_flail": "フレイル",
     "armour_buckler": "バックラー",
-    "weapon_talisman": "タリスマン"
+    "weapon_talisman": "タリスマン",
+    "armour_towershield": "盾",
+    "armour_crestshield": "盾",
+    "armour_targe": "盾"
   },
   "filters": {
     "selected_some": "スタット {1}つの内{0}",

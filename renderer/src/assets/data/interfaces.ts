@@ -33,12 +33,13 @@ export enum StatBetter {
 
 export interface Stat {
   ref: string;
-  dp?: true;
+  dp?: true; // rarely also number
   matchers: StatMatcher[];
   better: StatBetter;
   fromAreaMods?: true;
   fromUberAreaMods?: true;
   fromHeistAreaMods?: true;
+  isSocketBound?: true;
   anointments?: Array<{ roll: number; oils: string }>; // Ring anointments
   trade: {
     inverted?: true;
@@ -49,6 +50,42 @@ export interface Stat {
     };
   };
 }
+
+export interface StatGroup {
+  resolve: StatGroupResolver;
+  stats: Stat[];
+}
+
+export type StatOrGroup = Stat | StatGroup;
+
+export type StatGroupResolver =
+  | {
+      strat: "select";
+      test: Array<string | null>;
+    }
+  | {
+      strat: "filter";
+      test: Array<string | null>;
+    }
+  | {
+      strat: "with-ref";
+      test: Array<string | null>;
+    }
+  | {
+      strat: "only-type";
+      test: Array<{ [type: string]: string } | null>;
+    }
+  | {
+      strat: "trivial-merge";
+    }
+  | {
+      strat: "percent-merge";
+      kind: Array<"percent" | "value">;
+    }
+  | {
+      strat: "flag-merge";
+      kind: Array<"flag" | "value">;
+    };
 
 export interface DropEntry {
   query: string[];
@@ -63,6 +100,7 @@ export interface BaseType {
   w?: number;
   h?: number;
   tradeTag?: string;
+  exchangeable?: true;
   tradeDisc?: string;
   disc?: {
     propAR?: true;
@@ -98,13 +136,16 @@ export interface BaseType {
     ev?: [min: number, max: number];
     es?: [min: number, max: number];
   };
-  augment?: Array<{
-    categories: ItemCategory[];
-    string: string;
-    values: number[];
-    tradeId?: string[];
-  }>;
+  augment?: AugmentLineData[];
   tags: string[];
+}
+
+export interface AugmentLineData {
+  categories: ItemCategory[];
+  string: string;
+  values: number[];
+  tradeId?: string[];
+  socketBound: boolean;
 }
 
 export interface TranslationDict {
@@ -207,6 +248,21 @@ export interface TranslationDict {
   REQUIRES: string;
   CHARM_SLOTS: string;
   BASE_SPIRIT: string;
+  LIFE_TAG: string;
+  MANA_TAG: string;
+  ARMOUR_TAG: string;
+  EVASION_TAG: string;
+  ENERGY_SHIELD_TAG: string;
+  PHYSICAL_TAG: string;
+  FIRE_TAG: string;
+  COLD_TAG: string;
+  LIGHTNING_TAG: string;
+  CHAOS_TAG: string;
+  ATTACK_TAG: string;
+  CASTER_TAG: string;
+  SPEED_TAG: string;
+  ATTRIBUTE_TAG: string;
+  MINION_TAG: string;
   // ---
   CHAT_SYSTEM: RegExp;
   CHAT_TRADE: RegExp;
@@ -222,6 +278,7 @@ export interface TranslationDict {
   COLD_DAMAGE: string;
   PRICE_NOTE: string;
   WAYSTONE_TIER: string;
+  WAYSTONE_MONSTER_LEVEL: string;
   WAYSTONE_REVIVES: string;
   WAYSTONE_PACK_SIZE: string;
   WAYSTONE_MAGIC_MONSTERS: string;
@@ -295,15 +352,40 @@ export interface AugmentData {
  * Value is each option that the value could be for, ie stat for armour or weapon.
  */
 export interface AugmentDataByAugment {
-  [augment: string]: AugmentData[];
+  [augment: string]: AugmentData[] | undefined;
 }
 export interface AugmentDataByTradeId {
-  [tradeId: string]: Array<{
-    augment: string;
-    baseStat: string;
-    values: number[];
-    id: string;
-    categories: ItemCategory[];
-    icon: string;
-  }>;
+  [tradeId: string]:
+    | Array<{
+        refName: string;
+        augment: string;
+        baseStat: string;
+        values: number[];
+        id: string;
+        categories: ItemCategory[];
+        icon: string;
+      }>
+    | undefined;
+}
+
+export interface AugmentGroup<T> {
+  Rune: {
+    Lesser: T[];
+    Normal: T[];
+    Greater: T[];
+    Perfect: T[];
+    Other: T[];
+  };
+  Legacy: T[];
+  SoulCore: {
+    Normal: T[];
+    Special: T[];
+  };
+  Idol: T[];
+  Other: T[];
+}
+
+export interface CatalystGroup<T> {
+  Normal: T;
+  Refined: T;
 }

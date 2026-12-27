@@ -6,6 +6,7 @@ export interface ItemCheckWidget extends Widget {
   wikiKey: string | null;
   poedbKey: string | null;
   craftOfExileKey: string | null;
+  filterBladeKey: string | null;
   stashSearchKey: string | null;
   samePricedKey: string | null;
   samePricedType: "price" | "both";

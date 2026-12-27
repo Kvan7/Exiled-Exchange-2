@@ -6,30 +6,20 @@ import {
   FiltersCreationContext,
 } from "./create-stat-filters";
 import { propToFilter } from "./pseudo/item-property";
-import { createFilters } from "./create-item-filters";
-import { PriceCheckWidget } from "@/web/overlay/widgets";
+import {
+  createFilters,
+  CreateOptions as CreateFiltersOptions,
+} from "./create-item-filters";
 
 export const PRESET_UNIQUES = new Set(["Mageblood"]);
 
+type CreatePresetsOptions = Omit<CreateFiltersOptions, "exact"> & {
+  searchStatRange: number;
+};
+
 export function createUniquePresets(
   item: ParsedItem,
-  opts: {
-    league: string;
-    currency: string | undefined;
-    listingType:
-      | "securable"
-      | "any"
-      | "online"
-      | "available"
-      | "onlineleague"
-      | undefined;
-    collapseListings: "app" | "api";
-    activateStockFilter: boolean;
-    searchStatRange: number;
-    useEn: boolean;
-    defaultAllSelected: boolean;
-    autoFillEmptyAugmentSockets: PriceCheckWidget["autoFillEmptyRuneSockets"];
-  },
+  opts: CreatePresetsOptions,
 ): {
   presets: FilterPreset[];
   active: string;
@@ -127,7 +117,9 @@ function createMagebloodFilters(
 
   ctx.filters.push(
     ...legacies.map((mod) => {
-      const source = mod.sources[0];
+      // copy to not modify original, causing infinite refEffect loop
+      const copiedMod = JSON.parse(JSON.stringify(mod));
+      const source = copiedMod.sources[0];
       source.contributes = {
         value: 0,
         min: 0,
@@ -135,8 +127,8 @@ function createMagebloodFilters(
         option: source.contributes?.option,
       };
 
-      mod.sources = [source];
-      const f = calculatedStatToFilter(mod, ctx.searchInRange, item);
+      copiedMod.sources = [source];
+      const f = calculatedStatToFilter(copiedMod, ctx.searchInRange, item);
       f.roll = undefined;
 
       return f;

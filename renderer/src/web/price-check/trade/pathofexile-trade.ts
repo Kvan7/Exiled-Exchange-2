@@ -17,8 +17,13 @@ import {
   adjustRateLimits,
   RATE_LIMIT_RULES,
   preventQueueCreation,
+  CONVERT_CURRENCY,
 } from "./common";
-import { STAT_BY_REF, CLIENT_STRINGS as _$ } from "@/assets/data";
+import {
+  pseudoStatByRef,
+  CLIENT_STRINGS as _$,
+  resolveFirstStatRef,
+} from "@/assets/data";
 import { RateLimiter } from "./RateLimiter";
 import { ModifierType } from "@/parser/modifiers";
 import { Cache } from "./Cache";
@@ -54,8 +59,11 @@ export const CATEGORY_TO_TRADE_ID = new Map([
   [ItemCategory.Ring, "accessory.ring"],
   [ItemCategory.RuneDagger, "weapon.runedagger"],
   [ItemCategory.Sceptre, "weapon.sceptre"],
-  [ItemCategory.Shield, "armour.shield"],
+  [ItemCategory.TowerShield, "armour.towershield"],
+  [ItemCategory.Targe, "armour.targe"],
+  [ItemCategory.CrestShield, "armour.crestshield"],
   [ItemCategory.Staff, "weapon.staff"],
+  [ItemCategory.Trap, "weapon.trap"],
   [ItemCategory.TwoHandedAxe, "weapon.twoaxe"],
   [ItemCategory.TwoHandedMace, "weapon.twomace"],
   [ItemCategory.TwoHandedSword, "weapon.twosword"],
@@ -103,19 +111,6 @@ const TOTAL_MODS_TEXT = {
 //   [ItemInfluence.Redeemer]: 'Has Redeemer Influence',
 //   [ItemInfluence.Warlord]: 'Has Warlord Influence'
 // }
-
-const CONVERT_CURRENCY: Record<string, string> = {
-  "greater-orb-of-transmutation": "G. transmute",
-  "perfect-orb-of-transmutation": "P. transmute",
-  "greater-orb-of-augmentation": "G. aug",
-  "perfect-orb-of-augmentation": "P. aug",
-  "greater-chaos-orb": "G. chaos",
-  "perfect-chaos-orb": "P. chaos",
-  "greater-regal-orb": "G. regal",
-  "perfect-regal-orb": "P. regal",
-  "greater-exalted-orb": "G. exalted",
-  "perfect-exalted-orb": "P. exalted",
-};
 
 enum TradePropType {
   Unused,
@@ -261,25 +256,27 @@ interface FilterRange {
   max?: number;
 }
 
+interface TradeStatFilterGroup {
+  type: "and" | "if" | "count" | "not";
+  value?: FilterRange;
+  filters: Array<{
+    id: string;
+    value?: {
+      min?: number;
+      max?: number;
+      option?: number | string;
+    };
+    disabled?: boolean;
+  }>;
+  disabled?: boolean;
+}
+
 interface TradeRequest {
   query: {
     status: { option: "available" | "securable" | "online" | "any" };
     name?: string | { discriminator: string; option: string };
     type?: string | { discriminator: string; option: string };
-    stats: Array<{
-      type: "and" | "if" | "count" | "not";
-      value?: FilterRange;
-      filters: Array<{
-        id: string;
-        value?: {
-          min?: number;
-          max?: number;
-          option?: number | string;
-        };
-        disabled?: boolean;
-      }>;
-      disabled?: boolean;
-    }>;
+    stats: TradeStatFilterGroup[];
     filters: {
       type_filters?: {
         filters: {
@@ -648,7 +645,7 @@ export function createTradeRequest(
     propSet(
       query.filters,
       "type_filters.filters.rarity.option",
-      filters.rarity.value,
+      filters.rarity.disabled ? "nonunique" : filters.rarity.value,
     );
   }
 
@@ -804,6 +801,18 @@ export function createTradeRequest(
       String(filters.corrupted.value),
     );
   }
+  if (
+    filters.corrupted?.value === true &&
+    filters.corrupted.twice === false &&
+    filters.corrupted &&
+    (!filters.sanctified || (filters.sanctified && filters.sanctified.disabled))
+  ) {
+    propSet(
+      query.filters,
+      "misc_filters.filters.twice_corrupted.option",
+      String(filters.corrupted.twice),
+    );
+  }
 
   if (filters.fractured?.value === false) {
     propSet(
@@ -864,7 +873,7 @@ export function createTradeRequest(
   for (const stat of stats) {
     if (stat.tradeId[0] === "item.has_empty_modifier") {
       const TARGET_ID = {
-        EMPTY_MODIFIERS: STAT_BY_REF(
+        EMPTY_MODIFIERS: pseudoStatByRef(
           TOTAL_MODS_TEXT.EMPTY_MODIFIERS[stat.option!.value],
         )!.trade.ids[ModifierType.Pseudo][0],
       };
@@ -887,9 +896,8 @@ export function createTradeRequest(
       stat.statRef === "#% increased Charge Recovery" &&
       !stats.some((s) => s.statRef === "#% increased effect")
     ) {
-      const reducedEffectId = STAT_BY_REF("#% increased effect")!.trade.ids[
-        ModifierType.Explicit
-      ][0];
+      const reducedEffectId = resolveFirstStatRef("#% increased effect")!.trade
+        .ids[ModifierType.Explicit][0];
       query.stats.push({
         type: "not",
         disabled: stat.disabled,
@@ -908,10 +916,14 @@ export function createTradeRequest(
         Object.values(ids)
           .flat()
           .map((id) => ({ id }));
-      const fireIds = mapIds(STAT_BY_REF("Adds # to # Fire Damage")!.trade.ids);
-      const coldIds = mapIds(STAT_BY_REF("Adds # to # Cold Damage")!.trade.ids);
+      const fireIds = mapIds(
+        resolveFirstStatRef("Adds # to # Fire Damage")!.trade.ids,
+      );
+      const coldIds = mapIds(
+        resolveFirstStatRef("Adds # to # Cold Damage")!.trade.ids,
+      );
       const lightningIds = mapIds(
-        STAT_BY_REF("Adds # to # Lightning Damage")!.trade.ids,
+        resolveFirstStatRef("Adds # to # Lightning Damage")!.trade.ids,
       );
 
       const selectedType = stat.option!.value as ItemIsElementalModifier;
@@ -1191,7 +1203,21 @@ export function createTradeRequest(
   // }
 
   const qAnd = query.stats[0];
+  let qNot: TradeStatFilterGroup | null = null;
   for (const stat of stats) {
+    if (stat.not) {
+      if (!qNot) {
+        qNot = {
+          type: "not",
+          disabled: false,
+          filters: [],
+        };
+        query.stats.push(qNot);
+      }
+      qNot.filters.push(tradeIdToQuery(stat.tradeId[0], stat));
+      continue;
+    }
+
     if (stat.statRef === "Only affects Passives in # Ring") {
       const metaSource = stat.roll!;
       const metamorphosisCount = metaSource.bounds!.max;
@@ -1226,27 +1252,27 @@ export function createTradeRequest(
 
   if (filters.veiled && !filters.veiled.disabled) {
     propSet(query.filters, "misc_filters.filters.veiled.option", String(true));
-    const veiledCount = filters.veiled.veiledCount;
-
-    // HACK: add pseudo stat for veiled count(dont want on my ui though)
-    qAnd.filters.push(
-      tradeIdToQuery("pseudo.pseudo_number_of_unrevealed_mods", {
-        tradeId: ["pseudo.pseudo_number_of_unrevealed_mods"],
-        statRef: "# Unrevealed Modifiers",
-        text: "Unrevealed Modifiers",
-        tag: FilterTag.Pseudo,
-        sources: [],
-        roll: {
-          value: veiledCount,
-          min: veiledCount,
-          max: undefined,
-          default: { min: veiledCount, max: veiledCount },
-          dp: false,
-          isNegated: false,
-        },
-        disabled: false,
-      }),
-    );
+    const veiledCount = filters.veiled.value;
+    if (veiledCount > 0) {
+      qAnd.filters.push(
+        tradeIdToQuery("pseudo.pseudo_number_of_unrevealed_mods", {
+          tradeId: ["pseudo.pseudo_number_of_unrevealed_mods"],
+          statRef: "# Unrevealed Modifiers",
+          text: "Unrevealed Modifiers",
+          tag: FilterTag.Pseudo,
+          sources: [],
+          roll: {
+            value: veiledCount,
+            min: veiledCount,
+            max: undefined,
+            default: { min: veiledCount, max: veiledCount },
+            dp: false,
+            isNegated: false,
+          },
+          disabled: false,
+        }),
+      );
+    }
   }
 
   return body;
@@ -1551,8 +1577,9 @@ function parseFetchResult(result: FetchResult): PricingResult["displayItem"] {
     grantSkill: buildGrantSkillBlock(result.item.grantedSkills),
     ...parseMods(result),
     veiledMods: result.item.veiledMods?.map((vm) => {
+      const text = typeof vm === "string" ? vm : vm.description;
       return {
-        text: (vm as string).startsWith("Prefix")
+        text: text.startsWith("Prefix")
           ? "Unrevealed Prefix"
           : "Unrevealed Suffix",
         color: TradeNumberColors.Desecrated,
@@ -2056,8 +2083,13 @@ function buildMageBloodNotFilter(
       return countFilter;
     }
   }
+
   // yuk, "hard cases", will be on edge of complexity possibly
   // KNOWN 1 DUP 1, KNOWN 2 DUP 1, KNOWN 1 DUP 2
+
+  if (dupCount !== 1 && dupCount !== 2) {
+    throw new Error(`Unsupported dupCount: ${dupCount}, this should be unreachable`);
+  }
 
   // add existing
   qAnd.filters.push(
@@ -2071,10 +2103,10 @@ function buildMageBloodNotFilter(
     (m) => `${tradeId}|${m.value}`,
   );
 
-  countFilter.value = {
-    min: 1,
-  };
   if (dupCount === 1) {
+    countFilter.value = {
+      min: 1,
+    };
     countFilter.filters.push(
       ...legacyTradeIds.map((id) => ({
         id,
@@ -2083,14 +2115,18 @@ function buildMageBloodNotFilter(
     );
     return countFilter;
   }
-  if (dupCount === 2) {
-    countFilter.filters.push(
-      ...legacyTradeIds.map((id) => ({
-        id,
-        value: { min: 1 },
-      })),
-    );
-  }
+
+  // if (dupCount === 2)
+  countFilter.value = {
+    min: 2,
+    max: 2,
+  };
+  countFilter.filters.push(
+    ...legacyTradeIds.map((id) => ({
+      id,
+      value: { min: 1, max: 3 },
+    })),
+  );
 
   return countFilter;
 }

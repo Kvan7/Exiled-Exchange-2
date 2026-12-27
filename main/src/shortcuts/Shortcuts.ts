@@ -1,9 +1,12 @@
+import { isWayland } from "../windowing/wayland";
 import { app, screen, globalShortcut } from "electron";
 import path from "node:path";
 import fs from "node:fs/promises";
 import os from "node:os";
 import {
   LinuxEvdevHelper,
+  parseAccelerator,
+  type LinuxEvdevHotkey,
   type LinuxEvdevHelperEvent,
 } from "linux-evdev-wayland-helper";
 import { uIOhook, UiohookKey, UiohookWheelEvent } from "uiohook-napi";
@@ -35,7 +38,8 @@ export class Shortcuts {
   private areaTracker: WidgetAreaTracker;
   private clipboard: HostClipboard;
   private linuxHelper?: LinuxEvdevHelper;
-  private linuxHelperRunning = false;
+  private linuxHelperSync = Promise.resolve();
+  private lastLinuxKey?: { key: string; timestamp: number };
   private linuxHelperHotkeysKey: string | null = null;
   private linuxHelperActions = new Map<string, ShortcutAction>();
 
@@ -102,7 +106,13 @@ export class Shortcuts {
     });
 
     uIOhook.on("wheel", (e) => {
-      if (!e.ctrlKey || !this.poeWindow.isActive || !this.stashScroll) return;
+      if (
+        !e.ctrlKey ||
+        !this.poeWindow.isActive ||
+        this.overlay.isInteractable ||
+        !this.stashScroll
+      )
+        return;
 
       if (!isStashArea(e, this.poeWindow)) {
         if (e.rotation > 0) {
@@ -130,17 +140,6 @@ export class Shortcuts {
     this.clipboard.updateOptions(restoreClipboard);
     this.ocrWorker.updateOptions(language);
 
-    const copyItemShortcut = mergeTwoHotkeys(
-      "Ctrl + C",
-      this.gameConfig.showModsKey,
-    );
-    if (copyItemShortcut !== "Ctrl + C") {
-      actions.push({
-        shortcut: copyItemShortcut,
-        action: { type: "test-only" },
-      });
-    }
-
     const allShortcuts = new Set([
       "Ctrl + C",
       "Ctrl + V",
@@ -153,7 +152,6 @@ export class Shortcuts {
       "ArrowUp",
       "ArrowRight",
       "ArrowLeft",
-      copyItemShortcut,
     ]);
 
     for (const action of actions) {
@@ -238,62 +236,59 @@ export class Shortcuts {
   private syncLinuxHelper() {
     if (!isWayland()) return;
 
-    // Register all configured hotkeys except test-only conflict-detection entries.
-    // The helper runs while PoE has focus; once the overlay is shown poeWindow.isActive
-    // becomes false and handleLinuxHelperEvent ignores events, leaving Electron's own
-    // keyboard handling (handleExtraCommands in OverlayWindow) in charge.
-    const eligible = this.actions.filter((a) => a.action.type !== "test-only");
-    const hotkeys = eligible.map((action, i) => ({
-      id: `action-${i}`,
-      accelerator: action.shortcut,
-    }));
-
-    const hotkeysKey = JSON.stringify(hotkeys);
-    if (hotkeysKey === this.linuxHelperHotkeysKey && this.linuxHelperRunning)
-      return;
-    this.linuxHelperHotkeysKey = hotkeysKey;
-    this.linuxHelperActions = new Map(
-      eligible.map((action, i) => [`action-${i}`, action]),
-    );
-
-    if (!this.linuxHelper) {
-      this.linuxHelper = new LinuxEvdevHelper();
-      this.linuxHelper.on("event", (event) => {
-        this.handleLinuxHelperEvent(event);
-      });
-    }
-
-    const isStarting = !this.linuxHelperRunning;
-    this.logger.write(
-      `info [linux-evdev-helper] ${isStarting ? "starting" : "updating"} ${hotkeys.length} hotkeys`,
-    );
-
-    const doWork = async () => {
-      const helperPath = await stageHelperBinary(getLinuxEvdevHelperPath());
-      if (this.linuxHelperRunning) {
-        await this.linuxHelper!.setHotkeys(hotkeys);
-      } else {
-        await this.linuxHelper!.start({
-          helperPath,
-          hotkeys,
-          allDevices: true,
-          elevation: "pkexec",
-          enableUinput: false,
-          parentPid: process.pid,
-        });
-      }
-    };
-
-    doWork()
-      .then(() => {
-        this.linuxHelperRunning = true;
-      })
-      .catch((error) => {
-        this.linuxHelperRunning = false;
-        this.linuxHelperHotkeysKey = null;
+    // The helper reports every matching subset. Register Ctrl+Alt+D before
+    // Ctrl+D so a single press runs the more specific action first.
+    const hotkeys: LinuxEvdevHotkey[] = [];
+    this.linuxHelperActions.clear();
+    for (const entry of this.actions) {
+      if (entry.action.type === "test-only") continue;
+      const id = entry.shortcut;
+      const accelerator = shortcutToElectron(id).replace(
+        /numdec$/,
+        "numdecimal",
+      );
+      try {
+        parseAccelerator(accelerator);
+      } catch (error) {
         this.logger.write(
-          `error [linux-evdev-helper] ${(error as Error).message}`,
+          `error [linux-evdev-helper] Skipping "${id}": ${(error as Error).message}`,
         );
+        continue;
+      }
+      hotkeys.push({ id, accelerator });
+      this.linuxHelperActions.set(id, entry);
+    }
+    hotkeys.sort(
+      (a, b) =>
+        b.accelerator.split("+").length - a.accelerator.split("+").length,
+    );
+    const key = JSON.stringify(hotkeys);
+    if (key === this.linuxHelperHotkeysKey) return;
+    this.linuxHelperHotkeysKey = key;
+
+    // Config can be sent repeatedly while the user authorizes startup.
+    this.linuxHelperSync = this.linuxHelperSync
+      .then(async () => {
+        if (this.linuxHelperHotkeysKey !== key) return;
+        if (this.linuxHelper) {
+          await this.linuxHelper.setHotkeys(hotkeys);
+          return;
+        }
+        if (!hotkeys.length) return;
+        const helper = new LinuxEvdevHelper();
+        helper.on("event", (event) => {
+          this.handleLinuxHelperEvent(event);
+        });
+        this.logger.write(
+          `info [linux-evdev-helper] starting ${hotkeys.length} hotkeys`,
+        );
+        await startLinuxHelper(helper, hotkeys);
+        this.linuxHelper = helper;
+      })
+      .catch((error: Error) => {
+        if (this.linuxHelperHotkeysKey === key)
+          this.linuxHelperHotkeysKey = null;
+        this.logger.write(`error [linux-evdev-helper] ${error.message}`);
       });
   }
 
@@ -301,14 +296,24 @@ export class Shortcuts {
     if (event.type === "hotkey") {
       const entry = this.linuxHelperActions.get(event.id);
       if (!entry) return;
-      // When the overlay is shown without keyboard focus (e.g. --ozone-platform=x11
-      // or any compositor that ignores the activation request), poeWindow.isActive
-      // stays false and blur never fires. Allow toggle-overlay through so the
-      // hotkey can close the overlay it opened. All other actions require PoE focus.
-      if (!this.poeWindow.isActive && entry.action.type !== "toggle-overlay") return;
+      // A compositor can leave keyboard focus on the game even while
+      // the overlay is visible. Always allow the toggle to close it.
+      if (
+        entry.action.type !== "toggle-overlay" &&
+        (!this.poeWindow.isActive || this.overlay.isInteractable)
+      )
+        return;
+      const key = event.accelerator.split("+").pop()!;
+      if (
+        this.lastLinuxKey?.key === key &&
+        event.timestamp - this.lastLinuxKey.timestamp < 20
+      )
+        return;
+      this.lastLinuxKey = { key, timestamp: event.timestamp };
       this.runAction(entry);
     } else if (event.type === "exit") {
-      this.linuxHelperRunning = false;
+      this.linuxHelper = undefined;
+      this.lastLinuxKey = undefined;
       this.linuxHelperHotkeysKey = null;
     } else if (event.type === "error") {
       this.logger.write(`error [linux-evdev-helper] ${event.message}`);
@@ -348,7 +353,7 @@ export class Shortcuts {
             },
           });
           if (action.focusOverlay && this.overlay.wasUsedRecently) {
-            this.overlay.assertOverlayActive();
+            this.overlay.assertOverlayActive({ force: true });
           }
         })
         .catch(() => {});
@@ -388,14 +393,6 @@ export class Shortcuts {
   }
 }
 
-function isWayland(): boolean {
-  return (
-    process.platform === "linux" &&
-    (process.env.XDG_SESSION_TYPE === "wayland" ||
-      Boolean(process.env.WAYLAND_DISPLAY))
-  );
-}
-
 function getLinuxEvdevHelperPath(): string | undefined {
   if (!app.isPackaged) return undefined;
 
@@ -410,24 +407,41 @@ function getLinuxEvdevHelperPath(): string | undefined {
   );
 }
 
-// When running from an AppImage the helper binary lives inside a FUSE mount
-// that is private to the mounting user. pkexec runs as root and cannot read
-// files from that mount (FUSE does not honour root's DAC bypass without
-// allow_other). Copy the binary to a world-accessible tmp path before exec-ing.
-async function stageHelperBinary(
-  sourcePath: string | undefined,
-): Promise<string | undefined> {
-  if (!sourcePath) return undefined;
-  const dest = path.join(os.tmpdir(), "linux-evdev-helper");
-  await fs.copyFile(sourcePath, dest);
-  await fs.chmod(dest, 0o755);
-  return dest;
+async function startLinuxHelper(
+  helper: LinuxEvdevHelper,
+  hotkeys: LinuxEvdevHotkey[],
+) {
+  let helperPath = getLinuxEvdevHelperPath();
+  let stage: string | undefined;
+  try {
+    // AppImage's FUSE mount is private to the user. Stage a separate copy
+    // for this launch only and discard it as soon as the helper is ready.
+    if (helperPath && process.env.APPIMAGE) {
+      stage = await fs.mkdtemp(path.join(os.tmpdir(), "ee2-"));
+      const dest = path.join(stage, "linux-evdev-helper");
+      await fs.copyFile(helperPath, dest);
+      await fs.chmod(dest, 0o700);
+      helperPath = dest;
+    }
+    await helper.start({
+      helperPath,
+      hotkeys,
+      allDevices: true,
+      elevation: "pkexec",
+      enableUinput: false,
+      parentPid: process.pid,
+    });
+  } finally {
+    if (stage) await fs.rm(stage, { recursive: true, force: true });
+  }
 }
 
 function pressKeysToCopyItemText(
   pressedModKeys: string[] = [],
   showModsKey: string,
 ) {
+  showModsKey = "Ctrl";
+
   let keys = mergeTwoHotkeys("Ctrl + C", showModsKey).split(" + ");
   keys = keys.filter((key) => key !== "C");
   if (process.platform !== "darwin") {

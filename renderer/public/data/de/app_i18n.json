@@ -24,7 +24,7 @@
   "map.mods.heist": "Heist",
   "map.mods.uber": "T17",
   "map.mods.outdated": "veraltet",
-  "Support development on": "Unterstütze die Entwicklung auf",
+  "Support development on": "Unterstütze die Entwicklung auf",
   "Blighted": "Befallene",
   "Blight-ravaged": "Befallene Plage",
   "Magic": "Magisch",
@@ -80,6 +80,7 @@
     "info": "Gegenstandsinformationen",
     "corrupted": "Verderbt",
     "not_corrupted": "Nicht verderbt",
+    "twice_corrupted": "Doppelt verderbt",
     "mod_tier": "Stufe: {0}",
     "mod_rank": "Rang: {0}",
     "mod_implicit": "Implizit",
@@ -170,7 +171,10 @@
     "armour_buckler": "Faustschild",
     "accessory_ring": "Ring",
     "map_tablet": "Kartentafel",
-    "weapon_talisman": "Talisman"
+    "weapon_talisman": "Talisman",
+    "armour_towershield": "Schild",
+    "armour_crestshield": "Schild",
+    "armour_targe": "Schild"
   },
   "filters": {
     "selected_some": "{0} von {1}, Werte",

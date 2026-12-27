@@ -1,10 +1,4 @@
-import {
-  // populatePseudoRules,
-  // pseudoRules,
-  stat,
-  STAT_BY_REF,
-} from "@/assets/data";
-// import { STAT_BY_REF } from "@/assets/data";
+import { pseudoStatByRef, stat } from "@/assets/data";
 import { ModifierType, StatCalculated, StatSource } from "@/parser/modifiers";
 import {
   calculatedStatToFilter,
@@ -399,7 +393,7 @@ export function filterPseudo(ctx: FiltersCreationContext) {
 
     const filter = calculatedStatToFilter(
       {
-        stat: STAT_BY_REF(rule.pseudo)!,
+        stat: pseudoStatByRef(rule.pseudo)!,
         type: ModifierType.Pseudo,
         sources,
       },
@@ -625,7 +619,6 @@ export function translatedEffectsPseudos(translated: string): boolean {
   const stat = tryParseTranslation(
     { string: translated, unscalable: false },
     ModifierType.Augment,
-    undefined,
   );
   if (!stat) return false;
   const ref = stat.stat.ref;

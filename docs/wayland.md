@@ -1,5 +1,23 @@
 # Electron BrowserWindow API on Wayland — Reference for EE2 Overlay
 
+## Running the Linux build
+
+The AppImage and development build use XWayland for the game and overlay
+windows. EE2 detects the desktop session through `XDG_SESSION_TYPE` or
+`WAYLAND_DISPLAY` and registers shortcuts with `linux-evdev-wayland-helper`.
+Only the native helper requests device access through the system's polkit
+dialog. Run the application as your normal user. The AppImage stages the
+helper in a private directory until startup completes.
+
+With the default bindings, **Ctrl+D** previews a price, **Ctrl+Alt+D** opens a
+locked check and **Shift+Space** toggles the overlay. The helper also receives
+the toggle while the overlay is visible so you can close it if the compositor
+keeps keyboard focus on the game. Other actions require the XWayland game
+window to be active. The configured window title must match the game.
+
+The following notes cover Electron's native Wayland behavior and the
+reasoning behind EE2's window handling.
+
 Traced against Electron (Chromium 151.0.7894.0) source at
 `~/Sources/electron`. All file references are relative to that repo.
 
@@ -280,9 +298,9 @@ Electron BrowserWindow and registers internal listeners on the library's event
 emitter. When the library's native X11 code detects PoE2 (running under
 XWayland) gaining focus, it calls `this.electronWindow.showInactive()` directly
 — bypassing all application-level guards. On a Wayland session this caused the
-overlay to appear every time PoE2 gained focus, with no way to stop it short of
-not calling `attachByTitle`. Fix: skip `OverlayController.attachByTitle()` on
-Wayland entirely. `GameWindow.attach()` gates the call with `!isWayland()`.
+overlay to appear every time PoE2 gained focus. EE2 now calls
+`attachByTitle(undefined, title)` to track the XWayland game window. With
+no overlay handle, the library cannot change visibility, input or focus.
 
 **`globalShortcut` double-firing toggle actions.**
 After each `assertGameActive()` call, `poeWindow.isActive` changes to `true`,
@@ -316,14 +334,13 @@ new BrowserWindow({
   alwaysOnTop: true, focusable: true, skipTaskbar: true,
   ...
 })
-window.setAlwaysOnTop(true)           // set once; never toggled
 window.setVisibleOnAllWorkspaces(true) // set once; never toggled
 ```
 
 **Open:**
 ```typescript
 window.setBounds(display.bounds)
-window.show()   // maps surface; no focus() call — game keeps keyboard focus
+window.show()   // no second focus request
 ```
 
 **Close:**
@@ -334,9 +351,11 @@ window.hide()   // unmaps surface; compositor returns focus to game
 **Hotkeys:** evdev helper (`linux-evdev-wayland-helper`) only. `globalShortcut`
 is not registered on Wayland.
 
-**Game focus tracking:** `GameWindow._isActive` is initialized to `true` on
-Wayland (game assumed focused at startup). `OverlayWindow.assertOverlayActive()`
-sets it `false`; `assertGameActive()` sets it `true`. `OverlayController`
-focus/blur events are ignored on Wayland — the library's X11 detection is
-unreliable in a mixed Wayland/XWayland session and its `attachByTitle` path
-would call `showInactive()` on our window.
+**Game focus tracking** uses the game title to gate actions such as chat
+and copying items. The overlay manages its own visibility and closes on
+blur. A quick price preview becomes interactive when the pointer enters
+the widget. Releasing the modifier and moving away dismisses the preview.
+
+The helper matches subsets of the pressed modifiers. EE2 registers the
+most specific binding first and discards duplicate reports for the same
+key within 20 ms. This keeps a locked check from also opening a preview.

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="max-w-full max-h-full"
+    class="max-h-full max-w-full"
     :class="{ 'overflow-hidden': overflowHidden }"
   >
     <ui-item-img :icon="icon" />

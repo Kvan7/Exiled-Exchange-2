@@ -35,12 +35,14 @@ const props = defineProps<{
 }>();
 
 const relativePos = computed(() => {
-  const localX = clampToViewport(
-    props.position.x - screenOffsetX(),
+  const localX = localPosition(
+    props.position.x,
+    window.screenX,
     window.innerWidth,
   );
-  const localY = clampToViewport(
-    props.position.y - screenOffsetY(),
+  const localY = localPosition(
+    props.position.y,
+    window.screenY,
     window.innerHeight,
   );
 
@@ -50,23 +52,10 @@ const relativePos = computed(() => {
   };
 });
 
-function screenOffsetX() {
-  return isUsableScreenOffset(window.screenX, window.innerWidth)
-    ? window.screenX
-    : 0;
-}
-
-function screenOffsetY() {
-  return isUsableScreenOffset(window.screenY, window.innerHeight)
-    ? window.screenY
-    : 0;
-}
-
-function isUsableScreenOffset(offset: number, viewportSize: number) {
-  return Number.isFinite(offset) && offset >= 0 && offset <= viewportSize;
-}
-
-function clampToViewport(value: number, viewportSize: number) {
-  return Math.min(Math.max(value, 0), viewportSize);
+function localPosition(position: number, offset: number, size: number) {
+  // A display to the left of the primary one can have a negative origin.
+  const local = position - offset;
+  if (local >= 0 && local <= size) return local;
+  return Math.min(Math.max(position, 0), size);
 }
 </script>

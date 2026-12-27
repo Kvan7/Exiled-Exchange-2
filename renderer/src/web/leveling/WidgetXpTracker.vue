@@ -168,7 +168,7 @@ export default defineComponent({
 
 .xpContainer {
   @apply flex flex-row;
-  @apply justify-between items-center;
+  @apply items-center justify-between;
   @apply px-2;
 
   @apply rounded;

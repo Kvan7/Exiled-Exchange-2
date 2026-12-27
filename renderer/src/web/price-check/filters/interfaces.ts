@@ -33,6 +33,7 @@ export interface ItemFilters {
   };
   rarity?: {
     value: string;
+    disabled: boolean;
   };
   socketNumber?: FilterNumeric;
   linkedSockets?: FilterNumeric;
@@ -41,6 +42,7 @@ export interface ItemFilters {
   itemEditorSelection?: { disabled: boolean; editing: boolean; value: string };
   corrupted?: {
     value: boolean;
+    twice: boolean;
     exact?: boolean;
   };
   fractured?: {
@@ -77,7 +79,7 @@ export interface ItemFilters {
   };
   veiled?: {
     statRefs: string[];
-    veiledCount: number;
+    value: number;
     disabled: boolean;
   };
   awardedAscendancyPoints?: FilterNumeric;
@@ -92,8 +94,8 @@ export interface ItemFilters {
     offline: boolean;
     onlineInLeague: boolean;
     listingType: "any" | "online" | "securable" | "available" | "onlineleague";
-    listed: string | undefined;
-    currency: string | undefined;
+    listed: string | null;
+    currency: string | null;
     league: string;
     collapseListings: "api" | "app";
   };
@@ -150,6 +152,7 @@ export interface StatFilter {
     emptyModifierInfo?: Record<ItemHasEmptyModifier, number>;
   };
   editorAdded?: BaseType;
+  not?: true;
 }
 
 export const _INTERNAL_TRADE_IDS = [
@@ -228,4 +231,5 @@ export enum FilterTag {
   Desecrated = "desecrated",
   Skill = "skill",
   Mutated = "mutated",
+  Not = "not",
 }

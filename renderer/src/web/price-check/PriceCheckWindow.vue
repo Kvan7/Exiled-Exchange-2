@@ -1,7 +1,7 @@
 <template>
   <div
     style="top: 0; left: 0; height: 100%; width: 100%; position: absolute"
-    class="flex grow h-full pointer-events-none"
+    class="pointer-events-none flex h-full grow"
     :class="{
       'flex-row': clickPosition === 'stash',
       'flex-row-reverse': clickPosition === 'inventory',
@@ -11,39 +11,12 @@
       v-if="!isBrowserShown"
       class="layout-column shrink-0"
       style="width: var(--game-panel)"
-    >
-      <div
-        class="flex"
-        :class="{
-          'flex-row': clickPosition === 'inventory',
-          'flex-row-reverse': clickPosition === 'stash',
-        }"
-      >
-        <item-editor
-          v-if="itemEditorAvailable && !openItemEditorAbove && item?.isOk()"
-          class="pointer-events-auto"
-          :item="item.value"
-          :click-position="clickPosition"
-          :item-editor-options="itemEditorOptions"
-        />
-      </div>
-    </div>
+    ></div>
     <div
       id="price-window"
-      class="layout-column shrink-0 text-gray-200 pointer-events-auto"
+      class="layout-column pointer-events-auto shrink-0 text-gray-200"
       style="width: 28.75rem"
     >
-      <item-editor
-        v-if="
-          itemEditorAvailable &&
-          (isBrowserShown || openItemEditorAbove) &&
-          item?.isOk()
-        "
-        class="pointer-events-auto"
-        :item="item.value"
-        :click-position="clickPosition"
-        :item-editor-options="itemEditorOptions"
-      />
       <AppTitleBar
         @close="closePriceCheck"
         @click="openLeagueSelection"
@@ -80,7 +53,7 @@
         <i v-else-if="xchgRateLoading()" class="fas fa-dna fa-spin px-2" />
         <div v-else class="w-8" />
       </AppTitleBar>
-      <div class="grow layout-column min-h-0 bg-gray-800">
+      <div class="layout-column min-h-0 grow bg-gray-800">
         <background-info />
         <check-position-circle
           v-if="showCheckPos"
@@ -103,7 +76,7 @@
               }}
             </p>
           </ui-error-box>
-          <pre class="bg-gray-900 rounded m-4 overflow-x-hidden p-2">{{
+          <pre class="m-4 overflow-x-hidden rounded bg-gray-900 p-2">{{
             item.error.rawText
           }}</pre>
         </template>
@@ -116,13 +89,11 @@
             v-if="isLeagueSelected"
             :item="item.value"
             :advanced-check="advancedCheck"
-            :rebuild-key="rebuildKey"
-            @item-editor-selection="handleItemEditorSelection"
           />
         </template>
-        <div v-if="isBrowserShown" class="bg-gray-900 px-6 py-2 truncate">
+        <div v-if="isBrowserShown" class="truncate bg-gray-900 px-6 py-2">
           <i18n-t keypath="app.toggle_browser_hint" tag="div">
-            <span class="bg-gray-400 text-gray-900 rounded px-1">{{
+            <span class="rounded bg-gray-400 px-1 text-gray-900">{{
               overlayKey
             }}</span>
           </i18n-t>
@@ -136,7 +107,7 @@
       width="100%"
       height="100%"
     />
-    <div v-else class="layout-column flex-1 min-w-0">
+    <div v-else class="layout-column min-w-0 flex-1">
       <div
         class="flex"
         :class="{
@@ -191,16 +162,7 @@ import {
   WidgetManager,
   WidgetSpec,
 } from "../overlay/interfaces";
-import ItemEditor from "./filters/ItemEditor.vue";
-import {
-  BaseType,
-  HIGH_VALUE_AUGMENTS_HARDCODED,
-  loadUltraLateItems,
-  setLocalAugmentFilter,
-} from "@/assets/data";
-import { translatedEffectsPseudos } from "./filters/pseudo";
-import { ItemEditorType } from "@/parser/meta";
-import { getItemEditorType } from "./filters/util";
+import { loadUltraLateItems } from "@/assets/data";
 import ReloadTradeData from "./fallback/ReloadTradeData.vue";
 
 type ParseError = {
@@ -236,17 +198,17 @@ export default defineComponent({
         searchStatRange: 10,
         showCursor: true,
         requestPricePrediction: false,
-        rememberCurrency: false,
         // New Settings EE2
         defaultAllSelected: false,
         itemHoverTooltip: "keybind",
-        autoFillEmptyRuneSockets: false,
         alwaysShowTier: false,
-        openItemEditorAbove: false,
         coreCurrency: "exalted",
         currencyVolume: "both",
-        rememberListingType: false,
         initialDelay: 48,
+        defaultCurrency: null,
+        listingType: "securable",
+        savedAugments: {},
+        showItemCheck: true,
       };
     },
   } satisfies WidgetSpec,
@@ -256,7 +218,6 @@ export default defineComponent({
     UnidentifiedResolver,
     BackgroundInfo,
     RelatedItems,
-    ItemEditor,
     RateLimiterState,
     CheckPositionCircle,
     ItemQuickPrice,
@@ -274,15 +235,10 @@ export default defineComponent({
     const leagueId = computed(() => AppConfig().leagueId);
 
     watch(
-      // FIXME: check if this is working as intended
       () => leagueId.value,
       () => {
-        const augmentFilter = (item: BaseType) =>
-          Object.values(item.augment!).some((augmentStat) =>
-            translatedEffectsPseudos(augmentStat.string),
-          ) || HIGH_VALUE_AUGMENTS_HARDCODED.has(item.refName);
-        setLocalAugmentFilter(augmentFilter);
-        loadUltraLateItems(augmentFilter);
+        // still need this for when leagueId changes
+        loadUltraLateItems();
       },
       { immediate: true },
     );
@@ -300,17 +256,9 @@ export default defineComponent({
       props.config.wmFlags = ["hide-on-blur", "menu::skip"];
     });
 
-    const item = shallowRef<null | Result<ParsedItem, ParseError>>(null);
-    const rebuildKey = shallowRef(2);
+    const item = ref<null | Result<ParsedItem, ParseError>>(null);
     const advancedCheck = shallowRef(false);
     const checkPosition = shallowRef({ x: 1, y: 1 });
-    const itemEditorOptions = ref<
-      { editing: boolean; value: string; disabled: boolean } | undefined
-    >({
-      editing: false,
-      value: "None",
-      disabled: true,
-    });
 
     MainProcess.onEvent("MAIN->CLIENT::item-text", (e) => {
       if (e.target !== "price-check") return;
@@ -396,11 +344,7 @@ export default defineComponent({
     function resetPriceCheck() {
       closeBrowser();
       item.value = null;
-      itemEditorOptions.value = {
-        editing: false,
-        value: "None",
-        disabled: true,
-      };
+      advancedCheck.value = false;
       wm.hide(props.config.wmId);
     }
 
@@ -524,22 +468,6 @@ export default defineComponent({
       overlayKey,
       isLeagueSelected,
       openLeagueSelection,
-      rebuildKey,
-      itemEditorAvailable: computed(() => {
-        if (!item.value?.isOk()) return false;
-        return getItemEditorType(item.value.value) !== ItemEditorType.None;
-      }),
-      handleItemEditorSelection: (
-        val:
-          | {
-              editing: boolean;
-              value: string;
-              disabled: boolean;
-            }
-          | undefined,
-      ) => (itemEditorOptions.value = val),
-      itemEditorOptions,
-      openItemEditorAbove: computed(() => props.config.openItemEditorAbove),
     };
   },
 });

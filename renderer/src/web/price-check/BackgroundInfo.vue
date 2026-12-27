@@ -1,9 +1,9 @@
 <template>
-  <div v-if="updateInfo" class="bg-gray-900 mt-2 mx-4 rounded py-1 px-2">
+  <div v-if="updateInfo" class="mx-4 mt-2 rounded bg-gray-900 px-2 py-1">
     <p>{{ updateInfo.str1 }}</p>
     <p class="text-gray-500">{{ updateInfo.str2 }}</p>
   </div>
-  <div v-if="leagues.isLoading.value" class="pt-2 px-4">
+  <div v-if="leagues.isLoading.value" class="px-4 pt-2">
     <i class="fas fa-info-circle text-gray-600"></i>
     {{ t("app.leagues_loading") }}
   </div>

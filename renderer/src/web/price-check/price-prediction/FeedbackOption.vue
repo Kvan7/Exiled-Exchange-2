@@ -7,7 +7,7 @@
   >
     <template #target>
       <button
-        class="bg-gray-700 px-2 py-1 text-gray-400 leading-none opacity-50"
+        class="bg-gray-700 px-2 py-1 leading-none text-gray-400 opacity-50"
         :class="{
           'rounded-l': option === 'low',
           'rounded-r': option === 'high',
@@ -24,7 +24,7 @@
           v-model="feedbackText"
           placeholder="Why do you think so? (Not required)"
           rows="5"
-          class="w-full bg-gray-700 text-gray-100 p-1"
+          class="w-full bg-gray-700 p-1 text-gray-100"
         ></textarea>
         <button class="btn" type="submit">Send feedback</button>
         <span class="ml-2">to poeprices.info</span>

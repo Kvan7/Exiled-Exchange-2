@@ -18,7 +18,8 @@
     "version": "Versão {0}",
     "release_notes": "Notas de versão",
     "report_bug": "Reportar um erro no GitHub",
-    "quit": "Sair"
+    "quit": "Sair",
+    "deprecated": "Essa funcionalidade foi descontinuada e será removida no update {0}"
   },
   "map.mods.heist": "assalto",
   "map.mods.uber": "T17",
@@ -83,6 +84,7 @@
     "info": "Informações do item",
     "corrupted": "Corrompido",
     "not_corrupted": "Não corrompido",
+    "twice_corrupted": "Corrompido Duas Vezes",
     "mod_tier": "Nível: {0}",
     "mod_implicit": "Implícito",
     "mod_fractured": "Trincado",
@@ -114,7 +116,8 @@
     "uses_remaining": "Usos restantes: {0}",
     "victorious": "Triunfante",
     "cowardly": "Covarde",
-    "deadly": "Mortal"
+    "deadly": "Mortal",
+    "open_on_craftofexile": "Abrir item base no Craft of Exile"
   },
   "item_category": {
     "prop": "Categoria: {0}",
@@ -162,7 +165,10 @@
     "weapon_spear": "Lança",
     "weapon_flail": "Mangual",
     "armour_buckler": "Broquel",
-    "weapon_talisman": "Talismã"
+    "weapon_talisman": "Talismã",
+    "armour_towershield": "Escudo",
+    "armour_crestshield": "Escudo",
+    "armour_targe": "Escudo"
   },
   "filters": {
     "selected_some": "{0} de {1}, estatísticas",

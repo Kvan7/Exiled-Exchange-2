@@ -27,7 +27,7 @@ export default defineComponent({
 }
 
 .actions {
-  @apply flex gap-x-1 justify-end;
+  @apply flex justify-end gap-x-1;
 
   & button {
     min-width: 4rem;

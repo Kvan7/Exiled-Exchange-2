@@ -1,6 +1,6 @@
 import type { ModifierType, StatCalculated } from "./modifiers";
 import type { ParsedModifier } from "./advanced-mod-desc";
-import type { BaseType } from "@/assets/data";
+import type { AugmentLineData, BaseType } from "@/assets/data";
 import { ItemCategory } from "./meta";
 
 export enum ItemRarity {
@@ -28,6 +28,16 @@ export enum ItemInfluence {
 //   modifier?: ParsedModifier; // @deprecated
 //   statCalculated?: StatCalculated; // @deprecated
 // }
+export interface EditorItem {
+  existing?: true;
+  socketBound?: boolean;
+  name: string;
+  refName: string;
+  icon: string;
+  displayString: string;
+  stats: AugmentLineData[];
+  baseItem: BaseType;
+}
 
 export interface ParsedItem {
   rarity?: ItemRarity;
@@ -66,10 +76,13 @@ export interface ParsedItem {
   areaLevel?: number;
   talismanTier?: number;
   quality?: number;
+  qualityType?: string;
   augmentSockets?: {
     empty: number;
     current: number;
+    available: number;
     normal: number;
+    augments: Array<EditorItem | null>;
   };
   gemSockets?: {
     number: number;
@@ -78,7 +91,7 @@ export interface ParsedItem {
   };
   stackSize?: { value: number; max: number };
   isUnidentified: boolean;
-  isCorrupted: boolean;
+  isCorrupted?: { twice?: boolean };
   isUnmodifiable?: boolean;
   isMirrored?: boolean;
   isSanctified?: boolean;
@@ -128,7 +141,7 @@ export function createVirtualItem(
   return {
     ...props,
     isUnidentified: props.isUnidentified ?? false,
-    isCorrupted: props.isCorrupted ?? false,
+    isCorrupted: props.isCorrupted,
     newMods: props.newMods ?? [],
     statsByType: props.statsByType ?? [],
     unknownModifiers: props.unknownModifiers ?? [],

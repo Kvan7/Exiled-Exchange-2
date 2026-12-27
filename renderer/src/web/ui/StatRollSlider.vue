@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex justify-between bg-gray-700 rounded relative p-0.5 items-center h-5"
+    class="relative flex h-5 items-center justify-between rounded bg-gray-700 p-0.5"
     ref="rootEl"
     :class="$style[state.mode]"
     @mousedown="handleMousedown"
@@ -205,7 +205,7 @@ export default defineComponent({
 .popup {
   position: absolute;
   @apply bg-blue-600;
-  @apply px-1 mb-1;
+  @apply mb-1 px-1;
   @apply rounded;
   bottom: 100%;
   min-width: 1.8rem;

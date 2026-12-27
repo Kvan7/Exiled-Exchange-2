@@ -75,6 +75,7 @@
     "info": "아이템 정보",
     "corrupted": "타락",
     "not_corrupted": "타락되지 않은",
+    "twice_corrupted": "두 번 타락",
     "mod_tier": "티어: {0}",
     "mod_rank": "등급: {0}",
     "mod_implicit": "고정 속성",
@@ -149,7 +150,10 @@
     "weapon_spear": "창",
     "weapon_flail": "도리깨",
     "armour_buckler": "버클러",
-    "weapon_talisman": "부적"
+    "weapon_talisman": "부적",
+    "armour_towershield": "방패",
+    "armour_crestshield": "방패",
+    "armour_targe": "방패"
   },
   "filters": {
     "selected_some": "{1} 중 {0}개 선택",

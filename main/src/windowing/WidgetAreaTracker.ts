@@ -1,5 +1,6 @@
 import { Rectangle, Point, screen } from "electron";
 import { uIOhook, UiohookMouseEvent } from "uiohook-napi";
+import { isWayland } from "./wayland";
 import type { OverlayWindow } from "./OverlayWindow";
 import type { ServerEvents } from "../server";
 
@@ -13,6 +14,7 @@ export class WidgetAreaTracker {
     private overlay: OverlayWindow,
   ) {
     this.server.onEventAnyClient("OVERLAY->MAIN::track-area", (opts) => {
+      this.overlay.showWaylandPreview();
       this.holdKey = opts.holdKey;
 
       if (process.platform === "win32") {
@@ -73,10 +75,14 @@ export class WidgetAreaTracker {
     if (!this.overlay.isInteractable && modifier !== this.holdKey) {
       const distance = Math.hypot(e.x - this.from.x, e.y - this.from.y);
       if (distance > this.closeThreshold) {
-        this.server.sendEventTo("broadcast", {
-          name: "MAIN->OVERLAY::hide-exclusive-widget",
-          payload: undefined,
-        });
+        if (isWayland()) {
+          this.overlay.assertGameActive();
+        } else {
+          this.server.sendEventTo("broadcast", {
+            name: "MAIN->OVERLAY::hide-exclusive-widget",
+            payload: undefined,
+          });
+        }
         this.removeListeners();
       }
     } else if (isPointInsideRect(e, this.area)) {

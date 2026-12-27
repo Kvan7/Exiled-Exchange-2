@@ -1,5 +1,5 @@
 <template>
-  <div v-if="noUniqueSelection" class="p-4 layout-column min-h-0">
+  <div v-if="noUniqueSelection" class="layout-column min-h-0 p-4">
     <filter-name :filters="itemFilters" :item="item" />
     <!-- <price-prediction v-if="showPredictedPrice" class="mb-4" :item="item" /> -->
     <!-- <price-trend v-else :item="item" :filters="itemFilters" /> -->
@@ -12,7 +12,6 @@
       :presets="presets"
       @preset="selectPreset"
       @submit="doSearch = true"
-      :rebuild-key="rebuildKey"
     />
     <trade-listing
       v-if="tradeAPI === 'trade' && doSearch"
@@ -27,7 +26,7 @@
       :filters="itemFilters"
       :item="item"
     />
-    <div v-if="!doSearch" class="flex justify-between items-center">
+    <div v-if="!doSearch" class="flex items-center justify-between">
       <div class="flex w-40" @mouseenter="handleSearchMouseenter">
         <button class="btn" @click="doSearch = true" style="min-width: 5rem">
           {{ t("Search") }}
@@ -38,26 +37,30 @@
       </div>
     </div>
     <stack-value :filters="itemFilters" :item="item" />
-    <div v-if="showSupportLinks" class="mt-auto border border-dashed p-2">
-      <!-- <div class="mb-1">
-        {{ t("Support development on") }}
-        <a
-          href="https://patreon.com/awakened_poe_trade"
-          class="inline-flex align-middle animate__animated animate__fadeInRight"
-          target="_blank"
-          ><img class="inline h-5" src="/images/Patreon.svg"
-        /></a>
-      </div> -->
-      <i18n-t keypath="app.thanks_3rd_party" tag="div">
-        <a
-          href="https://poe.ninja/support"
-          target="_blank"
-          class="bg-gray-900 px-1 rounded"
-          >poe.ninja</a
-        >
-      </i18n-t>
+
+    <div class="mt-auto">
+      <div v-if="showSupportLinks" class="border border-dashed p-2">
+        <!-- <div class="mb-1">
+          {{ t("Support development on") }}
+          <a
+            href="https://patreon.com/awakened_poe_trade"
+            class="inline-flex align-middle animate__animated animate__fadeInRight"
+            target="_blank"
+            ><img class="inline h-5" src="/images/Patreon.svg"
+          /></a>
+        </div> -->
+        <i18n-t keypath="app.thanks_3rd_party" tag="div">
+          <a
+            href="https://poe.ninja/support"
+            target="_blank"
+            class="rounded bg-gray-900 px-1"
+            >poe.ninja</a
+          >
+        </i18n-t>
+      </div>
+      <tip v-else-if="showTip" :selected="showTip" />
+      <item-check-links v-if="showItemCheck" :item="item" :native="false" />
     </div>
-    <tip v-else-if="showTip" :selected="showTip" />
   </div>
 </template>
 
@@ -93,6 +96,7 @@ import { FilterPreset } from "./filters/interfaces";
 import { PriceCheckWidget } from "../overlay/interfaces";
 import { useLeagues } from "@/web/background/Leagues";
 import { randomTip, TIP_FREQUENCY_MAP } from "../help/tips";
+import ItemCheckLinks from "../item-check/ItemCheckLinks.vue";
 
 let _showSupportLinksCounter = 0;
 let _showTipCounter = 15;
@@ -110,6 +114,7 @@ export default defineComponent({
     FilterName,
     StackValue,
     Tip,
+    ItemCheckLinks,
   },
   props: {
     item: {
@@ -118,10 +123,6 @@ export default defineComponent({
     },
     advancedCheck: {
       type: Boolean,
-      required: true,
-    },
-    rebuildKey: {
-      type: Number,
       required: true,
     },
   },
@@ -155,11 +156,7 @@ export default defineComponent({
       (item, prevItem) => {
         performance.mark("checked-item-item-changed");
         const prevCurrency =
-          presets.value != null ? itemFilters.value.trade.currency : undefined;
-        const prevListingType =
-          presets.value != null
-            ? itemFilters.value.trade.listingType
-            : undefined;
+          presets.value != null ? itemFilters.value.trade.currency : null;
 
         presets.value = createPresets(item, {
           league: leagues.selectedId.value!,
@@ -171,17 +168,13 @@ export default defineComponent({
               AppConfig().realm === "pc-ggg") ||
             AppConfig().preferredTradeSite === "www",
           currency:
-            widget.value.rememberCurrency ||
-            (prevItem &&
-              item.info.namespace === prevItem.info.namespace &&
-              item.info.refName === prevItem.info.refName)
+            prevItem &&
+            item.info.namespace === prevItem.info.namespace &&
+            item.info.refName === prevItem.info.refName
               ? prevCurrency
-              : undefined,
-          listingType: widget.value.rememberListingType
-            ? prevListingType
-            : undefined,
+              : widget.value.defaultCurrency,
+          listingType: widget.value.listingType,
           defaultAllSelected: widget.value.defaultAllSelected,
-          autoFillEmptyAugmentSockets: widget.value.autoFillEmptyRuneSockets,
         });
 
         if (
@@ -192,12 +185,12 @@ export default defineComponent({
         } else {
           doSearch.value = Boolean(
             item.rarity === ItemRarity.Unique ||
-              item.category === ItemCategory.HeistBlueprint ||
-              item.category === ItemCategory.SanctumRelic ||
-              item.category === ItemCategory.Charm ||
-              !CATEGORY_TO_TRADE_ID.has(item.category!) ||
-              item.isUnidentified ||
-              item.isVeiled,
+            item.category === ItemCategory.HeistBlueprint ||
+            item.category === ItemCategory.SanctumRelic ||
+            item.category === ItemCategory.Charm ||
+            !CATEGORY_TO_TRADE_ID.has(item.category!) ||
+            item.isUnidentified ||
+            item.isVeiled,
           );
         }
 
@@ -361,6 +354,7 @@ export default defineComponent({
       makeTradeLink() {
         return `https://${getTradeEndpoint()}/trade2/search/poe2/${itemFilters.value.trade.league}?q=${JSON.stringify(createTradeRequest(itemFilters.value, itemStats.value, props.item))}`;
       },
+      showItemCheck: computed(() => widget.value.showItemCheck),
     };
   },
 });

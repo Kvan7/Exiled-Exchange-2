@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex justify-between">
-      <div class="flex flex-wrap items-center pb-3 gap-2">
+      <div class="flex flex-wrap items-center gap-2 pb-3">
         <filter-btn-numeric
           v-if="filters.socketNumber"
           :filter="filters.socketNumber"
@@ -45,14 +45,12 @@
         />
         <filter-btn-logical
           v-if="filters.rarity?.value === 'magic'"
-          readonly
-          :filter="{ disabled: false }"
+          :filter="filters.rarity"
           text="Magic"
         />
         <filter-btn-logical
           v-if="filters.rarity?.value === 'normal'"
-          readonly
-          :filter="{ disabled: false }"
+          :filter="filters.rarity"
           text="Normal"
         />
         <filter-btn-logical
@@ -116,10 +114,10 @@
           :filter="filters.unidentified"
           :text="t('item.unidentified')"
         />
-        <filter-btn-logical
+        <filter-btn-numeric
           v-if="filters.veiled"
           :filter="filters.veiled"
-          :text="t('item.veiled')"
+          :name="t('item.veiled')"
         />
         <filter-btn-logical
           v-if="filters.foil"
@@ -164,37 +162,33 @@
           "
         />
       </div>
-      <!--
-      <button
-        v-if="
-          hasEmptyAugmentSockets &&
-          filters.itemEditorSelection &&
-          !filters.itemEditorSelection.disabled
-        "
-        @click="
-          filters.itemEditorSelection.editing =
-            !filters.itemEditorSelection.editing
-        "
-        class="flex items-center bg-gray-900 rounded border"
-        :class="[
-          filters.itemEditorSelection.value !== 'None'
-            ? 'border-gray-500'
-            : 'border-transparent',
-        ]"
+      <div
+        v-if="showItemEditor !== 'none'"
+        class="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-gray-500 bg-gray-900"
       >
-        <div class="flex items-center justify-center shrink-0 w-8 h-8">
-          <div
-            v-if="filters.itemEditorSelection.value === 'None'"
-            class="flex items-center justify-center shrink-0 w-8 h-8 border-2 border-dashed border-gray-400 rounded-full"
-          />
-          <img
-            v-else
-            :src="getAugmentImage(filters.itemEditorSelection.value)"
-            class="max-w-full max-h-full overflow-hidden"
-          />
-        </div>
-      </button>
-    --></div>
+        <popover :delay="[0, 500]" placement="right">
+          <template #target>
+            <i
+              v-if="canHaveCatalyst && !currentCatalyst"
+              class="fas fa-question-circle text-xl text-gray-400" />
+            <img
+              v-else-if="currentCatalyst"
+              :src="currentCatalyst.icon"
+              class="max-h-full max-w-full overflow-hidden" /><img
+              v-else
+              :src="
+                item.augmentSockets?.augments.some((a) => a)
+                  ? '/images/augments/rune.png'
+                  : '/images/augments/empty-socket.png'
+              "
+              class="max-h-full max-w-full overflow-hidden"
+          /></template>
+          <template #content>
+            <item-editor-v2 :item="item" />
+          </template>
+        </popover>
+      </div>
+    </div>
     <!-- Handled parse error -->
     <div
       v-if="!statsVisibility.disabled && hasStats"
@@ -204,7 +198,7 @@
       <div class="flex" v-if="presets.length > 1">
         <div class="w-5 border-b border-gray-700" />
         <div
-          class="flex divide-x border-gray-700 border-t border-l border-r rounded-t overflow-hidden"
+          class="flex divide-x overflow-hidden rounded-t border-l border-r border-t border-gray-700"
         >
           <button
             v-for="preset in presets"
@@ -240,13 +234,13 @@
           />
         </template>
         <template v-if="showMissingFracturedWarning">
-          <div class="py-2 border-b border-gray-700 flex flex-col">
-            <div class="pb-1 flex items-baseline">
+          <div class="flex flex-col border-b border-gray-700 py-2">
+            <div class="flex items-baseline pb-1">
               <i
-                class="w-5 shrink-0 fas fa-exclamation-triangle text-orange-400"
+                class="fas fa-exclamation-triangle w-5 shrink-0 text-orange-400"
               ></i>
               <div
-                class="search-text mr-1 relative flex min-w-0"
+                class="search-text relative mr-1 flex min-w-0"
                 style="line-height: 1rem"
               >
                 {{ t("Unable to determine fractured stat") }}
@@ -259,7 +253,7 @@
               <a
                 target="_blank"
                 href="https://www.pathofexile.com/forum/view-thread/3891367"
-                class="text-orange-400 underline hidden"
+                class="hidden text-orange-400 underline"
                 >Bug Report</a
               >
             </div>
@@ -270,7 +264,7 @@
       <div class="flex gap-x-4">
         <button
           @click="statsVisibility.disabled = !statsVisibility.disabled"
-          class="bg-gray-700 px-2 py-1 text-gray-400 leading-none rounded-b w-40"
+          class="w-40 rounded-b bg-gray-700 px-2 py-1 leading-none text-gray-400"
         >
           {{ t("filters.collapse") }}
           <i class="fas fa-chevron-up pl-1 text-xs text-gray-600"></i>
@@ -278,12 +272,12 @@
         <ui-toggle
           v-if="filteredStats.length !== stats.length"
           v-model="showHidden"
-          class="text-gray-400 pt-2"
+          class="pt-2 text-gray-400"
           >{{ t(hiddenLabel) }}</ui-toggle
         >
         <ui-toggle
           v-model="showFilterSources"
-          class="ml-auto text-gray-400 pt-2"
+          class="ml-auto pt-2 text-gray-400"
           >{{ t("filters.mods_toggle") }}</ui-toggle
         >
       </div>
@@ -302,16 +296,24 @@ import {
 } from "vue";
 import { useI18n } from "vue-i18n";
 import UiToggle from "@/web/ui/UiToggle.vue";
+import ItemEditorV2 from "@/web/price-check/item-editor/ItemEditorV2.vue";
 import FilterModifier from "./FilterModifier.vue";
 import FilterBtnNumeric from "./FilterBtnNumeric.vue";
 import FilterBtnLogical from "./FilterBtnLogical.vue";
 import UnknownModifier from "./UnknownModifier.vue";
 import { ItemFilters, StatFilter } from "./interfaces";
-import { ParsedItem, ItemRarity, ItemCategory } from "@/parser";
+import {
+  ParsedItem,
+  ItemRarity,
+  ItemCategory,
+  itemIsModifiable,
+} from "@/parser";
 import FilterBtnDropdown from "./FilterBtnDropdown.vue";
-import { AUGMENT_DATA_BY_AUGMENT } from "@/assets/data";
-import { ARMOUR, MARTIAL_WEAPON } from "@/parser/meta";
 import { ModifierType } from "@/parser/modifiers";
+import Popover from "@/web/ui/Popover.vue";
+import { getItemEditorType } from "../item-editor/item-editor.js";
+import { ItemEditorType } from "@/parser/meta.js";
+import { CATALYST_TYPES } from "@/assets/data/index.js";
 
 export default defineComponent({
   name: "FiltersBlock",
@@ -321,7 +323,9 @@ export default defineComponent({
     FilterBtnNumeric,
     FilterBtnLogical,
     FilterBtnDropdown,
+    ItemEditorV2,
     UnknownModifier,
+    Popover,
     UiToggle,
   },
   props: {
@@ -364,6 +368,17 @@ export default defineComponent({
           props.item.rarity === ItemRarity.Unique
         ),
     );
+
+    const showItemEditor = computed(() => {
+      if (!itemIsModifiable(props.item)) {
+        // can still change socketed items on non-modifiable items
+        return (props.item.augmentSockets?.augments.length ?? 0) > 0
+          ? getItemEditorType(props.item)
+          : ItemEditorType.None;
+      }
+
+      return getItemEditorType(props.item);
+    });
     // For handling filling augments
     // watch(
     //   () => props.filters.itemEditorSelection?.value,
@@ -427,18 +442,6 @@ export default defineComponent({
       selectPreset(id: string) {
         ctx.emit("preset", id);
       },
-      hasEmptyAugmentSockets: computed(() => {
-        return (
-          props.item.augmentSockets &&
-          props.item.augmentSockets.empty > 0 &&
-          (MARTIAL_WEAPON.has(props.item.category!) ||
-            ARMOUR.has(props.item.category!))
-        );
-      }),
-      getAugmentImage(augment: string) {
-        const icon = AUGMENT_DATA_BY_AUGMENT[augment][0].icon;
-        return icon === "%NOT_FOUND%" ? "/images/404.png" : icon;
-      },
       hiddenLabel: computed(() => {
         if (
           props.item.category === ItemCategory.Map ||
@@ -462,6 +465,29 @@ export default defineComponent({
             (calc) => calc.type === ModifierType.Fractured,
           )
         );
+      }),
+      showItemEditor,
+      canHaveCatalyst: computed(() => {
+        return (
+          props.item.category === ItemCategory.Ring ||
+          props.item.category === ItemCategory.Amulet ||
+          props.item.category === ItemCategory.Jewel
+        );
+      }),
+      currentCatalyst: computed(() => {
+        if (
+          !props.item.qualityType ||
+          !props.item.quality ||
+          showItemEditor.value !== ItemEditorType.Catalyst
+        )
+          return undefined;
+
+        const catalysts =
+          props.item.category === ItemCategory.Jewel
+            ? CATALYST_TYPES.Refined
+            : CATALYST_TYPES.Normal;
+
+        return catalysts.find((c) => c.tags[1] === props.item.qualityType);
       }),
     };
   },

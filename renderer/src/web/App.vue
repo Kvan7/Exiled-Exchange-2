@@ -1,5 +1,5 @@
 <template>
-  <div id="app" class="text-sm font-poe-sc">
+  <div id="app" class="font-poe-sc text-sm">
     <OverlayWindow />
   </div>
 </template>

@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="tags.length"
-    class="flex items-center text-xs leading-none gap-x-1"
+    class="flex items-center gap-x-1 text-xs leading-none"
   >
     <span v-for="tag of tags" :class="$style[tag.type]">{{
       t("filters.tier", [tag.tier])
@@ -87,12 +87,12 @@ export default defineComponent({
   @apply bg-yellow-500 text-black;
 }
 .tier-2 {
-  @apply border -my-px border-yellow-500 text-yellow-500;
+  @apply -my-px border border-yellow-500 text-yellow-500;
 }
 .tier-3-plus {
   @apply bg-gray-700 text-black;
 }
 .not-tier-1 {
-  @apply bg-gray-700 text-black border -my-px border-black;
+  @apply -my-px border border-black bg-gray-700 text-black;
 }
 </style>

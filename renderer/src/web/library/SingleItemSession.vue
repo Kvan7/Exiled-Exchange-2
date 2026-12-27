@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col gap-y-1 overflow-y-auto min-h-0">
+  <div class="flex min-h-0 flex-col gap-y-1 overflow-y-auto">
     <div :class="[$style.dataField, $style.dataFieldRow]">
       <div>{{ t(":record_count") }}</div>
       <div :class="$style.numericField">
@@ -20,7 +20,7 @@
       <div>{{ errMessage }}</div>
       <button
         @click="errMessage = null"
-        class="w-6 h-6 min-w-6 min-h-6 max-w-6 max-h-6"
+        class="h-6 max-h-6 min-h-6 w-6 min-w-6 max-w-6"
         :class="$style.button"
       >
         <i class="fas fa-times"></i>
@@ -143,9 +143,9 @@ export default defineComponent({
   @apply bg-gray-800;
   @apply rounded;
   line-height: 1;
-  @apply w-8 h-8;
-  @apply max-w-8 max-h-8;
-  @apply min-w-8 min-h-8;
+  @apply h-8 w-8;
+  @apply max-h-8 max-w-8;
+  @apply min-h-8 min-w-8;
 
   &:hover {
     @apply bg-gray-700;
@@ -157,7 +157,7 @@ export default defineComponent({
   @apply rounded;
   @apply max-w-sm;
   @apply p-2 leading-4;
-  @apply text-gray-100 bg-gray-800;
+  @apply bg-gray-800 text-gray-100;
   @apply content-center items-center justify-between;
   text-align: left;
   overflow: hidden;
@@ -173,7 +173,7 @@ export default defineComponent({
 }
 
 .numericField {
-  @apply text-center p-1;
+  @apply p-1 text-center;
   @apply bg-transparent text-gray-300;
   @apply rounded border-2 border-gray-900;
   @apply min-w-8;

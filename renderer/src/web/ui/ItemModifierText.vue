@@ -4,7 +4,7 @@
       v-for="(part, idx) of parts"
       :key="idx"
       :class="{
-        'text-white font-exo2 font-semibold': part.placeholder,
+        'font-exo2 font-semibold text-white': part.placeholder,
         'text-gray-200': !part.placeholder,
       }"
       >{{ part.text }}</span

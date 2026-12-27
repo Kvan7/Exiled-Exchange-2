@@ -4,9 +4,13 @@ import { tradeTag } from "../trade/common";
 import { ModifierType } from "@/parser/modifiers";
 import { BaseType, ITEM_BY_REF } from "@/assets/data";
 import { CATEGORY_TO_TRADE_ID } from "../trade/pathofexile-trade";
-import { PriceCheckWidget } from "@/web/overlay/widgets";
-import { isArmourOrWeaponOrCaster } from "@/parser/Parser";
-import { ARMOUR, GEM, WEAPON } from "@/parser/meta";
+import {
+  ARMOUR,
+  CONSUMABLE_CRAFTABLE_ITEM,
+  GEM,
+  MAGIC_ONLY_OR_UNIQUE_ITEM,
+  WEAPON,
+} from "@/parser/meta";
 import { maxUsefulItemLevel } from "./common";
 
 export const SPECIAL_SUPPORT_GEM = [
@@ -23,21 +27,15 @@ const CATEGORIES_WITH_USEFUL_QUALITY = new Set([
   ...ARMOUR,
 ]);
 
-interface CreateOptions {
+export interface CreateOptions {
   league: string;
-  currency: string | undefined;
+  currency: string | null;
   listingType:
-    | "securable"
-    | "any"
-    | "online"
-    | "available"
-    | "onlineleague"
-    | undefined;
+    "securable" | "any" | "online" | "available" | "onlineleague" | undefined;
   collapseListings: "app" | "api";
   activateStockFilter: boolean;
   exact: boolean;
   useEn: boolean;
-  autoFillEmptyAugmentSockets: PriceCheckWidget["autoFillEmptyRuneSockets"];
 }
 
 export function createFilters(
@@ -51,7 +49,7 @@ export function createFilters(
       offline: false,
       onlineInLeague: false,
       listingType: opts.listingType ?? "securable",
-      listed: undefined,
+      listed: null,
       currency: opts.currency,
       league: opts.league,
       collapseListings: opts.collapseListings,
@@ -205,15 +203,21 @@ export function createFilters(
       baseType: item.info.name,
       baseTypeTrade: t(opts, item.info),
     };
-    if (item.category && CATEGORY_TO_TRADE_ID.has(item.category)) {
-      let disabled = opts.exact;
-      if (item.category === ItemCategory.ClusterJewel) {
-        disabled = true;
-      } else if (
-        item.category === ItemCategory.SanctumRelic ||
-        item.category === ItemCategory.Charm
+
+    let disabled = opts.exact;
+    if (item.info.refName === "Trarthan Cannon") {
+      filters.searchRelaxed = {
+        baseType: item.info.name,
+        baseTypeTrade: t(opts, item.info),
+        disabled,
+      };
+    } else if (item.category && CATEGORY_TO_TRADE_ID.has(item.category)) {
+      if (
+        item.category === ItemCategory.ClusterJewel ||
+        item.category === ItemCategory.Charm ||
+        item.category === ItemCategory.SanctumRelic
       ) {
-        disabled = false;
+        disabled = true;
       }
       filters.searchRelaxed = {
         category: item.category,
@@ -270,35 +274,13 @@ export function createFilters(
   }
 
   if (item.augmentSockets) {
-    if (item.augmentSockets.current) {
+    if (item.augmentSockets.available) {
       filters.augmentSockets = {
-        value: item.augmentSockets.current,
+        value: item.augmentSockets.available,
         disabled:
           item.augmentSockets.current <= item.augmentSockets.normal &&
           !item.isCorrupted,
       };
-    }
-    if (item.augmentSockets.empty > 0 && item.rarity !== ItemRarity.Unique) {
-      const type = isArmourOrWeaponOrCaster(item.category);
-      if (
-        opts.autoFillEmptyAugmentSockets &&
-        (item.rarity === ItemRarity.Magic || item.rarity === ItemRarity.Rare) &&
-        (type === "armour" || type === "weapon")
-      ) {
-        filters.itemEditorSelection = {
-          disabled: false,
-          editing: false,
-          value: opts.autoFillEmptyAugmentSockets
-            ? opts.autoFillEmptyAugmentSockets
-            : "None",
-        };
-      } else {
-        filters.itemEditorSelection = {
-          disabled: false,
-          editing: false,
-          value: "None",
-        };
-      }
     }
   }
   if (!filters.itemEditorSelection) {
@@ -341,7 +323,8 @@ export function createFilters(
       item.rarity === ItemRarity.Unique)
   ) {
     filters.corrupted = {
-      value: item.isCorrupted,
+      value: Boolean(item.isCorrupted),
+      twice: Boolean(item.isCorrupted?.twice),
       exact: forAdornedJewel,
     };
   }
@@ -349,6 +332,17 @@ export function createFilters(
   if (forAdornedJewel) {
     filters.rarity = {
       value: "magic",
+      disabled: false,
+    };
+  } else if (
+    opts.exact &&
+    item.rarity === ItemRarity.Magic &&
+    !CONSUMABLE_CRAFTABLE_ITEM.has(item.category!) &&
+    !MAGIC_ONLY_OR_UNIQUE_ITEM.has(item.category!)
+  ) {
+    filters.rarity = {
+      value: "magic",
+      disabled: false,
     };
   } else if (
     item.rarity === ItemRarity.Normal &&
@@ -358,15 +352,7 @@ export function createFilters(
     // Since chance orbs only work on normal items
     filters.rarity = {
       value: "normal",
-    };
-  } else if (
-    item.rarity === ItemRarity.Magic &&
-    opts.exact &&
-    // Ignore tablet since they should be compared to rare ones
-    item.category !== ItemCategory.Tablet
-  ) {
-    filters.rarity = {
-      value: "magic",
+      disabled: false,
     };
   } else if (
     item.rarity === ItemRarity.Normal ||
@@ -375,6 +361,7 @@ export function createFilters(
   ) {
     filters.rarity = {
       value: "nonunique",
+      disabled: false,
     };
   }
 
@@ -484,9 +471,8 @@ export function createFilters(
       statRefs: item.statsByType
         .filter((calc) => calc.type === ModifierType.Veiled)
         .map((calc) => calc.stat.ref),
-      veiledCount: item.newMods.filter(
-        (m) => m.info.type === ModifierType.Veiled,
-      ).length,
+      value: item.newMods.filter((m) => m.info.type === ModifierType.Veiled)
+        .length,
       disabled: item.rarity !== ItemRarity.Unique,
     };
 
@@ -533,7 +519,8 @@ function createGemFilters(
   }
 
   filters.corrupted = {
-    value: item.isCorrupted,
+    value: Boolean(item.isCorrupted),
+    twice: Boolean(item.isCorrupted?.twice),
   };
 
   if (item.info.gem!.awakened) {

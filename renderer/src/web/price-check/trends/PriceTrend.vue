@@ -13,7 +13,7 @@
       <div
         v-if="priceData.volume && volumeSetting !== 'none'"
         @click="openNinja"
-        class="flex flex-col items-center gap-y-1 rounded hover:bg-gray-700 px-1 cursor-pointer"
+        class="flex cursor-pointer flex-col items-center gap-y-1 rounded px-1 hover:bg-gray-700"
       >
         <!-- Currency per hour -->
         <div
@@ -21,7 +21,7 @@
           class="flex flex-row items-center"
         >
           {{ priceData.volume.primaryVolumePerHour }}
-          <div class="w-6 h-6 flex items-center justify-center shrink-0">
+          <div class="flex h-6 w-6 shrink-0 items-center justify-center">
             <core-currency-img :currency="priceData.volume.currency" />
           </div>
           <div class="text-xs text-gray-500">/hr</div>
@@ -32,14 +32,14 @@
           class="flex flex-row items-center"
         >
           {{ priceData.volume.itemsPerHour }}
-          <div class="w-6 h-6 flex items-center justify-center shrink-0">
+          <div class="flex h-6 w-6 shrink-0 items-center justify-center">
             <ui-item-img :icon="item.info.icon" overflow-hidden />
           </div>
           <div class="text-xs text-gray-500">/hr</div>
         </div>
       </div>
       <item-quick-price
-        class="flex-1 text-base justify-center"
+        class="flex-1 justify-center text-base"
         :price="priceData.price"
         :fraction="filters.stackSize != null"
         :item-img="item.info.icon"
@@ -70,16 +70,16 @@
               ></i>
               <span
                 v-if="priceData.change.forecast === 'const'"
-                class="pr-1 text-gray-600 font-sans leading-none"
+                class="pr-1 font-sans leading-none text-gray-600"
                 >±</span
               >
               <span>{{ priceData.change.text }}</span>
             </div>
-            <div class="text-xs text-gray-500 leading-none">
+            <div class="text-xs leading-none text-gray-500">
               {{ t(":graph_7d") }}
             </div>
           </div>
-          <div v-if="priceData.change" class="w-12 h-8">
+          <div v-if="priceData.change" class="h-8 w-12">
             <vue-apexcharts
               type="area"
               :options="{
@@ -112,7 +112,7 @@
         <div v-if="priceData.volume" class="flex flex-row items-center">
           <div class="text-xs text-gray-500">{{ t(":highest_volume") }}</div>
 
-          <div class="w-6 h-6 flex items-center justify-center shrink-0">
+          <div class="flex h-6 w-6 shrink-0 items-center justify-center">
             <core-currency-img
               :currency="priceData.volume.highestVolumeCurrency"
             />
@@ -127,7 +127,7 @@
     style="min-height: 3rem"
   >
     <item-quick-price
-      class="flex-1 text-base justify-center"
+      class="flex-1 justify-center text-base"
       currency-text
       :item-img="item.info.icon"
       :item-base="item.info"

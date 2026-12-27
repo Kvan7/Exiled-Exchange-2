@@ -1,7 +1,7 @@
 import { __testExports } from "@/parser/Parser";
 import { beforeEach, describe, expect, it } from "vitest";
 import { setupTests } from "@specs/vitest.setup";
-import { RareMap, RareMapFakeAllProps, TestItem } from "./items";
+import { Map8Mod, RareMap, RareMapFakeAllProps, TestItem } from "./items";
 import { init } from "@/assets/data";
 import { ParsedItem } from "@/parser/ParsedItem";
 
@@ -13,6 +13,7 @@ describe("parseMap", () => {
   it.each([
     [RareMap.rawText, RareMap.mapTier],
     [RareMapFakeAllProps.rawText, RareMapFakeAllProps.mapTier],
+    [Map8Mod.rawText, Map8Mod.mapTier],
   ])(
     "%#. Each mod section is recognized",
     (rawText: string, mapTier: number | undefined) => {
@@ -28,6 +29,7 @@ describe("parseMap", () => {
   it.each([
     [RareMap.rawText, RareMap],
     [RareMapFakeAllProps.rawText, RareMapFakeAllProps],
+    [Map8Mod.rawText, Map8Mod],
   ])(
     "%#. Each mod section adds correct count to newMods",
     (rawText: string, testItem: TestItem) => {
@@ -44,6 +46,7 @@ describe("parseMap", () => {
       expect(parsedItem.mapDropChance).toBe(testItem.mapDropChance);
       expect(parsedItem.mapMagicMonsters).toBe(testItem.mapMagicMonsters);
       expect(parsedItem.mapRareMonsters).toBe(testItem.mapRareMonsters);
+      expect(parsedItem.mapMonsterRarity).toBe(testItem.mapMonsterRarity);
     },
   );
 });
