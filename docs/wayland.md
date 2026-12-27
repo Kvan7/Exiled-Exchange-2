@@ -2,6 +2,12 @@
 
 ## Running the Linux build
 
+Linux builds need Make, a C compiler and the Linux input headers. The
+existing `patch-package` step corrects the keypad and F11/F12 mappings in
+`linux-evdev-wayland-helper` 0.2.1. The main build uses the helper's Makefile
+to compile the corrected source. If you reuse an existing dependency tree,
+run `npm --prefix main run postinstall` before rebuilding.
+
 The AppImage and development build use XWayland for the game and overlay
 windows. EE2 detects the desktop session through `XDG_SESSION_TYPE` or
 `WAYLAND_DISPLAY` and registers shortcuts with `linux-evdev-wayland-helper`.

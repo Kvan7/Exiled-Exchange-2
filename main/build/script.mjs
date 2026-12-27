@@ -5,6 +5,14 @@ import esbuild from 'esbuild'
 
 const isDev = !process.argv.includes('--prod')
 
+// Rebuild the patched helper with Linux's non-contiguous keypad and F-key codes.
+if (process.platform === 'linux') {
+  child_process.execFileSync('make', [
+    '-C', 'node_modules/linux-evdev-wayland-helper/native/linux-evdev-helper',
+    'linux-evdev-helper'
+  ], { stdio: 'inherit' })
+}
+
 const electronRunner = (() => {
   /** @type {child_process.ChildProcess | null} */
   let handle = null

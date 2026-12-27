@@ -1,0 +1,25 @@
+diff --git a/node_modules/linux-evdev-wayland-helper/native/linux-evdev-helper/linux-evdev-helper.c b/node_modules/linux-evdev-wayland-helper/native/linux-evdev-helper/linux-evdev-helper.c
+--- a/node_modules/linux-evdev-wayland-helper/native/linux-evdev-helper/linux-evdev-helper.c
++++ b/node_modules/linux-evdev-wayland-helper/native/linux-evdev-helper/linux-evdev-helper.c
+@@ -259,11 +259,19 @@ static int key_code_from_name(const char *name) {
+         char *end = NULL;
+         long number = strtol(name + 5, &end, 10);
+         if (end != name + 5 && *end == '\0' && number >= 1 && number <= 12) {
+-            return KEY_F1 + (int)(number - 1);
++            static const int function_codes[] = {
++                KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6,
++                KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12
++            };
++            return function_codes[number - 1];
+         }
+     }
+     if (strncmp(name, "KEY_KP", 6) == 0 && name[6] >= '0' && name[6] <= '9' && name[7] == '\0') {
+-        return KEY_KP0 + (name[6] - '0');
++        static const int keypad_codes[] = {
++            KEY_KP0, KEY_KP1, KEY_KP2, KEY_KP3, KEY_KP4,
++            KEY_KP5, KEY_KP6, KEY_KP7, KEY_KP8, KEY_KP9
++        };
++        return keypad_codes[name[6] - '0'];
+     }
+     if (strcmp(name, "KEY_SPACE") == 0) {
+         return KEY_SPACE;
