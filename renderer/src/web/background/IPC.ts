@@ -82,7 +82,33 @@ class HostTransport {
   }
 
   proxy: (typeof window)["fetch"] = async (url, init) => {
-    return await window.fetch(`/proxy/${url as string}`, init);
+    const fullUrl = `/proxy/${url as string}`;
+    // Trade searches and listing fetches handle rate-limit headers themselves.
+    if (
+      !String(url).startsWith("api.exiledexchange2.dev/proxy/") ||
+      (init?.method && init.method !== "GET")
+    ) {
+      return await window.fetch(fullUrl, init);
+    }
+
+    for (let attempt = 1; ; attempt++) {
+      init?.signal?.throwIfAborted();
+      try {
+        const response = await window.fetch(fullUrl, init);
+        if (response.ok) return response;
+        if (response.status < 500 || attempt === 3) {
+          throw new Error(`[${url}] ${response.status} ${response.statusText}`);
+        }
+      } catch (error) {
+        if (
+          init?.signal?.aborted ||
+          attempt === 3 ||
+          !(error instanceof TypeError)
+        )
+          throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
   };
 
   get isElectron() {

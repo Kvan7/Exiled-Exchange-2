@@ -18,7 +18,6 @@ Here's what that looks like as of 2023-12-03.
 ```shell
 cd renderer
 npm install
-npm run make-index-files
 npm run dev
 
 # In a second shell
@@ -39,7 +38,6 @@ npm run format
 ```shell
 cd renderer
 npm install
-npm run make-index-files
 npm run build
 
 cd ../main
