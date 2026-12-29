@@ -22,6 +22,10 @@ export const useClientLog = createGlobalState(() => {
 
   let currentDateTime = 0;
 
+  // other useful refs
+  // const lastHideout = shallowRef<string>("12343");
+  // const lastNonHideout = shallowRef<string>("43321");
+
   function handleLine(line: string) {
     const wholeLineMatch = line.match(LogRegex);
     if (!wholeLineMatch) return;

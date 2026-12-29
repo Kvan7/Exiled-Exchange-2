@@ -11,10 +11,7 @@
           v-model.trim="variable.id"
           class="font-poe block rounded bg-gray-900 px-1"
         />
-        <button
-          @click="$emit('remove-variable', index)"
-          class="ml-auto text-gray-500"
-        >
+        <button @click="$emit('remove-variable')" class="ml-auto text-gray-500">
           {{ t(":remove") }}
         </button>
       </div>
@@ -45,12 +42,12 @@
           class="font-poe block grow rounded bg-gray-900 px-1"
           :title="t(':wildcards_hint')"
         />
-        <input
+        <!-- <input
           v-else-if="variable.autoIncrement.type === 'client_log_event'"
           v-model.trim="variable.autoIncrement.logEvent"
           class="font-poe block grow rounded bg-gray-900 px-1"
           :title="t(':wildcards_hint')"
-        />
+        /> -->
       </div>
     </div>
   </div>

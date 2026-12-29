@@ -1,4 +1,3 @@
-import { ClientLogInfoType } from "@/web/client-log/client-log-parser";
 import { Anchor, Widget } from "@/web/overlay/widgets";
 
 export enum AutoIncrement {
@@ -7,7 +6,7 @@ export enum AutoIncrement {
   Hideout = "hideout",
   Map = "map",
   SpecificZone = "specific_zone",
-  ClientLogEvent = "client_log_event",
+  // ClientLogEvent = "client_log_event",
 }
 
 export interface CountingVariable {
@@ -27,11 +26,11 @@ export interface CountingVariable {
     | {
         type: AutoIncrement.SpecificZone;
         zone: string | null;
-      }
-    | {
-        type: AutoIncrement.ClientLogEvent;
-        logEvent: ClientLogInfoType | null;
       };
+  // | {
+  //     type: AutoIncrement.ClientLogEvent;
+  //     logEvent: ClientLogInfoType | null;
+  //   };
 }
 
 export interface CounterWidget extends Widget {

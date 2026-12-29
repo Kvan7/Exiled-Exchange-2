@@ -533,6 +533,7 @@
     "display_name": "Name: ",
     "remove": "Remove",
     "auto_inc": "Auto: ",
+    "auto": "Auto",
     "inc_by": "Increment By: ",
     "auto_by": {
       "off": "Off",

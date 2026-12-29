@@ -1,5 +1,8 @@
 <template>
   <div class="max-w-md p-2">
+    <div>WORK IN PROGRESS</div>
+    <hr />
+    <hr />
     <div class="mb-2">
       <div class="mb-1 flex-1">{{ t(":widget_name") }}</div>
       <div class="mb-4">
@@ -17,6 +20,7 @@
           :key="idx"
           :index="idx"
           :variable="variable"
+          @remove-variable="removeVariable(idx)"
         />
       </div>
       <button
