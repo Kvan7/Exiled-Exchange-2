@@ -62,6 +62,9 @@ export interface PriceCheckWidget extends Widget {
     [key: string]: Array<string | null>;
   };
   showItemCheck: boolean;
+  bulkApi: boolean;
+  // TODO: remove in 2 leagues (after 1.0)
+  bulkApiHintShow: number;
 }
 
 export interface StopwatchWidget extends Widget {

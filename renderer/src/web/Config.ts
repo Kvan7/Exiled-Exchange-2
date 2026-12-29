@@ -712,6 +712,17 @@ function upgradeConfig(_config: Config): Config {
     config.configVersion = 37;
   }
 
+  if (config.configVersion < 38) {
+    // NOTE: v0.16.8? || poe1.0.0 (pre-release)
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "price-check",
+    ) as widget.PriceCheckWidget;
+    itemCheck.bulkApi = false;
+    itemCheck.bulkApiHintShow = 10;
+
+    config.configVersion = 38;
+  }
+
   /* eslint-enable */
 
   return config as unknown as Config;
