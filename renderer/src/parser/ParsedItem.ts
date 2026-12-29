@@ -82,6 +82,7 @@ export interface ParsedItem {
     current: number;
     available: number;
     normal: number;
+    rollIncr?: number;
     augments: Array<EditorItem | null>;
   };
   gemSockets?: {
