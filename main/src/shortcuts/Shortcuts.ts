@@ -1,4 +1,14 @@
-import { screen, globalShortcut } from "electron";
+import { isWayland } from "../windowing/wayland";
+import { app, screen, globalShortcut } from "electron";
+import path from "node:path";
+import fs from "node:fs/promises";
+import os from "node:os";
+import {
+  LinuxEvdevHelper,
+  parseAccelerator,
+  type LinuxEvdevHotkey,
+  type LinuxEvdevHelperEvent,
+} from "linux-evdev-wayland-helper";
 import { uIOhook, UiohookKey, UiohookWheelEvent } from "uiohook-napi";
 import {
   isModKey,
@@ -27,6 +37,11 @@ export class Shortcuts {
   private logKeys = false;
   private areaTracker: WidgetAreaTracker;
   private clipboard: HostClipboard;
+  private linuxHelper?: LinuxEvdevHelper;
+  private linuxHelperSync = Promise.resolve();
+  private lastLinuxKey?: { key: string; timestamp: number };
+  private linuxHelperHotkeysKey: string | null = null;
+  private linuxHelperActions = new Map<string, ShortcutAction>();
 
   static async create(
     logger: Logger,
@@ -91,7 +106,13 @@ export class Shortcuts {
     });
 
     uIOhook.on("wheel", (e) => {
-      if (!e.ctrlKey || !this.poeWindow.isActive || !this.stashScroll) return;
+      if (
+        !e.ctrlKey ||
+        !this.poeWindow.isActive ||
+        this.overlay.isInteractable ||
+        !this.stashScroll
+      )
+        return;
 
       if (!isStashArea(e, this.poeWindow)) {
         if (e.rotation > 0) {
@@ -161,19 +182,23 @@ export class Shortcuts {
         !duplicates.has(action.shortcut) ||
         action.action.type === "toggle-overlay",
     );
+    this.syncLinuxHelper();
+    if (this.poeWindow.isActive) {
+      this.unregister();
+      this.register();
+    }
   }
 
   private register() {
+    // On Wayland, globalShortcut uses XGrabKey via XWayland. This double-fires
+    // every action already handled by the evdev helper, and the XGrabKey grabs
+    // interfere with PoE2's own input handling. The evdev helper is the sole
+    // hotkey mechanism on Wayland.
+    if (isWayland()) return;
     for (const entry of this.actions) {
       const isOk = globalShortcut.register(
         shortcutToElectron(entry.shortcut),
         () => {
-          if (this.logKeys) {
-            this.logger.write(
-              `debug [Shortcuts] Action type: ${entry.action.type}`,
-            );
-          }
-
           if (entry.keepModKeys) {
             const nonModKey = entry.shortcut
               .split(" + ")
@@ -187,77 +212,7 @@ export class Shortcuts {
                 uIOhook.keyToggle(UiohookKey[key as UiohookKeyT], "up");
               });
           }
-
-          if (entry.action.type === "toggle-overlay") {
-            this.areaTracker.removeListeners();
-            this.overlay.toggleActiveState();
-          } else if (entry.action.type === "paste-in-chat") {
-            typeInChat(entry.action.text, entry.action.send, this.clipboard);
-          } else if (entry.action.type === "trigger-event") {
-            this.server.sendEventTo("broadcast", {
-              name: "MAIN->CLIENT::widget-action",
-              payload: { target: entry.action.target },
-            });
-          } else if (entry.action.type === "stash-search") {
-            stashSearch(entry.action.text, this.clipboard, this.overlay);
-          } else if (entry.action.type === "copy-item") {
-            const { action } = entry;
-
-            const pressPosition = screen.getCursorScreenPoint();
-
-            this.clipboard
-              .readItemText()
-              .then((clipboard) => {
-                this.areaTracker.removeListeners();
-                this.server.sendEventTo("last-active", {
-                  name: "MAIN->CLIENT::item-text",
-                  payload: {
-                    target: action.target,
-                    clipboard,
-                    position: pressPosition,
-                    focusOverlay: Boolean(action.focusOverlay),
-                  },
-                });
-                if (action.focusOverlay && this.overlay.wasUsedRecently) {
-                  this.overlay.assertOverlayActive();
-                }
-              })
-              .catch(() => {});
-
-            pressKeysToCopyItemText(
-              entry.keepModKeys
-                ? entry.shortcut.split(" + ").filter((key) => isModKey(key))
-                : undefined,
-              this.gameConfig.showModsKey,
-            );
-          } else if (
-            entry.action.type === "ocr-text" &&
-            entry.action.target === "heist-gems"
-          ) {
-            if (process.platform !== "win32") return;
-
-            const { action } = entry;
-            const pressTime = Date.now();
-            const imageData = this.poeWindow.screenshot();
-            this.ocrWorker
-              .findHeistGems({
-                width: this.poeWindow.bounds.width,
-                height: this.poeWindow.bounds.height,
-                data: imageData,
-              })
-              .then((result) => {
-                this.server.sendEventTo("last-active", {
-                  name: "MAIN->CLIENT::ocr-text",
-                  payload: {
-                    target: action.target,
-                    pressTime,
-                    ocrTime: result.elapsed,
-                    paragraphs: result.recognized.map((p) => p.text),
-                  },
-                });
-              })
-              .catch(() => {});
-          }
+          this.runAction(entry);
         },
       );
 
@@ -274,7 +229,210 @@ export class Shortcuts {
   }
 
   private unregister() {
+    if (isWayland()) return;
     globalShortcut.unregisterAll();
+  }
+
+  private syncLinuxHelper() {
+    if (!isWayland()) return;
+
+    // The helper reports every matching subset. Register Ctrl+Alt+D before
+    // Ctrl+D so a single press runs the more specific action first.
+    const hotkeys: LinuxEvdevHotkey[] = [];
+    this.linuxHelperActions.clear();
+    for (const entry of this.actions) {
+      if (entry.action.type === "test-only") continue;
+      const id = entry.shortcut;
+      const accelerator = shortcutToElectron(id).replace(
+        /numdec$/,
+        "numdecimal",
+      );
+      try {
+        parseAccelerator(accelerator);
+      } catch (error) {
+        this.logger.write(
+          `error [linux-evdev-helper] Skipping "${id}": ${(error as Error).message}`,
+        );
+        continue;
+      }
+      hotkeys.push({ id, accelerator });
+      this.linuxHelperActions.set(id, entry);
+    }
+    hotkeys.sort(
+      (a, b) =>
+        b.accelerator.split("+").length - a.accelerator.split("+").length,
+    );
+    const key = JSON.stringify(hotkeys);
+    if (key === this.linuxHelperHotkeysKey) return;
+    this.linuxHelperHotkeysKey = key;
+
+    // Config can be sent repeatedly while the user authorizes startup.
+    this.linuxHelperSync = this.linuxHelperSync
+      .then(async () => {
+        if (this.linuxHelperHotkeysKey !== key) return;
+        if (this.linuxHelper) {
+          await this.linuxHelper.setHotkeys(hotkeys);
+          return;
+        }
+        if (!hotkeys.length) return;
+        const helper = new LinuxEvdevHelper();
+        helper.on("event", (event) => {
+          this.handleLinuxHelperEvent(event);
+        });
+        this.logger.write(
+          `info [linux-evdev-helper] starting ${hotkeys.length} hotkeys`,
+        );
+        await startLinuxHelper(helper, hotkeys);
+        this.linuxHelper = helper;
+      })
+      .catch((error: Error) => {
+        if (this.linuxHelperHotkeysKey === key)
+          this.linuxHelperHotkeysKey = null;
+        this.logger.write(`error [linux-evdev-helper] ${error.message}`);
+      });
+  }
+
+  private handleLinuxHelperEvent(event: LinuxEvdevHelperEvent) {
+    if (event.type === "hotkey") {
+      const entry = this.linuxHelperActions.get(event.id);
+      if (!entry) return;
+      // A compositor can leave keyboard focus on the game even while
+      // the overlay is visible. Always allow the toggle to close it.
+      if (
+        entry.action.type !== "toggle-overlay" &&
+        (!this.poeWindow.isActive || this.overlay.isInteractable)
+      )
+        return;
+      const key = event.accelerator.split("+").pop()!;
+      if (
+        this.lastLinuxKey?.key === key &&
+        event.timestamp - this.lastLinuxKey.timestamp < 20
+      )
+        return;
+      this.lastLinuxKey = { key, timestamp: event.timestamp };
+      this.runAction(entry);
+    } else if (event.type === "exit") {
+      this.linuxHelper = undefined;
+      this.lastLinuxKey = undefined;
+      this.linuxHelperHotkeysKey = null;
+    } else if (event.type === "error") {
+      this.logger.write(`error [linux-evdev-helper] ${event.message}`);
+    }
+  }
+
+  private runAction(entry: ShortcutAction) {
+    if (this.logKeys) {
+      this.logger.write(`debug [Shortcuts] Action type: ${entry.action.type}`);
+    }
+    if (entry.action.type === "toggle-overlay") {
+      this.areaTracker.removeListeners();
+      this.overlay.toggleActiveState();
+    } else if (entry.action.type === "paste-in-chat") {
+      typeInChat(entry.action.text, entry.action.send, this.clipboard);
+    } else if (entry.action.type === "trigger-event") {
+      this.server.sendEventTo("broadcast", {
+        name: "MAIN->CLIENT::widget-action",
+        payload: { target: entry.action.target },
+      });
+    } else if (entry.action.type === "stash-search") {
+      stashSearch(entry.action.text, this.clipboard, this.overlay);
+    } else if (entry.action.type === "copy-item") {
+      const { action } = entry;
+      const pressPosition = screen.getCursorScreenPoint();
+      this.clipboard
+        .readItemText()
+        .then((clipboard) => {
+          this.areaTracker.removeListeners();
+          this.server.sendEventTo("last-active", {
+            name: "MAIN->CLIENT::item-text",
+            payload: {
+              target: action.target,
+              clipboard,
+              position: pressPosition,
+              focusOverlay: Boolean(action.focusOverlay),
+            },
+          });
+          if (action.focusOverlay && this.overlay.wasUsedRecently) {
+            this.overlay.assertOverlayActive({ force: true });
+          }
+        })
+        .catch(() => {});
+      pressKeysToCopyItemText(
+        entry.keepModKeys
+          ? entry.shortcut.split(" + ").filter((key) => isModKey(key))
+          : undefined,
+        this.gameConfig.showModsKey,
+      );
+    } else if (
+      entry.action.type === "ocr-text" &&
+      entry.action.target === "heist-gems"
+    ) {
+      if (process.platform !== "win32") return;
+      const { action } = entry;
+      const pressTime = Date.now();
+      const imageData = this.poeWindow.screenshot();
+      this.ocrWorker
+        .findHeistGems({
+          width: this.poeWindow.bounds.width,
+          height: this.poeWindow.bounds.height,
+          data: imageData,
+        })
+        .then((result) => {
+          this.server.sendEventTo("last-active", {
+            name: "MAIN->CLIENT::ocr-text",
+            payload: {
+              target: action.target,
+              pressTime,
+              ocrTime: result.elapsed,
+              paragraphs: result.recognized.map((p) => p.text),
+            },
+          });
+        })
+        .catch(() => {});
+    }
+  }
+}
+
+function getLinuxEvdevHelperPath(): string | undefined {
+  if (!app.isPackaged) return undefined;
+
+  return path.join(
+    process.resourcesPath,
+    "app.asar.unpacked",
+    "node_modules",
+    "linux-evdev-wayland-helper",
+    "native",
+    "linux-evdev-helper",
+    "linux-evdev-helper",
+  );
+}
+
+async function startLinuxHelper(
+  helper: LinuxEvdevHelper,
+  hotkeys: LinuxEvdevHotkey[],
+) {
+  let helperPath = getLinuxEvdevHelperPath();
+  let stage: string | undefined;
+  try {
+    // AppImage's FUSE mount is private to the user. Stage a separate copy
+    // for this launch only and discard it as soon as the helper is ready.
+    if (helperPath && process.env.APPIMAGE) {
+      stage = await fs.mkdtemp(path.join(os.tmpdir(), "ee2-"));
+      const dest = path.join(stage, "linux-evdev-helper");
+      await fs.copyFile(helperPath, dest);
+      await fs.chmod(dest, 0o700);
+      helperPath = dest;
+    }
+    await helper.start({
+      helperPath,
+      hotkeys,
+      allDevices: true,
+      elevation: "pkexec",
+      enableUinput: false,
+      parentPid: process.pid,
+    });
+  } finally {
+    if (stage) await fs.rm(stage, { recursive: true, force: true });
   }
 }
 

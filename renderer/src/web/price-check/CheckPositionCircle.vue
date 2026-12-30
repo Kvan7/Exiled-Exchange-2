@@ -35,9 +35,27 @@ const props = defineProps<{
 }>();
 
 const relativePos = computed(() => {
+  const localX = localPosition(
+    props.position.x,
+    window.screenX,
+    window.innerWidth,
+  );
+  const localY = localPosition(
+    props.position.y,
+    window.screenY,
+    window.innerHeight,
+  );
+
   return {
-    top: `calc(${props.position.y - window.screenY}px - 2.5rem)`,
-    left: `calc(${props.position.x - window.screenX}px - 2.5rem)`,
+    top: `calc(${localY}px - 2.5rem)`,
+    left: `calc(${localX}px - 2.5rem)`,
   };
 });
+
+function localPosition(position: number, offset: number, size: number) {
+  // A display to the left of the primary one can have a negative origin.
+  const local = position - offset;
+  if (local >= 0 && local <= size) return local;
+  return Math.min(Math.max(position, 0), size);
+}
 </script>

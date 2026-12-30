@@ -1,3 +1,4 @@
+import { isWayland } from "./wayland";
 import type { BrowserWindow } from "electron";
 import { EventEmitter } from "events";
 import { OverlayController, AttachEvent } from "electron-overlay-window";
@@ -38,7 +39,9 @@ export class GameWindow extends EventEmitter {
       OverlayController.events.on("blur", () => {
         this.isActive = false;
       });
-      OverlayController.attachByTitle(window, title, {
+      // Track the XWayland game's focus without giving the library our
+      // BrowserWindow. Otherwise it calls showInactive() on every refocus.
+      OverlayController.attachByTitle(isWayland() ? undefined : window, title, {
         hasTitleBarOnMac: true,
       });
       this._isTracking = true;

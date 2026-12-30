@@ -1,11 +1,12 @@
 import path from "path";
-import { BrowserWindow, dialog, shell, Menu } from "electron";
+import { BrowserWindow, dialog, shell, Menu, screen } from "electron";
 import {
   OverlayController,
   OVERLAY_WINDOW_OPTS,
 } from "electron-overlay-window";
 import type { ServerEvents } from "../server";
 import type { Logger } from "../RemoteLogger";
+import { isWayland } from "./wayland";
 import type { GameWindow } from "./GameWindow";
 
 export class OverlayWindow {
@@ -14,6 +15,7 @@ export class OverlayWindow {
   private window?: BrowserWindow;
   private overlayKey: string = "Shift + Space";
   private isOverlayKeyUsed = false;
+  private lastToggleAt = 0;
   private shouldShowOverlay = true;
   private hideOverlayOnBlur = false;
 
@@ -40,17 +42,37 @@ export class OverlayWindow {
       this.syncWindowVisibility();
     });
 
+    const waylandBounds = isWayland()
+      ? screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).bounds
+      : undefined;
     this.window = new BrowserWindow({
       icon: path.join(__dirname, process.env.STATIC!, "icon.png"),
-      ...OVERLAY_WINDOW_OPTS,
-      width: 800,
-      height: 600,
+      ...(waylandBounds
+        ? {
+            ...waylandBounds,
+            frame: false,
+            show: false,
+            transparent: true,
+            resizable: false,
+            fullscreenable: true,
+            skipTaskbar: true,
+            hasShadow: false,
+            alwaysOnTop: true,
+            focusable: true,
+            backgroundColor: "#00000000",
+          }
+        : { ...OVERLAY_WINDOW_OPTS, width: 800, height: 600 }),
       webPreferences: {
         allowRunningInsecureContent: false,
         webviewTag: true,
         spellcheck: false,
       },
     });
+
+    if (waylandBounds) {
+      this.window.setVisibleOnAllWorkspaces(true);
+      this.window.on("blur", this.assertGameActive);
+    }
 
     this.window.setMenu(
       Menu.buildFromTemplate([
@@ -91,18 +113,53 @@ export class OverlayWindow {
     }
   }
 
-  assertOverlayActive = () => {
-    if (!this.isInteractable) {
+  // A quick price check starts out as a preview. The area tracker promotes
+  // it to an interactive overlay only when the cursor enters the widget.
+  showWaylandPreview() {
+    if (!isWayland() || !this.window || this.isInteractable) return;
+    this.showWaylandWindow();
+    this.emitFocusChange();
+  }
+
+  private showWaylandWindow() {
+    if (!this.window || this.window.isVisible()) return;
+    const display = screen.getDisplayNearestPoint(
+      screen.getCursorScreenPoint(),
+    );
+    this.window.setBounds(display.bounds);
+    if (this.window.isMinimized()) this.window.restore();
+    // Avoid a second activation request that fights the game's focus.
+    this.window.show();
+  }
+
+  assertOverlayActive = (opts: { force?: boolean } = {}) => {
+    if (this.isInteractable) return;
+    if (isWayland()) {
+      // A stale mouse event after close must not reopen a dismissed preview.
+      if (!this.window || (!opts.force && !this.window.isVisible())) return;
       this.isInteractable = true;
-
-      this.onOverlayActive();
-
-      OverlayController.activateOverlay();
-      this.poeWindow.isActive = false;
+      this.showWaylandWindow();
+      this.emitFocusChange();
+      return;
     }
+    this.isInteractable = true;
+    this.onOverlayActive();
+    OverlayController.activateOverlay();
+    this.poeWindow.isActive = false;
   };
 
   assertGameActive = () => {
+    if (isWayland()) {
+      if (!this.isInteractable && !this.window?.isVisible()) return;
+      this.isInteractable = false;
+      this.window?.hide();
+      this.server.sendEventTo("broadcast", {
+        name: "MAIN->OVERLAY::hide-exclusive-widget",
+        payload: undefined,
+      });
+      this.emitFocusChange();
+      return;
+    }
     if (this.isInteractable) {
       this.isInteractable = false;
       OverlayController.focusTarget();
@@ -113,13 +170,23 @@ export class OverlayWindow {
   };
 
   toggleActiveState = () => {
+    if (isWayland()) {
+      // The focused window and evdev can both receive the same key press.
+      const now = Date.now();
+      if (now - this.lastToggleAt < 250) return;
+      this.lastToggleAt = now;
+    }
     this.isOverlayKeyUsed = true;
-    if (this.isInteractable) {
+    if (this.isInteractable || (isWayland() && this.window?.isVisible())) {
       this.assertGameActive();
     } else {
-      this.assertOverlayActive();
+      this.assertOverlayActive({ force: true });
     }
   };
+
+  suppressNextDeactivate() {
+    if (isWayland() && this.isInteractable) this.window?.show();
+  }
 
   updateOpts(
     overlayKey: string,
@@ -128,7 +195,7 @@ export class OverlayWindow {
   ) {
     this.overlayKey = overlayKey;
     this.poeWindow.attach(this.window, windowTitle);
-    this.hideOverlayOnBlur = hideOverlayOnBlur;
+    this.hideOverlayOnBlur = !isWayland() && hideOverlayOnBlur;
   }
 
   private handleExtraCommands = (
@@ -161,6 +228,7 @@ export class OverlayWindow {
       }
       case this.overlayKey: {
         event.preventDefault();
+        if (input.isAutoRepeat) return;
         process.nextTick(this.toggleActiveState);
         break;
       }
@@ -190,20 +258,26 @@ export class OverlayWindow {
   };
 
   private handlePoeWindowActiveChange = (isActive: boolean) => {
+    if (isWayland() && this.window?.isVisible()) return;
     if (isActive && this.isInteractable) {
       this.isInteractable = false;
     }
+    this.emitFocusChange();
+  };
+
+  private emitFocusChange() {
     this.server.sendEventTo("broadcast", {
       name: "MAIN->OVERLAY::focus-change",
       payload: {
-        game: isActive,
+        game: this.poeWindow.isActive && !this.isInteractable,
         overlay: this.isInteractable,
         usingHotkey: this.isOverlayKeyUsed,
+        isWayland: isWayland(),
       },
     });
     this.isOverlayKeyUsed = false;
     this.syncWindowVisibility();
-  };
+  }
 
   private syncWindowVisibility() {
     if (!this.window || !this.hideOverlayOnBlur) return;
