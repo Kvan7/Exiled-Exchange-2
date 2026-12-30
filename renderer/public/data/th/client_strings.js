@@ -157,7 +157,8 @@ export default {
   QUALITY_ANOMALOUS: /^Anomalous (.*)$/,
   QUALITY_DIVERGENT: /^Divergent (.*)$/,
   QUALITY_PHANTASMAL: /^Phantasmal (.*)$/,
-  MODIFIER_LINE: /^(?<type>[^"]+)(?:\s+"(?<name>[^"]*)")?(?:\s*\(อันดับ: (?<tier>\d+)\))?(?:\s*\(ระดับ: (?<rank>\d+)\))?$/,
+  // [Override]
+  MODIFIER_LINE: /^(?<type>[^"]+)(?:\s+"(?<name>[^"]*)"(?:\s*(?<type2>[^(]+)\s*)?)?(?:\s*\(อันดับ: (?<tier>\d+)\))?(?:\s*\(ระดับ: (?<rank>\d+)\))?$/,
   MODIFIER_INCREASED: /^เพิ่มขึ้น (.*)%$/,
   EATER_IMPLICIT: /^ม็อดแฝงผู้กลืนกินโลกา \((?<rank>.+)\)$/,
   EXARCH_IMPLICIT: /^ม็อดแฝงอุปราชอาบเพลิง \((?<rank>.+)\)$/,
