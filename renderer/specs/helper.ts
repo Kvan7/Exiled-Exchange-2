@@ -28,6 +28,7 @@ export function createTestCreateOptions(): {
   exact: boolean;
   useEn: boolean;
   defaultAllSelected: boolean;
+  builtinBrowser: boolean;
 } {
   return {
     league: "Standard",
@@ -39,6 +40,7 @@ export function createTestCreateOptions(): {
     exact: false,
     useEn: true,
     defaultAllSelected: false,
+    builtinBrowser: false,
   };
 }
 

@@ -36,6 +36,7 @@ export interface CreateOptions {
   activateStockFilter: boolean;
   exact: boolean;
   useEn: boolean;
+  builtinBrowser: boolean;
 }
 
 export function createFilters(
