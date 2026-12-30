@@ -1,4 +1,4 @@
-import type { BrowserWindow } from "electron";
+import { screen, type BrowserWindow, type Rectangle } from "electron";
 import { EventEmitter } from "events";
 import { OverlayController, AttachEvent } from "electron-overlay-window";
 
@@ -39,7 +39,10 @@ export class GameWindow extends EventEmitter {
         this.isActive = false;
       });
       OverlayController.attachByTitle(window, title, {
-        hasTitleBarOnMac: true,
+        // Read by the library on every bounds update
+        get hasTitleBarOnMac() {
+          return !isMacFullscreen(OverlayController.targetBounds);
+        },
       });
       this._isTracking = true;
     }
@@ -54,4 +57,16 @@ export class GameWindow extends EventEmitter {
   screenshot() {
     return OverlayController.screenshot();
   }
+}
+
+/**
+ * The library only detects fullscreen when `y` is 0, but on displays with a
+ * notch a fullscreen window starts below it.
+ */
+function isMacFullscreen(bounds: Rectangle) {
+  const display = screen.getDisplayMatching(bounds).bounds;
+  return (
+    bounds.width === display.width &&
+    bounds.y + bounds.height === display.y + display.height
+  );
 }
