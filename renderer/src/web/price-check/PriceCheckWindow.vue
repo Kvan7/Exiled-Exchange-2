@@ -138,6 +138,8 @@ import {
   nextTick,
   provide,
   ref,
+  onMounted,
+  onUnmounted,
 } from "vue";
 import { Result, ok, err } from "neverthrow";
 import { useI18n } from "vue-i18n";
@@ -163,6 +165,7 @@ import {
 } from "../overlay/interfaces";
 import { loadUltraLateItems } from "@/assets/data";
 import ReloadTradeData from "./fallback/ReloadTradeData.vue";
+import { IsShiftPressedKey } from "./provide-keys.js";
 
 type ParseError = {
   name: string;
@@ -427,6 +430,32 @@ export default defineComponent({
     }
 
     provide<(url: string) => void>("builtin-browser", showBrowser);
+
+    // Shift Key Detection
+    const isShiftPressed = shallowRef(false);
+    provide(IsShiftPressedKey, isShiftPressed);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Shift") {
+        isShiftPressed.value = true;
+      }
+    };
+
+    const handleKeyUp = (event: KeyboardEvent) => {
+      if (event.key === "Shift") {
+        isShiftPressed.value = false;
+      }
+    };
+
+    onMounted(() => {
+      window.addEventListener("keydown", handleKeyDown);
+      window.addEventListener("keyup", handleKeyUp);
+    });
+
+    onUnmounted(() => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
+    });
 
     const { t } = useI18n();
 

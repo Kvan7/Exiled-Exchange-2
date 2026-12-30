@@ -377,6 +377,7 @@ export interface SearchResult {
   result: string[];
   total: number;
   inexact?: boolean;
+  complexity: number;
 }
 
 interface TradeModMetadata {

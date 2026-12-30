@@ -4,7 +4,13 @@
       <div class="mr-2 flex items-baseline text-gray-500">
         <span class="mr-1">{{ t(":matched") }}</span>
         <span v-if="!list" class="text-gray-600">...</span>
-        <span v-else>{{ list.total }}{{ list.inexact ? "+" : "" }}</span>
+        <span
+          v-else-if="inexact"
+          class="cursor-help text-orange-600"
+          :title="t(':inexact_warn')"
+          >{{ list.total }}+</span
+        >
+        <span v-else>{{ list.total }}</span>
       </div>
       <online-filter v-if="list" :filters="filters" api="trade" />
       <div class="flex-1"></div>
@@ -69,10 +75,7 @@
         </tbody>
       </table>
       <!-- LIKELY PRICE FIXED -->
-      <div
-        v-if="isLikelyPriceFixed"
-        class="mt-2 rounded border-2 border-gray-600 p-2"
-      >
+      <div v-if="isLikelyPriceFixed" class="trade-info-box">
         <div class="flex leading-none text-gray-400">
           <div class="mt-1">
             {{ t(":likely_price_fixed") }}
@@ -116,22 +119,13 @@
     </div>
     <template #actions>
       <button class="btn" @click="execSearch">{{ t("Retry") }}</button>
-      <button class="btn" @click="openTradeLink">{{ t("Browser") }}</button>
+      <trade-links :get-link="makeTradeLink" />
     </template>
   </ui-error-box>
 </template>
 
 <script lang="ts">
-import {
-  defineComponent,
-  computed,
-  watch,
-  PropType,
-  inject,
-  ref,
-  onMounted,
-  onUnmounted,
-} from "vue";
+import { defineComponent, computed, watch, PropType, inject } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import UiPopover from "@/web/ui/Popover.vue";
 import UiErrorBox from "@/web/ui/UiErrorBox.vue";
@@ -150,6 +144,7 @@ import { useTradeApi } from "./trade-api";
 import { GEM, GRANTS_REAL_SKILL } from "@/parser/meta";
 import ItemSumPrice from "@/web/ui/ItemSumPrice.vue";
 import ExtractionValue from "./ExtractionValue.vue";
+import { IsShiftPressedKey } from "@/web/price-check/provide-keys";
 
 const slowdown = artificialSlowdown(900);
 
@@ -203,29 +198,7 @@ export default defineComponent({
     }
 
     // Shift Key Detection
-    const isShiftPressed = ref(false);
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Shift") {
-        isShiftPressed.value = true;
-      }
-    };
-
-    const handleKeyUp = (event: KeyboardEvent) => {
-      if (event.key === "Shift") {
-        isShiftPressed.value = false;
-      }
-    };
-
-    onMounted(() => {
-      window.addEventListener("keydown", handleKeyDown);
-      window.addEventListener("keyup", handleKeyUp);
-    });
-
-    onUnmounted(() => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("keyup", handleKeyUp);
-    });
+    const isShiftPressed = inject(IsShiftPressedKey)!;
 
     return {
       t,
@@ -256,8 +229,13 @@ export default defineComponent({
       }),
       showSeller: computed(() => widget.value.showSeller),
       makeTradeLink,
-      openTradeLink() {
-        showBrowser(makeTradeLink());
+      openTradeLink(isExternal: boolean) {
+        const link = makeTradeLink();
+        if (isExternal) {
+          window.open(link);
+        } else {
+          showBrowser(link);
+        }
       },
       // Shift key state and methods
       isShiftPressed,
@@ -290,6 +268,12 @@ export default defineComponent({
         }
 
         return false;
+      }),
+      inexact: computed(() => {
+        return (
+          searchResult.value?.inexact === true ||
+          (searchResult.value?.total ?? 0) >= 100_000
+        );
       }),
       addedAugments: computed(() => {
         return props.item.augmentSockets?.augments.filter(
@@ -341,5 +325,9 @@ export default defineComponent({
   &.rank-3 {
     @apply bg-yellow-600;
   }
+}
+
+.trade-info-box {
+  @apply mt-2 rounded border-2 border-gray-600 p-2;
 }
 </style>
