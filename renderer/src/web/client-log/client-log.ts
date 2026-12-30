@@ -14,12 +14,17 @@ const LogRegex =
 export const useClientLog = createGlobalState(() => {
   const areaLevel = shallowRef<number>(1);
   const zoneName = shallowRef<string>("G1_1"); // default to riverbank
+  const zoneSeed = shallowRef<number>(0);
   const playerLevel = shallowRef<number>(1);
   const lastCharacter = shallowRef<string>("");
   let gameStartMillis = 0;
   let logParseVersion = 0; // UPDATE ME IF GAME LOG FORMAT CHANGES, so the default is correct for current game version
 
   let currentDateTime = 0;
+
+  // other useful refs
+  // const lastHideout = shallowRef<string>("12343");
+  // const lastNonHideout = shallowRef<string>("43321");
 
   function handleLine(line: string) {
     const wholeLineMatch = line.match(LogRegex);
@@ -60,6 +65,7 @@ export const useClientLog = createGlobalState(() => {
 
         areaLevel.value = data.areaLevel;
         zoneName.value = data.zone;
+        zoneSeed.value = data.seed;
       }
     } else if (data.type === ClientLogInfoType.LevelUp) {
       playerLevel.value = data.level;
@@ -89,6 +95,7 @@ export const useClientLog = createGlobalState(() => {
     playerLevel: readonly(playerLevel),
     areaLevel: readonly(areaLevel),
     zoneName: readonly(zoneName),
+    zoneSeed: readonly(zoneSeed),
     setPlayerLevel,
     testOnlyResetGameMillis,
   };

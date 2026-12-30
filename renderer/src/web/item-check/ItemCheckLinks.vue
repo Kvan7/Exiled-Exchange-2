@@ -7,7 +7,7 @@
   >
     <button class="btn flex-1" @click="openWiki">wiki</button>
     <button class="btn flex-1" @click="openPoedb">poedb</button>
-    <button class="btn flex-1" @click="openFilterBlade">filter</button>
+    <button class="btn flex-1" @click="openFilterBlade">FilterBlade</button>
     <button v-if="showCoE" class="btn flex-1" @click="openCoE">CoE</button>
     <template v-if="native">
       <i class="fa-solid fa-ellipsis-vertical text-gray-600"></i>

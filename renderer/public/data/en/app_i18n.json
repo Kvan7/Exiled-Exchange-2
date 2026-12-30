@@ -355,7 +355,8 @@
     "likely_price_fixed": "Mostly non-standard currency: ",
     "filter_exalt_divine": "Filter by Exalt/Divine",
     "highest_volume": "Highest volume:",
-    "added_augments": "Added Augment Cost:"
+    "added_augments": "Added Augment Cost:",
+    "bulk_exchange_deprecation": "Bulk API is deprecated, it can be re-enabled in settings but will require login"
   },
   "settings": {
     "title": "Settings - Exiled Exchange 2",
@@ -450,7 +451,8 @@
     "warn_advanced": "Advanced settings",
     "initial_delay": "Initial clipboard check delay",
     "saved_augments": "Saved Augments, X to remove",
-    "show_item_check_links": "Show Item Check links"
+    "show_item_check_links": "Show Item Check links",
+    "use_bulk": "Use bulk exchange API (requires login)"
   },
   "poe2_new": {
     "beta_warning": "This is in BETA for POE2, things will not work always as expected.",
@@ -525,5 +527,24 @@
     "save": "Save",
     "confirm": "Confirm",
     "clear": "Clear Saved"
+  },
+  "counter": {
+    "enable_read_client_logs": "Most auto-increment options require allowing reading of client logs",
+    "add_counter_var": "Add counter",
+    "name": "Counter",
+    "display_name": "Name: ",
+    "remove": "Remove",
+    "auto_inc": "Auto: ",
+    "auto": "Auto",
+    "inc_by": "Increment By: ",
+    "auto_by": {
+      "off": "Off",
+      "any_zone": "Any Zone",
+      "hideout": "Hideout",
+      "map": "New Map",
+      "specific_zone": "Specific Zone",
+      "client_log_event": "Specific Log Event"
+    },
+    "wildcards_hint": "Supports simple wildcards (*)"
   }
 }

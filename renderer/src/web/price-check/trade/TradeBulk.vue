@@ -1,5 +1,12 @@
 <template>
-  <div v-if="!error" class="layout-column min-h-0" style="height: auto">
+  <div v-if="!useBulk && showNotice" :class="$style.legacyMessage">
+    {{ t(":bulk_exchange_deprecation") }}
+  </div>
+  <div
+    v-else-if="!error && useBulk"
+    class="layout-column min-h-0"
+    style="height: auto"
+  >
     <!-- @TODO: fix "Matched" text jumping (min-height: 22px) -->
     <div
       class="mb-2 flex items-baseline justify-between pl-2"
@@ -17,7 +24,7 @@
             }"
             @click="selectedCurr = 'xchgExalted'"
           >
-            <img src="/images/exa.png" class="trade-bulk-currency-icon" />
+            <img src="/images/exa.png" :class="$style.tradeBulkCurrencyIcon" />
             <span>{{ result.xchgExalted.listed.value?.total ?? "?" }}</span>
           </button>
           <button
@@ -28,7 +35,10 @@
             }"
             @click="selectedCurr = 'xchgChaos'"
           >
-            <img src="/images/chaos.png" class="trade-bulk-currency-icon" />
+            <img
+              src="/images/chaos.png"
+              :class="$style.tradeBulkCurrencyIcon"
+            />
             <span>{{ result.xchgChaos.listed.value?.total ?? "?" }}</span>
           </button>
           <button
@@ -39,7 +49,10 @@
             }"
             @click="selectedCurr = 'xchgStable'"
           >
-            <img src="/images/divine.png" class="trade-bulk-currency-icon" />
+            <img
+              src="/images/divine.png"
+              :class="$style.tradeBulkCurrencyIcon"
+            />
             <span>{{ result.xchgStable.listed.value?.total ?? "?" }}</span>
           </button>
           <span class="ml-1"
@@ -53,10 +66,10 @@
       <table class="table-stripped w-full">
         <thead>
           <tr class="text-left">
-            <th class="trade-table-heading">
+            <th :class="$style.tradeTableHeading">
               <div class="px-2">{{ t(":price") }}</div>
             </th>
-            <th class="trade-table-heading">
+            <th :class="$style.tradeTableHeading">
               <div
                 class="flex pl-1 pr-2 text-xs"
                 style="line-height: 1.3125rem"
@@ -71,20 +84,24 @@
                 ><span class="inline-block w-8">{{ t(":bulk") }}</span>
               </div>
             </th>
-            <th class="trade-table-heading">
+            <th :class="$style.tradeTableHeading">
               <div class="px-1">{{ t(":stock") }}</div>
             </th>
-            <th class="trade-table-heading">
+            <th :class="$style.tradeTableHeading">
               <div class="px-1">{{ t(":fulfill") }}</div>
             </th>
-            <th class="trade-table-heading" :class="{ 'w-full': !showSeller }">
+            <th :class="[$style.tradeTableHeading, { 'w-full': !showSeller }]">
               <div class="pl-4 pr-2">
                 <span class="ml-1" style="padding-left: 0.375rem">{{
                   t(":listed")
                 }}</span>
               </div>
             </th>
-            <th v-if="showSeller" class="trade-table-heading w-full">
+            <th
+              v-if="showSeller"
+              class="w-full"
+              :class="$style.tradeTableHeading"
+            >
               <div class="px-2">{{ t(":seller") }}</div>
             </th>
           </tr>
@@ -146,7 +163,7 @@
       </table>
     </div>
   </div>
-  <ui-error-box class="mb-4" v-else>
+  <ui-error-box class="mb-4" v-else-if="error">
     <template #name>{{ t(":error") }}</template>
     <p>Error: {{ error }}</p>
     <template #actions>
@@ -154,6 +171,9 @@
       <button class="btn" @click="openTradeLink">{{ t("Browser") }}</button>
     </template>
   </ui-error-box>
+  <div v-else>
+    <trade-links :get-link="makeTradeLink" />
+  </div>
 </template>
 
 <script lang="ts">
@@ -205,11 +225,19 @@ export default defineComponent({
       // only does this check on first load, otherwise will use last used currency
       widget.value.coreCurrency === "exalted" ? "xchgExalted" : "xchgChaos",
     );
+    const useBulk = computed(() => widget.value.bulkApi);
 
     watch(
       () => props.item,
-      (item) => {
+      (item, prev) => {
         slowdown.reset(item);
+
+        if (
+          item.info.refName !== prev?.info.refName &&
+          widget.value.bulkApiHintShow > 0
+        ) {
+          widget.value.bulkApiHintShow--;
+        }
       },
       { immediate: true },
     );
@@ -279,13 +307,15 @@ export default defineComponent({
           window.open(makeTradeLink(["mirror"]));
         }
       },
+      useBulk,
+      showNotice: computed(() => widget.value.bulkApiHintShow > 0),
     };
   },
 });
 </script>
 
-<style lang="postcss">
-.trade-bulk-currency-icon {
+<style lang="postcss" module>
+.tradeBulkCurrencyIcon {
   width: 1.75rem;
   height: 1.75rem;
   margin: -0.4375rem;
@@ -293,7 +323,14 @@ export default defineComponent({
   filter: grayscale(1);
 }
 
-.trade-table-heading {
+.tradeTableHeading {
   @apply whitespace-nowrap;
+}
+
+.legacyMessage {
+  @apply rounded p-2;
+  @apply border border-gray-600 bg-gray-700;
+  text-wrap-style: balance;
+  text-align: center;
 }
 </style>
