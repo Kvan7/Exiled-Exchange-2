@@ -154,7 +154,7 @@ import { PriceCheckWidget } from "@/web/overlay/interfaces";
 import UiItemImg from "@/web/ui/UiItemImg.vue";
 import CoreCurrencyImg from "@/web/ui/CoreCurrencyImg.vue";
 
-const slowdown = artificialSlowdown(800);
+const slowdown = artificialSlowdown(250);
 
 export default defineComponent({
   components: {

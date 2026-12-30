@@ -199,7 +199,7 @@ import TradeLinks from "./TradeLinks.vue";
 import { Host } from "@/web/background/IPC";
 import { useBulkApi } from "./bulk-api";
 
-const slowdown = artificialSlowdown(200);
+const slowdown = artificialSlowdown(900);
 
 export default defineComponent({
   components: { OnlineFilter, TradeLinks, UiErrorBox },
