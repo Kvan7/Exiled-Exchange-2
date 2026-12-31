@@ -65,7 +65,7 @@ body:
         - 1.0.102
         - 1.0.101
         - Change me
-      default: 7
+      default: 6
     validations:
       required: true
   - type: textarea
