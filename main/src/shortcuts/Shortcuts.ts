@@ -294,8 +294,23 @@ function pressKeysToCopyItemText(
     // to "Alt + any letter". They'll work with this line, but not if it's
     // commented out.
     keys = keys.filter((key) => !pressedModKeys.includes(key));
+  } else {
+    // The game ignores the copy if a modifier was already down, so release the
+    // held keys first and give the game time to notice. Without `keepModKeys`
+    // the caller has just released them.
+    for (const key of pressedModKeys) {
+      uIOhook.keyToggle(UiohookKey[key as UiohookKeyT], "up");
+    }
+    setTimeout(() => {
+      tapCopyKeys(keys, pressedModKeys);
+    }, 20);
+    return;
   }
 
+  tapCopyKeys(keys);
+}
+
+function tapCopyKeys(keys: string[], restoreModKeys: string[] = []) {
   for (const key of keys) {
     uIOhook.keyToggle(UiohookKey[key as UiohookKeyT], "down");
   }
@@ -309,6 +324,10 @@ function pressKeysToCopyItemText(
     keys.reverse();
     for (const key of keys) {
       uIOhook.keyToggle(UiohookKey[key as UiohookKeyT], "up");
+    }
+    // The user is still holding these, and "hold to keep open" relies on it
+    for (const key of restoreModKeys) {
+      uIOhook.keyToggle(UiohookKey[key as UiohookKeyT], "down");
     }
   }, 10);
 }
