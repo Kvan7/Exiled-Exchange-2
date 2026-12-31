@@ -368,10 +368,6 @@ function upgradeConfig(_config: Config): Config {
   }
 
   if (config.configVersion < 11) {
-    config.widgets.find(
-      (w) => w.wmType === "price-check",
-    )!.requestPricePrediction = false;
-
     config.configVersion = 11;
   }
 

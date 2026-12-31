@@ -405,7 +405,6 @@
     "accurate_collapsed": "Mostrar indicación en listados colapsados",
     "auto_search": "Realizar una búsqueda automática al presionar",
     "select_stock": "Seleccionar siempre el filtro 'Stock'",
-    "show_prediction": "Mostrar predicción de precios",
     "remember_currency": "Recordar el filtro de moneda de compra",
     "show_suggest_warning": "Advertencia de comprobación de precios incorrecta",
     "show_suggest_warning_none": "Desactivar",

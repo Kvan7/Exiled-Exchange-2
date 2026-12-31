@@ -392,7 +392,6 @@
     "accurate_collapsed": "Mostrar indicação em listagens colapsadas",
     "auto_search": "Realizar uma busca automática ao pressionar",
     "select_stock": "Sempre selecionar o filtro 'Estoque'",
-    "show_prediction": "Mostrar previsão de preços",
     "remember_currency": "Lembrar o filtro de moeda de compra",
     "show_suggest_warning": "Aviso de verificação de preços incorreta",
     "show_suggest_warning_none": "Desativar",

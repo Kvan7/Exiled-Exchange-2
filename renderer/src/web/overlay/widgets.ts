@@ -48,7 +48,6 @@ export interface PriceCheckWidget extends Widget {
   lockedInitialSearch: boolean;
   activateStockFilter: boolean;
   showCursor: boolean;
-  requestPricePrediction: boolean;
   builtinBrowser: boolean;
   defaultAllSelected: boolean;
   itemHoverTooltip: "off" | "keybind" | "always";
