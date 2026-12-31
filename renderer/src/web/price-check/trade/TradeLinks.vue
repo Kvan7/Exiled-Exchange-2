@@ -3,13 +3,13 @@
     <template v-if="builtin">
       <button
         @click="open(false)"
-        class="rounded-l bg-gray-700 px-2 text-gray-400"
+        class="!min-w-0 rounded-l bg-gray-700 px-2 text-gray-400"
       >
         {{ t(text) }}
       </button>
       <button
         @click="open(true)"
-        class="rounded-r bg-gray-700 px-2 text-gray-400"
+        class="!min-w-0 rounded-r bg-gray-700 px-2 text-gray-400"
       >
         <i class="fas fa-external-link-alt text-xs" />
       </button>
@@ -17,7 +17,7 @@
     <button
       v-else
       @click="open(true)"
-      class="rounded bg-gray-700 px-2 text-gray-400"
+      class="!min-w-0 rounded bg-gray-700 px-2 text-gray-400"
     >
       {{ t(text) }} <i class="fas fa-external-link-alt text-xs" />
     </button>

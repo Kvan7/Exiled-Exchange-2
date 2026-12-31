@@ -14,6 +14,54 @@
       </div>
       <online-filter v-if="list" :filters="filters" api="trade" />
       <div class="flex-1"></div>
+      <ui-popover
+        v-if="list"
+        :delay="[500, null]"
+        placement="bottom-start"
+        boundary="#price-window"
+      >
+        <template #target>
+          <i class="fa fa-info-circle mx-1 self-center align-middle" />
+        </template>
+        <template #content>
+          <div class="grid grid-cols-2 gap-x-1 bg-gray-800 p-2 text-gray-400">
+            <div>
+              {{ t("total:") }}
+            </div>
+            <div>
+              {{ list.total }}
+            </div>
+
+            <div>
+              {{ t("exact:") }}
+            </div>
+            <div>
+              {{ !list.inexact }}
+            </div>
+
+            <div>
+              {{ t("complexity:") }}
+            </div>
+            <div>
+              {{ list.complexity }}
+            </div>
+
+            <div>
+              {{ t("max seen:") }}
+            </div>
+            <div>
+              {{ maxComplexitySeen }}
+            </div>
+
+            <!-- <div>
+              {{ t("est. compl.:") }}
+            </div>
+            <div>
+              {{ list.complexity }}
+            </div> -->
+          </div>
+        </template>
+      </ui-popover>
       <trade-links v-if="list" :get-link="makeTradeLink" />
     </div>
 
@@ -130,7 +178,7 @@ import { useI18nNs } from "@/web/i18n";
 import UiPopover from "@/web/ui/Popover.vue";
 import UiErrorBox from "@/web/ui/UiErrorBox.vue";
 import { createTradeRequest } from "./pathofexile-trade";
-import { getTradeEndpoint } from "./common";
+import { getTradeEndpoint, MAX_COMPLEXITY_SEEN } from "./common";
 import { AppConfig } from "@/web/Config";
 import { PriceCheckWidget } from "@/web/overlay/interfaces";
 import { ItemFilters, StatFilter } from "../filters/interfaces";
@@ -280,6 +328,7 @@ export default defineComponent({
           (i) => i && !i.existing,
         );
       }),
+      maxComplexitySeen: MAX_COMPLEXITY_SEEN,
     };
   },
 });
