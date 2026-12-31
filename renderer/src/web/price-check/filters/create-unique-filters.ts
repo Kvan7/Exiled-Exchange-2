@@ -47,7 +47,7 @@ export function createUniquePresets(
 function createMagebloodFilters(
   item: ParsedItem,
   statsByType: StatCalculated[],
-  opts: { searchStatRange: number },
+  opts: { searchStatRange: number; builtinBrowser: boolean },
 ): StatFilter[] {
   performance.mark("create-mageblood-filters-start");
   const searchInRange = Math.min(2, opts.searchStatRange);
@@ -103,7 +103,8 @@ function createMagebloodFilters(
         value: duplicates,
       },
       sources: legacies.flatMap((s) => s.sources),
-      disabled: false,
+      // only enable by default when builtin browser is enabled
+      disabled: !opts.builtinBrowser,
       hidden: "dont_hide_me",
     },
     ctx,

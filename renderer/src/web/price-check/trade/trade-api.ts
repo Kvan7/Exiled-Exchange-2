@@ -9,6 +9,7 @@ import {
   requestTradeResultList,
   requestResults,
 } from "@/web/price-check/trade/pathofexile-trade";
+import { MAX_COMPLEXITY_SEEN } from "./common";
 
 const API_FETCH_LIMIT = 100;
 const MIN_NOT_GROUPED = 7;
@@ -70,6 +71,10 @@ export function useTradeApi() {
         return;
       }
       searchResult.value = _searchResult;
+
+      if (MAX_COMPLEXITY_SEEN.value < _searchResult.complexity) {
+        MAX_COMPLEXITY_SEEN.value = _searchResult.complexity;
+      }
 
       // first two req are parallel, then sequential on demand
       {

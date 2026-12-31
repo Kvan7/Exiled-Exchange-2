@@ -15,3 +15,9 @@ To open in your default browser, hit the arrow to the right of "trade" before se
 ![tradeButton](/reference-images/tradeButton.png)
 
 If there are further issues, or you don't want to use the builtin browser for auth, disable the "Use Pseudo" option in settings. (under Price Check)
+
+---------------
+
+## How Complexity Works
+
+When performing a search, the trade site will rate how complicated a certain query is to run. In theory, higher complexity searches are harder/more expensive to run on the databases storing the trade listings. The more stats added, boxes checked, or options selected will increase the complexity of the query. Some filters are more expensive than others, ie weighted sum.

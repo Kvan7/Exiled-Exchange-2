@@ -356,7 +356,8 @@
     "filter_exalt_divine": "Filter by Exalt/Divine",
     "highest_volume": "Highest volume:",
     "added_augments": "Added Augment Cost:",
-    "bulk_exchange_deprecation": "Bulk API is deprecated, it can be re-enabled in settings but will require login"
+    "bulk_exchange_deprecation": "Bulk API is deprecated, it can be re-enabled in settings but will require login",
+    "inexact_warn": "Result list is inexact, lower-priced items may be missing"
   },
   "settings": {
     "title": "Settings - Exiled Exchange 2",

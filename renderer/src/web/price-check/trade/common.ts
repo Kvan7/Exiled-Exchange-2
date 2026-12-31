@@ -1,4 +1,4 @@
-import { shallowReactive } from "vue";
+import { shallowReactive, shallowRef } from "vue";
 import type { ItemFilters, StatFilter } from "../filters/interfaces";
 import { AppConfig } from "@/web/Config";
 import type { PriceCheckWidget } from "@/web/overlay/interfaces";
@@ -190,6 +190,9 @@ export function preventQueueCreation(
     );
   }
 }
+
+export const MAX_COMPLEXITY_SEEN = shallowRef(0);
+
 // Disable since this is export for tests
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export const __testExports = {

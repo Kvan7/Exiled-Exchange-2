@@ -175,6 +175,8 @@ export default defineComponent({
               : widget.value.defaultCurrency,
           listingType: widget.value.listingType,
           defaultAllSelected: widget.value.defaultAllSelected,
+          // only attaching to disable more complex filters when not possible to be logged in
+          builtinBrowser: widget.value.builtinBrowser,
         });
 
         if (
