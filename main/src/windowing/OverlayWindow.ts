@@ -43,6 +43,16 @@ export class OverlayWindow {
     this.window = new BrowserWindow({
       icon: path.join(__dirname, process.env.STATIC!, "icon.png"),
       ...OVERLAY_WINDOW_OPTS,
+      ...(process.platform === "darwin"
+        ? {
+            // NSPanel windows can join other apps' fullscreen Spaces
+            type: "panel" as const,
+            // A panel doesn't activate the app, so clicks would be swallowed
+            acceptFirstMouse: true,
+            // Otherwise macOS shrinks the window to fit above the Dock
+            enableLargerThanScreen: true,
+          }
+        : {}),
       width: 800,
       height: 600,
       webPreferences: {
@@ -51,6 +61,13 @@ export class OverlayWindow {
         spellcheck: false,
       },
     });
+
+    if (process.platform === "darwin") {
+      // Allow the overlay to appear over apps in native fullscreen Spaces
+      this.window.setVisibleOnAllWorkspaces(true, {
+        visibleOnFullScreen: true,
+      });
+    }
 
     this.window.setMenu(
       Menu.buildFromTemplate([
@@ -224,6 +241,11 @@ export class OverlayWindow {
 
     this.window.showInactive();
     this.window.setAlwaysOnTop(true, "screen-saver");
+    if (process.platform === "darwin") {
+      this.window.setVisibleOnAllWorkspaces(true, {
+        visibleOnFullScreen: true,
+      });
+    }
   }
 
   private onGameActive() {
