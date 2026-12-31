@@ -52,6 +52,19 @@ export class OverlayWindow {
       },
     });
 
+    // Native focus handlers can show the overlay again without an active-change.
+    const onFocus = () => {
+      queueMicrotask(() => {
+        if (this.window && !this.window.isDestroyed()) {
+          this.syncWindowVisibility();
+        }
+      });
+    };
+    OverlayController.events.on("focus", onFocus);
+    this.window.once("closed", () => {
+      OverlayController.events.removeListener("focus", onFocus);
+    });
+
     this.window.setMenu(
       Menu.buildFromTemplate([
         { role: "editMenu" },
