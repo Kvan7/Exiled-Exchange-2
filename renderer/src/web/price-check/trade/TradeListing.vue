@@ -162,8 +162,18 @@
   <ui-error-box v-else>
     <template #name>{{ t(":error") }}</template>
     <p>Error: {{ error }}</p>
-    <div v-if="error && errorFix" class="rounded border p-1">
-      {{ errorFix }}
+    <div v-if="error && errorFix" class="p-1">
+      <hr class="mb-1" />
+      <div v-if="errorFix === KnownErrorType.TooComplex" class="text-sm">
+        To log in, enable the builtin browser in settings then click the below
+        browser button to open it.
+        <a
+          href="https://kvan7.github.io/Exiled-Exchange-2/complex-query.html"
+          class="underline"
+          target="_blank"
+          >More Info</a
+        >
+      </div>
     </div>
     <template #actions>
       <button class="btn" @click="execSearch">{{ t("Retry") }}</button>
@@ -197,6 +207,10 @@ import { IsShiftPressedKey } from "@/web/price-check/provide-keys";
 const slowdown = artificialSlowdown(900);
 
 const SHOW_RESULTS = 20;
+
+enum KnownErrorType {
+  TooComplex = 1,
+}
 
 export default defineComponent({
   components: {
@@ -272,9 +286,13 @@ export default defineComponent({
       error,
       errorFix: computed(() => {
         console.log(error.value);
+        if (error.value?.toLowerCase().includes("too complex")) {
+          return KnownErrorType.TooComplex;
+        }
 
         return undefined;
       }),
+      KnownErrorType,
       showSeller: computed(() => widget.value.showSeller),
       makeTradeLink,
       openTradeLink(isExternal: boolean) {
