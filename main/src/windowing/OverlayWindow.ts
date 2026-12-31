@@ -91,6 +91,10 @@ export class OverlayWindow {
     }
   }
 
+  get isFocused() {
+    return this.window?.isFocused() ?? false;
+  }
+
   assertOverlayActive = () => {
     if (!this.isInteractable) {
       this.isInteractable = true;
