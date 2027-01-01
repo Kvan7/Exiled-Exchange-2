@@ -14,6 +14,7 @@ import { AppTray } from "./AppTray";
 import { OverlayVisibility } from "./windowing/OverlayVisibility";
 import { GameLogWatcher } from "./host-files/GameLogWatcher";
 import { HttpProxy } from "./proxy";
+import { NetworkProxy } from "./NetworkProxy";
 import { installExtension, VUEJS_DEVTOOLS } from "electron-devtools-installer";
 import { FileWriter } from "./host-files/FileWriter";
 
@@ -67,9 +68,14 @@ let tray: AppTray;
     const logger = new Logger(eventPipe);
     const gameConfig = new GameConfig(eventPipe, logger);
     const poeWindow = new GameWindow();
-    const appUpdater = new AppUpdater(eventPipe);
+    const networkProxy = new NetworkProxy(logger);
+    const appUpdater = new AppUpdater(eventPipe, () =>
+      networkProxy.getCredentials(),
+    );
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const _httpProxy = new HttpProxy(server, logger);
+    const _httpProxy = new HttpProxy(server, logger, () =>
+      networkProxy.getCredentials(),
+    );
     const fileWriter = new FileWriter(eventPipe, logger);
     const gameLogWatcher = new GameLogWatcher(eventPipe, logger, fileWriter);
 
@@ -119,14 +125,16 @@ let tray: AppTray;
             shortcuts.updateDelay(cfg.initialDelay);
             gameLogWatcher.restart(cfg.clientLog ?? "", cfg.readClientLog);
             gameConfig.readConfig(cfg.gameConfig ?? "");
-            appUpdater.checkAtStartup();
+            void networkProxy.apply(cfg.proxy).then(() => {
+              appUpdater.checkAtStartup();
+            });
             tray.overlayKey = cfg.overlayKey;
             fileWriter.restart(cfg.libraryAlpha, cfg.libraryOutputPath);
           },
         );
         uIOhook.start();
         console.log("uIOhook started");
-        const port = await startServer(appUpdater, logger);
+        const port = await startServer(appUpdater, logger, networkProxy);
         // TODO: move up (currently crashes)
         logger.write(`info ${os.type()} ${os.release} / v${app.getVersion()}`);
         overlay.loadAppPage(port);

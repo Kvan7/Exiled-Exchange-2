@@ -407,7 +407,21 @@
     "client_log_explain": "Client.txt log file contains debugging info and chat logs. This is used to detect zone changes and player level ups.",
     "hide_overlay_on_blur": "Fully hide overlay when it loses focus instead of making it transparent.",
     "hide_overlay_on_blur_hint": "This may gain performance improvements on some systems, but may induce flickering.",
-    "alpha_beta_coe": "Use beta.craftofexile.com"
+    "alpha_beta_coe": "Use beta.craftofexile.com",
+    "network": "Network",
+    "proxy_use": "Use proxy for network requests",
+    "proxy_use_hint": "Routes the app's web requests (price check, trade site, item data, updates) through the proxy below. Local overlay communication is not affected.",
+    "proxy_protocol": "Proxy type",
+    "proxy_host": "Host",
+    "proxy_port": "Port",
+    "proxy_username": "Username (optional)",
+    "proxy_password": "Password (optional)",
+    "proxy_auth_hint": "Leave username and password empty if the proxy does not require authentication.",
+    "proxy_hint": "Click Save to apply. Use HTTPS for an HTTPS proxy (TLS connection to the proxy) or SOCKS5 for a SOCKS5 proxy.",
+    "proxy_error_host_missing": "Proxy host is required.",
+    "proxy_error_host_invalid": "Proxy host must be a hostname or IP address only (no scheme, port or path).",
+    "proxy_error_port_invalid": "Proxy port must be a whole number between 1 and 65535.",
+    "proxy_error_protocol_invalid": "Unsupported proxy type."
   },
   "price_check": {
     "name": "Price check",

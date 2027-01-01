@@ -21,7 +21,14 @@ const PROXY_HOSTS = [
 
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class
 export class HttpProxy {
-  constructor(server: Server, logger: Logger) {
+  constructor(
+    server: Server,
+    logger: Logger,
+    private getProxyCredentials: () => {
+      username: string;
+      password: string;
+    } | null = () => null,
+  ) {
     server.addListener("request", (req, res) => {
       if (!req.url?.startsWith("/proxy/")) return;
       const host = req.url.split("/", 3)[2];
@@ -50,8 +57,17 @@ export class HttpProxy {
           ...req.headers,
           "user-agent": app.userAgentFallback,
         },
+        session: session.defaultSession,
         useSessionCookies: true,
         referrerPolicy: "no-referrer-when-downgrade",
+      });
+      proxyReq.addListener("login", (_authInfo, callback) => {
+        const credentials = this.getProxyCredentials();
+        if (credentials) {
+          callback(credentials.username, credentials.password);
+        } else {
+          callback();
+        }
       });
       proxyReq.addListener("response", (proxyRes) => {
         try {

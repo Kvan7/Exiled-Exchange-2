@@ -1,3 +1,14 @@
+export type ProxyProtocol = "https" | "socks5";
+
+export interface ProxyConfig {
+  enabled: boolean;
+  protocol: ProxyProtocol;
+  host: string;
+  port: number | null;
+  username: string;
+  password: string;
+}
+
 export interface HostConfig {
   shortcuts: ShortcutAction[];
   restoreClipboard: boolean;
@@ -13,6 +24,7 @@ export interface HostConfig {
   libraryOutputPath: string | null;
   initialDelay: number;
   hideOverlayOnBlur: boolean;
+  proxy: ProxyConfig;
 }
 
 export interface ShortcutAction {
