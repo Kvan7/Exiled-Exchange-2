@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { Headers } from "node-fetch"; // Assuming you are using node-fetch
 import { Config, TipsFrequency } from "@/web/Config";
+import { defaultProxyConfig } from "@ipc/proxy";
 
 vi.mock("@/web/Config", async () => {
   return {
@@ -159,6 +160,7 @@ export const defaultConfigMock = (overrides: Partial<Config> = {}) => {
     tipsFrequency: TipsFrequency.Always,
     readClientLog: false,
     hideOverlayOnBlur: false,
+    proxy: defaultProxyConfig(),
   };
 
   mockConfig = { ...defaultConfig, ...overrides };

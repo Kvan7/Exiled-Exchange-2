@@ -1,7 +1,8 @@
 import { reactive as deepReactive, shallowRef, toRaw } from "vue";
 import isDeepEqual from "fast-deep-equal";
 import { Host } from "@/web/background/IPC";
-import { HostConfig, ShortcutAction } from "@ipc/types";
+import { HostConfig, ProxyConfig, ShortcutAction } from "@ipc/types";
+import { defaultProxyConfig } from "@ipc/proxy";
 import type * as widget from "./overlay/widgets";
 import type { StashSearchWidget } from "./stash-search/widget";
 import type { ItemCheckWidget } from "./item-check/widget";
@@ -157,10 +158,11 @@ export interface Config {
   alphas: Array<"library" | "beta-coe">;
   tipsFrequency: TipsFrequency;
   readClientLog: boolean; // default to false, opt-in only
+  proxy: ProxyConfig;
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 37,
+  configVersion: 39,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -233,6 +235,7 @@ export const defaultConfig = (): Config => ({
   alphas: [],
   tipsFrequency: TipsFrequency.Normal,
   readClientLog: false, // default to false, opt-in only
+  proxy: defaultProxyConfig(),
 });
 
 function upgradeConfig(_config: Config): Config {
@@ -723,6 +726,14 @@ function upgradeConfig(_config: Config): Config {
     config.configVersion = 38;
   }
 
+  if (config.configVersion < 39) {
+    // upstream proxy settings
+    config.proxy = defaultProxyConfig();
+    config.configVersion = 39;
+  }
+
+  config.proxy = { ...defaultProxyConfig(), ...config.proxy };
+
   /* eslint-enable */
 
   return config as unknown as Config;
@@ -884,5 +895,6 @@ function getConfigForHost(): HostConfig {
     libraryOutputPath: library.libraryOutputPath,
     initialDelay: priceCheck.initialDelay,
     hideOverlayOnBlur: config.hideOverlayOnBlur,
+    proxy: config.proxy,
   };
 }

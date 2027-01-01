@@ -1,6 +1,7 @@
 import { autoUpdater } from "electron-updater";
 import type { ServerEvents } from "./server";
 import type { UpdateInfo } from "../../ipc/types";
+import type { ProxyCredentials } from "./NetworkProxy";
 
 export class AppUpdater {
   private _checkedAtStartup = false;
@@ -23,8 +24,20 @@ export class AppUpdater {
     });
   }
 
-  constructor(private server: ServerEvents) {
+  constructor(
+    private server: ServerEvents,
+    getProxyCredentials?: () => ProxyCredentials | null,
+  ) {
     setInterval(this.check, 16 * 60 * 60 * 1000);
+
+    autoUpdater.on("login", (authInfo, login) => {
+      const credentials = authInfo.isProxy ? getProxyCredentials?.() : null;
+      if (credentials) {
+        login(credentials.username, credentials.password);
+      } else {
+        login("", "");
+      }
+    });
 
     this.server.onEventAnyClient("CLIENT->MAIN::user-action", ({ action }) => {
       if (action === "check-for-update") {

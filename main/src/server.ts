@@ -5,11 +5,17 @@ import { EventEmitter } from "events";
 import * as fs from "fs";
 import * as path from "path";
 import { app } from "electron";
-import { IpcEvent, IpcEventPayload, HostState } from "../../ipc/types";
+import {
+  IpcEvent,
+  IpcEventPayload,
+  HostState,
+  ProxyConfig,
+} from "../../ipc/types";
 import { ConfigStore } from "./host-files/ConfigStore";
 import { addFileUploadRoutes } from "./host-files/file-uploads";
 import type { AppUpdater } from "./AppUpdater";
 import type { Logger } from "./RemoteLogger";
+import type { NetworkProxy } from "./NetworkProxy";
 
 export const server = createServer();
 const websocketServer = new WebSocketServer({ noServer: true });
@@ -90,8 +96,21 @@ server.on("upgrade", (req, socket, head) => {
 export async function startServer(
   appUpdater: AppUpdater,
   logger: Logger,
+  networkProxy: NetworkProxy,
 ): Promise<number> {
   const configStore = new ConfigStore(eventPipe);
+
+  try {
+    const contents = await configStore.load();
+    if (contents) {
+      const config = JSON.parse(contents) as { proxy?: ProxyConfig };
+      await networkProxy.apply(config.proxy);
+    }
+  } catch (error) {
+    logger.write(
+      `error [proxy] failed to load saved upstream proxy settings: ${(error as Error).message}`,
+    );
+  }
 
   websocketServer.on("connection", (socket) => {
     lastActiveClient = socket;
