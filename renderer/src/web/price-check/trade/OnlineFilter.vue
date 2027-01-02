@@ -70,7 +70,7 @@ export default defineComponent({
           (props.filters.trade.listed &&
             ["1day", "3days", "1week"].includes(props.filters.trade.listed)) ||
           (props.filters.trade.currency &&
-            props.filters.trade.currency !== "chaos_divine"),
+            props.filters.trade.currency !== "exalted_divine"),
         ),
     };
   },

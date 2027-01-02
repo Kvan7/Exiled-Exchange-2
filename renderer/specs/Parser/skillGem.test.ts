@@ -84,7 +84,7 @@ describe("Create Filter for uncut gems", () => {
   ])("createFilters should call createUncutGemFilters, %#", async ({ gem }) => {
     const opts = {
       league: "Standard",
-      currency: "exalt",
+      currency: "exalted" as const,
       listingType: undefined,
       collapseListings: "app" as const,
       activateStockFilter: true,
