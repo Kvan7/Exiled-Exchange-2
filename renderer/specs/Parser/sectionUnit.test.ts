@@ -53,6 +53,26 @@ describe("Parse Unidentified Sections", () => {
   });
 });
 
+describe("Parse Unidentified Sections in Russian", () => {
+  beforeEach(async () => {
+    setupTests({ language: "ru" });
+    await init("ru");
+  });
+
+  it.each([
+    ["Неопознано", undefined],
+    ["Неопознано (3 уровень)", 3],
+  ])("can parse %s", (line, tier) => {
+    const parsedItem = {} as unknown as ParserState;
+
+    const res = __testExports.parseUnidentified([line], parsedItem);
+
+    expect(res).toBe("SECTION_PARSED");
+    expect(parsedItem.isUnidentified).toBeTruthy();
+    expect(parsedItem.unidentifiedTier).toBe(tier);
+  });
+});
+
 describe("parseTrials", () => {
   beforeEach(async () => {
     setupTests();

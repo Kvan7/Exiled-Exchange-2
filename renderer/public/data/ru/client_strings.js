@@ -180,5 +180,6 @@ export default {
   // [Manual]
   LOG_ZONE_GEN: /^Generating level (?<area_level>\d+) area "(?<zone>.*)" with seed (?<seed>\d+)$/,
   REQUIRES_LINE: /^Требуется: \s*(?:Уровень[^\d,]*(?<level>\d+))?\D*(?:(?<str>\d+)[^\d,]*(Сила|Сила))?\D*(?:(?<dex>\d+)[^\d,]*(Ловкость|Ловк))?\D*(?:(?<int>\d+)[^\d,]*(Интеллект|Инт))?$/,
-  UNIDENTIFIED: /^Неопознано(?:\s*\(Ранг\s*(?<tier>\d+)\))?$/,
+  // [Override]
+  UNIDENTIFIED: /^Неопознано(?:\s*\((?<tier>\d+)\s*уровень\))?$/,
 }

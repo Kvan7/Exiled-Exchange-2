@@ -376,5 +376,7 @@ CLIENT_STRING_REGEX: list[RegexClientString] = [
         "UNIDENTIFIED",
         ["ItemPopupUnidentified", "Tier"],
         "{0}(?:\\s*\\({1}\\s*(?<tier>\\d+)\\))?",
+        # the game writes the number first: "Неопознано (3 уровень)"
+        override={RUSSIAN: "Неопознано(?:\\s*\\((?<tier>\\d+)\\s*уровень\\))?"},
     ),
 ]
